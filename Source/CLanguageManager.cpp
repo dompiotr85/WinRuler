@@ -10,7 +10,9 @@
 
 namespace WinRuler
 {
-	//! Constructor.
+	/**
+	 * Constructor.
+	 */
 	CLanguageManager::CLanguageManager(const wxString& LanguagesPath) :
 		m_LanguagesPath(LanguagesPath),
 		m_CurrentLanguageFilename(),
@@ -27,13 +29,17 @@ namespace WinRuler
 		ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
 	}
 
-	//! Destructor.
+	/**
+	 * Destructor.
+	 */
 	CLanguageManager::~CLanguageManager()
 	{
 		if (!m_LanguagesFileList.empty())
+		{
 			m_LanguagesFileList.clear();
+		}
 
-		// if database is opened, close it now.
+		// If database is opened, close it now.
 		if (m_pDb)
 		{
 			sqlite3_close(m_pDb);
@@ -41,15 +47,15 @@ namespace WinRuler
 		}
 	}
 
-	//! Loads a language file from the specified filename.
+	/**
+	 * Loads a language file from the specified filename.
+	 */
 	bool CLanguageManager::LoadLanguageFile(const wxString& fileName)
 	{
 		if (m_LanguagesFileList.empty())
 		{
-			// Languages file list is empty. Try to populate it using stored
-			// languages path.
-			int fileCount =
-				ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
+			// Languages file list is empty. Try to populate it using stored languages path.
+			int fileCount = ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
 			if (fileCount <= 0)
 			{
 				// No files found or an error occurred.
@@ -61,8 +67,7 @@ namespace WinRuler
 			}
 		}
 
-		// Check if the specified file exists in the languages file list. If
-		// it does, proceed to load it.
+		// Check if the specified file exists in the languages file list. If it does, proceed to load it.
 		for (const wxString& entry : m_LanguagesFileList)
 		{
 			if (entry == fileName)
@@ -88,6 +93,7 @@ namespace WinRuler
 					wxLogError("Failed to open language database: %s", dbPath);
 
 					m_LanguageFileLoaded = false;
+
 					return false;
 				}
 				
@@ -95,13 +101,12 @@ namespace WinRuler
 				const char* sql = "SELECT key, value FROM translations;";
 				sqlite3_stmt* stmt;
 
-				if (sqlite3_prepare_v2(
-						m_pDb, sql, -1, &stmt, nullptr) != SQLITE_OK)
+				if (sqlite3_prepare_v2(m_pDb, sql, -1, &stmt, nullptr) != SQLITE_OK)
 				{
-					wxLogError(
-						"Failed to prepare statement for language database!");
+					wxLogError("Failed to prepare statement for language database!");
 
 					m_LanguageFileLoaded = false;
+					
 					return false;
 				}
 
@@ -112,14 +117,10 @@ namespace WinRuler
 				while (sqlite3_step(stmt) == SQLITE_ROW)
 				{
 					// Read entry key.
-					std::string key = 
-						reinterpret_cast<const char*>(
-							sqlite3_column_text(stmt, 0));
+					std::string key = reinterpret_cast<const char*>(sqlite3_column_text(stmt, 0));
 
 					// Read entry value.
-					std::string value = 
-						reinterpret_cast<const char*>(
-							sqlite3_column_text(stmt, 1));
+					std::string value = reinterpret_cast<const char*>(sqlite3_column_text(stmt, 1));
 
 					// Store it in translations map.
 					m_Translations[key] = value;
@@ -135,16 +136,16 @@ namespace WinRuler
 			}
 		}
 
-		// If we reach here, the specified file was not found in the languages
-		// file list, so we cannot load proper language file. Return false.
+		// If we reach here, the specified file was not found in the languages file list, so we cannot load proper language file. Return false.
 		m_LanguageFileLoaded = false;
 
 		return false;
 	}
 
-	//! Reloads a language from the specified filename. If no language was
-	//! loaded before, it will load the language file as if it was the first
-	//! time (it calls LoadLanguageFile).
+	/**
+	 * Reloads a language from the specified filename. If no language was loaded before, it will load the language file as if it was the first
+	 * time (it calls LoadLanguageFile).
+	 */
 	bool CLanguageManager::ReloadLanguageFile(const wxString& fileName)
 	{
 		bool ret = LoadLanguageFile(fileName);
@@ -153,7 +154,9 @@ namespace WinRuler
 		return ret;
 	}
 
-	//! Gets translation string based on specified key.
+	/**
+	 * Gets translation string based on specified key.
+	 */
 	wxString CLanguageManager::GetTranslation(const wxString& key) const
 	{
 		// If language file is not loaded, return <missing> string.
@@ -175,31 +178,41 @@ namespace WinRuler
 		return "<missing>";
 	}
 
-	//! Gets the currently loaded language name.
+	/**
+	 * Gets the currently loaded language name.
+	 */
 	wxString CLanguageManager::GetCurrentLanguageName() const
 	{
 		return m_CurrentLanguageName;
 	}
 
-	//! Gets the currently loaded language code.
+	/**
+	 * Gets the currently loaded language code.
+	 */
 	wxString CLanguageManager::GetCurrentLanguageCode() const
 	{
 		return m_CurrentLanguageCode;
 	}
 
-	//! Gets the currently loaded language filename.
+	/**
+	 * Gets the currently loaded language filename.
+	 */
 	wxString CLanguageManager::GetCurrentLanguageFilename() const
 	{
 		return m_CurrentLanguageFilename;
 	}
 
-	//! Gets the directory path where all language files are stored.
+	/**
+	 * Gets the directory path where all language files are stored.
+	 */
 	wxString CLanguageManager::GetLanguagesPath() const
 	{
 		return m_LanguagesPath;
 	}
 
-	//! Sets new directory path where all language files are stored.
+	/**
+	 * Sets new directory path where all language files are stored.
+	 */
 	void CLanguageManager::SetLanguagesPath(const wxString& NewPath)
 	{
 		// Update the languages path with the new one provided.
@@ -209,10 +222,10 @@ namespace WinRuler
 		ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
 	}
 
-	//! Lists all files in the specified directory and stores their names in
-	//! the provided list.
-	int CLanguageManager::ListFilesInDirectory(
-		const wxString& path, std::list<wxString>& fileList)
+	/**
+	 * Lists all files in the specified directory and stores their names in the provided list.
+	 */
+	int CLanguageManager::ListFilesInDirectory(const wxString& path, std::list<wxString>& fileList)
 	{
 		// Clear the file list before populating it.
 		fileList.clear();
@@ -222,26 +235,21 @@ namespace WinRuler
 			std::filesystem::path dirPath(static_cast<std::string>(path));
 
 			// Check if the directory exists and is indeed a directory.
-			if (!std::filesystem::exists(dirPath) ||
-				!std::filesystem::is_directory(dirPath))
+			if (!std::filesystem::exists(dirPath) || !std::filesystem::is_directory(dirPath))
 			{
 				// Specified path does not exist or is not a directory.
 				return -1;
 			}
 
 			// Iterate through the directory and collect file names.
-			for (const auto& entry : 
-					std::filesystem::directory_iterator(dirPath))
+			for (const auto& entry : std::filesystem::directory_iterator(dirPath))
 			{
-				// Check if the entry is a regular file and add its name to
-				// the list.
+				// Check if the entry is a regular file and add its name to the list.
 				if (std::filesystem::is_regular_file(entry.status()))
 				{
 					fileList.push_back(entry.path().filename().string());
 
-					wxLogInfo(
-						"Language file '%s' found.", 
-						entry.path().filename().string());
+					wxLogInfo("Language file '%s' found.", entry.path().filename().string());
 				}
 			}
 
@@ -251,25 +259,21 @@ namespace WinRuler
 		// In case of any filesystem error, catch it and return -1.
 		catch (const std::filesystem::filesystem_error& e)
 		{
-			wxLogError(
-				"There was filesystem error: %s",
-				e.what());
+			wxLogError("There was filesystem error: %s", e.what());
 
 			return -1;
 		}
 	}
 
-	//! Gets the languages file list as std::list<wxString>.
-	std::list<wxString>& CLanguageManager::GetLanguagesFileList()
+	/**
+	 * Gets the languages file list as std::list<wxString>.
+	 */
+	std::list<wxString>* CLanguageManager::GetLanguagesFileList()
 	{
-		std::list<wxString> LanguagesFileList;
-
 		if (m_LanguagesFileList.empty())
 		{
-			// Languages file list is empty. Try to populate it using stored
-			// languages path.
-			int fileCount =
-				ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
+			// Languages file list is empty. Try to populate it using stored languages path.
+			int fileCount = ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
 			if (fileCount <= 0)
 			{
 				// No files found or an error occurred.
@@ -277,15 +281,19 @@ namespace WinRuler
 
 				m_LanguageFileLoaded = false;
 
-				return LanguagesFileList;
+				return nullptr;
 			}
 		}
 		else
 		{
-			for (const wxString& entry : m_LanguagesFileList)
-				LanguagesFileList.push_back(entry);
+			std::list<wxString>* pLanguagesFileList = new std::list<wxString>();
 
-			return LanguagesFileList;
+			for (const wxString& entry : m_LanguagesFileList)
+			{
+				pLanguagesFileList->push_back(entry);
+			}
+
+			return pLanguagesFileList;
 		}
 	}
 

@@ -12,7 +12,7 @@
 namespace WinRuler
 {
 	/**
-	 * CLicenseDialog class definition.
+	 * License Dialog class definition.
 	 **/
     class CLicenseDialog :
         public wxDialog
@@ -24,47 +24,42 @@ namespace WinRuler
 		 *
 		 * \param Parent	Pointer to parent instance.
 		 * \param Id		Window Id. Default: wxID_ANY
-		 * \param Title		Reference to dialog title string.
-		 *					Default: "MIT License"
-		 * \param Pos		Dialog position. Default: wxDefaultPosition
-		 * \param Size		Dialog size. Default: wxSize(500, 320)
-		 * \param Style		Dialog style.
-		 *					Default: wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX |
-		 *					wxTAB_TRAVERSAL
-		 **/
+		 * \param Title		Reference to dialog title string. (Default is "MIT License")
+		 * \param Pos		Dialog position. (Default is wxDefaultPosition)
+		 * \param Size		Dialog size. (Default is wxSize(500, 320))
+		 * \param Style		Dialog style. (Default is wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL)
+		 */
 		CLicenseDialog(
 			wxWindow* Parent, wxWindowID Id = wxID_ANY,
 			const wxString& Title = wxString("MIT License"),
-			const wxPoint& Pos = wxDefaultPosition,
-			const wxSize& Size = wxSize(500, 320),
-			long Style = 
-				wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL);
+			const wxPoint& Pos = wxDefaultPosition, const wxSize& Size = wxSize(500, 320),
+			long Style = wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL);
 
 		/**
 		 * Default destructor.
-		 **/
+		 */
 		~CLicenseDialog();
 
 		/**
 		 * Initialize about dialog.
-		 **/
+		 */
 		void Init();
 
 		/**
 		 * Creates all controls for this license dialog.
-		 **/
+		 */
 		void CreateControls();
 
 		/**
 		 * Setup sizers.
-		 **/
+		 */
 		void SetupSizers();
 	private:
 		/**
 		 * OnClose() method event.
 		 *
 		 * \param Event		Reference to wxCloseEvent instance.
-		 **/
+		 */
 		void OnClose(wxCloseEvent& Event);
 	public:
 		//! Rich text control.

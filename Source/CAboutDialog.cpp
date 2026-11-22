@@ -14,10 +14,7 @@ namespace WinRuler
     EVT_CLOSE(CAboutDialog::OnClose)
     END_EVENT_TABLE()
 
-    CAboutDialog::CAboutDialog(
-        wxWindow* Parent, wxWindowID Id,
-        const wxString& Title, const wxPoint& Pos, const wxSize& Size,
-        long Style) :
+    CAboutDialog::CAboutDialog(wxWindow* Parent, wxWindowID Id, const wxString& Title, const wxPoint& Pos, const wxSize& Size, long Style) :
         wxDialog(Parent, Id, Title, Pos, Size, Style)
     {
 		// Initialize class variables.
@@ -63,34 +60,20 @@ namespace WinRuler
 
         // Create static bitmap on top.
         m_pHeaderStaticBitmap =
-            new wxStaticBitmap(
-                this, wxID_ANY,
-                wxBitmap("../../../../Resources/About.png", wxBITMAP_TYPE_PNG),
-                wxDefaultPosition, wxSize(600, 300), 0);
+            new wxStaticBitmap(this, wxID_ANY, wxBitmap("../../../../Resources/About.png", wxBITMAP_TYPE_PNG), wxDefaultPosition, wxSize(600, 300), 0);
 
         // Create static texts.
-        m_pVersionStaticText =
-            new wxStaticText(
-                    this, wxID_ANY,
-                    wxString("Version 0.0.1"));
-        m_pCopyrightStaticText =
-            new wxStaticText(
-                    this, wxID_ANY,
-                    wxString(
-                        "Copyright © 2024-2026 Piotr Domanski and WinRuler "
-                        "programmers team."));
+        m_pVersionStaticText = new wxStaticText(this, wxID_ANY, wxString("Version 0.0.1"));
+        m_pCopyrightStaticText = new wxStaticText(this, wxID_ANY, wxString("Copyright © 2024-2026 Piotr Domanski and WinRuler programmers team."));
 
         // Create bottom panel.
-        m_pBottomPanel =
-            new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 40));
+        m_pBottomPanel = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, 40));
 
         // Create License button.
-        m_pLicenseButton =
-            new wxButton(m_pBottomPanel, ID_LICENSE_BUTTON, "&License");
+        m_pLicenseButton = new wxButton(m_pBottomPanel, ID_LICENSE_BUTTON, "&License");
 
         // Create Close button.
-        m_pCloseButton =
-            new wxButton(m_pBottomPanel, wxID_OK, "&Close");
+        m_pCloseButton = new wxButton(m_pBottomPanel, wxID_OK, "&Close");
     }
 
     void CAboutDialog::SetupSizers()
@@ -98,15 +81,12 @@ namespace WinRuler
         // Create 2 wxBoxSizers and set layout.
         wxBoxSizer* pSizer1 = new wxBoxSizer(wxVERTICAL);
 
-        wxSizerFlags flags =
-            wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
+        wxSizerFlags flags = wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
 
         pSizer1->Add(m_pHeaderStaticBitmap, flags);
         pSizer1->Add(m_pVersionStaticText, flags);
         pSizer1->Add(m_pCopyrightStaticText, flags);
-        pSizer1->Add(
-            m_pBottomPanel, 
-            wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5));
+        pSizer1->Add(m_pBottomPanel, wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5));
 
         SetSizerAndFit(pSizer1);
 
@@ -136,4 +116,5 @@ namespace WinRuler
         // Destroy class.
         Destroy();
     }
+
 } // end namespace WinRuler

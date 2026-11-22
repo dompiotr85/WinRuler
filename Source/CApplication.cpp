@@ -15,8 +15,7 @@ namespace WinRuler
 		// Set frame appearance to use system theme.
 		SetAppearance(wxApp::Appearance::System);
 
-		// Only in Debug, create our wxLog instance and set it as active
-		// target.
+		// Only in Debug, create our wxLog instance and set it as active target.
 #ifdef _DEBUG
 		m_pLogger = new wxLogWindow(nullptr, "Log", true, false);
 		wxLog::SetActiveTarget(m_pLogger);
@@ -35,21 +34,16 @@ namespace WinRuler
 			g_vPixelPerInch.back() = display.GetPPI();
 		}
 
-		// If our application is executed for the first time, store bool
-		// true here, otherwise store false. We will need that information
-		// bellow.
+		// If our application is executed for the first time, store bool true here, otherwise store false. We will need that information bellow.
 		bool bAppExecForTheFirstTime = ApplicationExecutedForTheFirstTime();
 
 		// Create dynamically (on heap) new CLanguageManager class.
-		m_pLanguageMgr =
-			new CLanguageManager(wxGetCwd() + "../../../../Languages/");
+		m_pLanguageMgr = new CLanguageManager(wxGetCwd() + "../../../../Languages/");
 
-		// Create dynamically (on heap) new CMainFrame class and store it in
-		// mainFrame.
+		// Create dynamically (on heap) new CMainFrame class and store it in mainFrame.
 		m_pMainFrame = new CMainFrame("WinRuler");
 
-		// Set MainFrame client size depending on ruler scale position and
-		// centre it on the screen.
+		// Set MainFrame client size depending on ruler scale position and centre it on the screen.
 		switch (m_pMainFrame->m_eRulerPosition)
 		{
 		case ERulerPosition::rpLeft:
@@ -72,9 +66,7 @@ namespace WinRuler
 
 		// Load application icon and set it on m_pMainFrame.
 		m_pIcon = new wxIcon();
-		if (!m_pIcon->LoadFile(
-				wxString("../../../../Resources/WinRuler.ico"),
-				wxBITMAP_TYPE_ICO))
+		if (!m_pIcon->LoadFile(wxString("../../../../Resources/WinRuler.ico"), wxBITMAP_TYPE_ICO))
 		{ // In case of error, log error message and release m_pIcon instance.
 			wxLogError("Can't load application icon!");
 
@@ -109,10 +101,12 @@ namespace WinRuler
 		}
 
 		// Release m_pMainFrame instance.
-		/*if (m_pMainFrame != nullptr)
+		/*
+		if (m_pMainFrame != nullptr)
 		{
 			wxDELETE(m_pMainFrame);
-		}*/
+		}
+		*/
 
 		// Clear h_vPixelPerInch vector.
 		g_vPixelPerInch.clear();
@@ -129,19 +123,14 @@ namespace WinRuler
 		// Retrieve event type.
 		auto Type = Event.GetEventType();
 
-		// If retrieved event type is motion or left button down or left button
-		// up, then ...
-		if (Type == wxEVT_MOTION ||
-			Type == wxEVT_LEFT_DOWN ||
-			Type == wxEVT_LEFT_UP)
+		// If retrieved event type is motion or left button down or left button up, then ...
+		if (Type == wxEVT_MOTION || Type == wxEVT_LEFT_DOWN || Type == wxEVT_LEFT_UP)
 		{
-			// ... have only go up once; then this subroutine will be called
-			// again.
+			// ... have only go up once; then this subroutine will be called again.
 			//Event.ResumePropagation(100);
 			Event.ResumePropagation(1);
 
-			// Don't return Event_Ignore or Event_Processed, have to let it to
-			// propagate up instead.
+			// Don't return Event_Ignore or Event_Processed, have to let it to propagate up instead.
 			//return Event_Processed;
 		}
 
@@ -154,13 +143,12 @@ namespace WinRuler
 		// Prepare path to our database file.
 		wxString dbPath = wxGetCwd() + "/WinRuler.db";
 
-		// If database file exists, it means that our application was executed
-		// before and database file was already created. Return false.
+		// If database file exists, it means that our application was executed before and database file was already created. Return false.
 		if (wxFileExists(dbPath))
 			return false;
 
-		// If we reach this point, it means that our application is executed
-		// for the first time.
+		// If we reach this point, it means that our application is executed for the first time.
 		return true;
 	}
+
 } // end namespace WinRuler

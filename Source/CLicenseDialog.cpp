@@ -11,10 +11,7 @@ namespace WinRuler
 	EVT_CLOSE(CLicenseDialog::OnClose)
 	END_EVENT_TABLE()
 
-	CLicenseDialog::CLicenseDialog(
-		wxWindow* Parent, wxWindowID Id,
-		const wxString& Title, const wxPoint& Pos, const wxSize& Size,
-		long Style) :
+	CLicenseDialog::CLicenseDialog(wxWindow* Parent, wxWindowID Id, const wxString& Title, const wxPoint& Pos, const wxSize& Size, long Style) :
 		wxDialog(Parent, Id, Title, Pos, Size, Style)
 	{
 		// Initialize class.
@@ -50,13 +47,8 @@ namespace WinRuler
 	    SetClientSize(wxSize(450, 300));
 
 		// Create m_pTextCtrl and load it content from LICENSE file.
-		m_pTextCtrl =
-			new wxRichTextCtrl(
-				this, wxID_ANY, wxEmptyString,
-				wxDefaultPosition, wxSize(450, 200),
-				wxRE_MULTILINE | wxRE_READONLY);
-		if (!m_pTextCtrl->LoadFile(
-				wxString("../../../../LICENSE"), wxRICHTEXT_TYPE_TEXT))
+		m_pTextCtrl = new wxRichTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(450, 200), wxRE_MULTILINE | wxRE_READONLY);
+		if (!m_pTextCtrl->LoadFile(wxString("../../../../LICENSE"), wxRICHTEXT_TYPE_TEXT))
 		{
 			wxLogError("Can not load LICENSE file!");
 		}
@@ -70,12 +62,8 @@ namespace WinRuler
 		// Create wxBoxSizer and fit all components.
 		wxBoxSizer* pSizer = new wxBoxSizer(wxVERTICAL);
 
-		pSizer->Add(
-			m_pTextCtrl,
-			wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5));
-		pSizer->Add(
-			m_pCloseButton,
-			wxSizerFlags().Centre().Border(wxALL, 5));
+		pSizer->Add(m_pTextCtrl, wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5));
+		pSizer->Add(m_pCloseButton, wxSizerFlags().Centre().Border(wxALL, 5));
 
 		SetSizerAndFit(pSizer);
 	}

@@ -24,55 +24,49 @@ namespace WinRuler
 		 * Constructor with default parameters.
 		 *
 		 * \param Parent	Pointer to parent instance.
-		 * \param Id		Window Id. Default: wxID_ANY
-		 * \param Title		Reference to dialog title string.
-		 *					Default: "About WinRuler"
-		 * \param Pos		Dialog position. Default: wxDefaultPosition
-		 * \param Size		Dialog size. Default: wxSize(600, 440)
-		 * \param Style		Dialog style.
-		 *					Default: wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX |
-		 *					wxTAB_TRAVERSAL
-		 **/
+		 * \param Id		Window Id. (Default is wxID_ANY)
+		 * \param Title		Reference to dialog title string. (Default is "About WinRuler")
+		 * \param Pos		Dialog position. (Default is wxDefaultPosition)
+		 * \param Size		Dialog size. (Default is wxSize(600, 440))
+		 * \param Style		Dialog style. (Default is wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL)
+		 */
 		CAboutDialog(
 			wxWindow* Parent, wxWindowID Id = wxID_ANY,
-			const wxString& Title = wxString("About WinRuler"),
-			const wxPoint& Pos = wxDefaultPosition,
-			const wxSize& Size = wxSize(600, 440),
-			long Style = 
-				wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL);
+			const wxString& Title = wxString("About WinRuler"), const wxPoint& Pos = wxDefaultPosition, const wxSize& Size = wxSize(600, 440),
+			long Style = wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL);
 
 		/**
 		 * Default destructor.
-		 **/
+		 */
 		~CAboutDialog();
 
 		/**
 		 * Initializes about dialog with default values.
-		 **/
+		 */
 		void Init();
 
 		/**
 		 * Creates all controls and adds them to the dialog.
-		 **/
+		 */
 		void CreateControls();
 
 		/**
 		 * Sets up the layout of the dialog using sizers.
-		 **/
+		 */
 		void SetupSizers();
 	private:
 		/**
 		 * OnClose() method event.
 		 *
 		 * \param Event		Reference to wxCloseEvent object.
-		 **/
+		 */
 		void OnClose(wxCloseEvent& Event);
 
 		/**
 		 * OnLicenseButtonClicked() method event.
 		 *
 		 * \param Event		Reference to wxCommandEvent object.
-		 **/
+		 */
 		void OnLicenseButtonClicked(wxCommandEvent& Event);
 	private:
 		//! Header static bitmap.

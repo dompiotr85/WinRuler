@@ -49,7 +49,7 @@ namespace WinRuler
 {
 	/**
 	 * MainFrame class definition.
-	 **/
+	 */
 	class CMainFrame :
 		public wxFrame
 	{
@@ -57,7 +57,7 @@ namespace WinRuler
 	private:
 		/**
 		 * PopupMenu event handling methods.
-		 **/
+		 */
 		void OnOptionsClicked(wxCommandEvent& Event);
 		void OnNewRulerLengthClicked(wxCommandEvent& Event);
 		void OnPixelsAsUnitClicked(wxCommandEvent& Event);
@@ -76,104 +76,105 @@ namespace WinRuler
 		 * CMainFrame constructor.
 		 *
 		 * \param Title		Reference to MainFrame title string.
-		 **/
+		 */
 		CMainFrame(const wxString& Title);
 
 		/**
 		 * Default destructor.
-		 **/
+		 */
 		~CMainFrame();
 
 		/**
 		 * Initialize MainFrame.
-		 **/
+		 */
 		void Init();
 
 		/**
 		 * Creates all controls for CMainFrame.
-		 **/
+		 */
 		void CreateControls();
 
 		/**
 		 * Setup sizers.
-		 **/
+		 */
 		void SetupSizers();
 
 		/**
 		 * This method should be called for proper change of ruler's position.
 		 *
 		 * \param NewPosition		New ruler's position that will be set.
-		 **/
+		 */
 		void ChangeRulerPosition(ERulerPosition NewPosition);
 
 		/**
 		 * This method should be called for proper change of StayOnTop state.
 		 *
 		 * \param State		New StayOnTop state.
-		 **/
+		 */
 		void StayOnTop(bool State);
 
 		/**
-		 * This method should be called for proper change of ruler's unit of
-		 * measurement.
+		 * This method should be called for proper change of ruler's unit of measurement.
 		 *
 		 * \param NewUnit	New ruler's unit of measurement.
-		 **/
+		 */
 		void ChangeRulerUnitOfMeasurement(ERulerUnits NewUnit);
 
 		/**
-		 * This method should be called for proper change of the ruler's
-		 * length.
+		 * This method should be called for proper change of the ruler's length.
 		 *
 		 * \param NewLength		New ruler's length.
-		 **/
+		 */
 		void ChangeRulerLength(int NewLength);
 
 		/**
 		 * Loads and prepare ruler's images for background image type drawing.
 		 *
-		 * \return	Returns true if ruler's background image was loaded
-		 *			properly, otherwise false.
-		 **/
+		 * \return	Returns true if ruler's background image was loaded properly, otherwise false.
+		 */
 		bool LoadAndPrepareRulerBackgroundImage();
 
 		/**
-		 * This method loads all settings of the application from sqlite
-		 * database. If application is executed for the first time, there
-		 * are no settings in sqlite database so new table and entries will be
-		 * create.
-		 **/
-		bool LoadSettingsFromDatabase(
-			const wxString& dbPath, std::map<wxString, wxString>& Settings);
+		 * This method loads all settings of the application from sqlite database. If application is executed for the first time, there are no
+		 * settings in sqlite database so new table and entries will be create.
+		 * 
+		 * \param dbPath	Database file path string.
+		 * \param Settings	Reference to std::map where loaded settings will be stored at.
+		 * 
+		 * \return	Returns true if load operation was successful, false otherwise.
+		 */
+		bool LoadSettingsFromDatabase(const wxString& dbPath, std::map<wxString, wxString>& Settings);
 
 		/**
-		 * This method save all settings of the application into sqlite
-		 * database.
-		 **/
-		bool SaveSettingsToDatabase(
-			const wxString& dbPath,
-			const std::map<wxString, wxString>& Settings);
+		 * This method save all settings of the application into sqlite database.
+		 * 
+		 * \param dbPath	Database file path string.
+		 * \param Settings	Reference to std::map from which settings will be retrieved and saved in database file.
+		 * 
+		 * \return	Returns true if save operation was successful, false otherwise.
+		 */
+		bool SaveSettingsToDatabase(const wxString& dbPath, const std::map<wxString, wxString>& Settings);
 
 		/**
 		 * Loads all settings of our application.
-		 **/
+		 */
 		void LoadApplicationSettings();
 
 		/**
 		 * Saves all settings of our application.
-		 **/
+		 */
 		void SaveApplicationSettings();
 
 		/**
 		 * Performs snapping to edges of the screen.
 		 *
 		 * \param Pos		Reference to current position as wxPoint instance.
-		 **/
+		 */
 		void SnapToEdges(wxPoint& Pos);
 
 		/**
 		 * Performs snapping to other windows.
-		 **/
+		 */
 		void SnapToOtherWindows();
 	public:
 		/**
@@ -187,26 +188,26 @@ namespace WinRuler
 		 * OnClose() method event.
 		 *
 		 * \param Event		Reference to wxCloseEvent instance.
-		 **/
+		 */
 		void OnClose(wxCloseEvent& Event);
 
 		/**
 		 * OnMouseEvent() method event.
 		 *
 		 * \param Event		Reference to wxMouseEvent instance.
-		 **/
+		 */
 		void OnMouseEvent(wxMouseEvent& Event);
 
 		/**
 		 * OnMove() method event.
 		 *
 		 * \param Event		Reference to wxMoveEvent instance.
-		 **/
+		 */
 		void OnMove(wxMoveEvent& Event);
 	protected:
 		/**
 		 * Performs initialization of border dragging.
-		 **/
+		 */
 		void BorderDragInit();
 
 		/**
@@ -214,33 +215,32 @@ namespace WinRuler
 		 *
 		 * \param Pos		Reference to wxPoint instance.
 		 *
-		 * @return	Returns hit position described as HT_Pos.
-		 **/
+		 * \return	Returns hit position described as HT_Pos.
+		 */
 		int BorderHitTest(const wxPoint& Pos);
 
 		/**
 		 * Sets resize cursor for specified hit position.
 		 *
 		 * \param htPos		Hit position specified.
-		 **/
+		 */
 		void SetResizeCursor(int HitPos);
 
 		/**
-		 * This method is called when mouse is leaving border specified by
-		 * hit position.
+		 * This method is called when mouse is leaving border specified by hit position.
 		 *
 		 * \param hitPos	Hit position specified.
-		 **/
+		 */
 		void OnLeaveBorder(int HitPos);
 
 		/**
 		 * This method is called when mouse is entering border.
-		 **/
+		 */
 		void OnEnterBorder();
 
 		/**
-		 * This method is called when
-		 **/
+		 * This method is called when.
+		 */
 		void ResizeSize(const wxPoint& Pos);
 	public:
 		//! Ruler's language file.
@@ -271,8 +271,7 @@ namespace WinRuler
 		//! Ruler's background image that act as skin.
 		wxString m_sRulerBackgroundImagePath = wxString("");
 
-		//! wxBitmaps for clipped background image. Those bitmaps are used for
-		//! drawing ruler when m_eRulerBackgroundType is in btImage mode.
+		//! wxBitmaps for clipped background image. Those bitmaps are used for drawing ruler when m_eRulerBackgroundType is in btImage mode.
 		wxBitmap m_RulerBackgroundBitmapLeftH;
 		wxBitmap m_RulerBackgroundBitmapMiddleH;
 		wxBitmap m_RulerBackgroundBitmapRightH;
@@ -319,8 +318,7 @@ namespace WinRuler
 		//! Snap to edges of visible windows distance value.
 		int m_iSnapToOtherWindowsDistance = 4;
 	public:
-		//! Pointer to CDrawPanel instance, which is used for all drawing of
-		//! our ruler.
+		//! Pointer to CDrawPanel instance, which is used for all drawing of our ruler.
 		CDrawPanel* m_pDrawPanel;
 
 		//! Pointer to CAboutDialog instance.

@@ -1,5 +1,5 @@
 /**
- * Copyright   2024-2026 Piotr Domanski
+ * Copyright © 2024-2026 Piotr Domanski
  * Licensed under the MIT license.
  **/
 
@@ -11,41 +11,22 @@ namespace WinRuler
 	BEGIN_EVENT_TABLE(COptionsDialog, wxDialog)
 
 	EVT_CLOSE(COptionsDialog::OnClose)
-	EVT_CHOICE(
-		ID_BackgroundTypeChoice,
-		COptionsDialog::OnBackgroundTypeChoiceChanged)
-	EVT_CHECKBOX(
-		ID_RulerTransparency,
-		COptionsDialog::OnRulerTransparencyCheckBoxClicked)
-	EVT_CHOICE(
-		ID_CalibrateUnitOfMeasurementTypeChoice,
-		COptionsDialog::OnCalibrateUnitOfMeasurementTypeChoiceChanged)
-	EVT_BUTTON(
-		ID_VerticalRulerIncreaseButton,
-		COptionsDialog::OnVerticalRulerIncreaseButtonClicked)
-	EVT_BUTTON(
-		ID_VerticalRulerDecreaseButton,
-		COptionsDialog::OnVerticalRulerDecreaseButtonClicked)
-	EVT_BUTTON(
-		ID_HorizontalRulerIncreaseButton,
-		COptionsDialog::OnHorizontalRulerIncreaseButtonClicked)
-	EVT_BUTTON(
-		ID_HorizontalRulerDecreaseButton,
-		COptionsDialog::OnHorizontalRulerDecreaseButtonClicked)
+	EVT_CHOICE(ID_BackgroundTypeChoice, COptionsDialog::OnBackgroundTypeChoiceChanged)
+	EVT_CHECKBOX(ID_RulerTransparency, COptionsDialog::OnRulerTransparencyCheckBoxClicked)
+	EVT_CHOICE(ID_CalibrateUnitOfMeasurementTypeChoice, COptionsDialog::OnCalibrateUnitOfMeasurementTypeChoiceChanged)
+	EVT_BUTTON(ID_VerticalRulerIncreaseButton, COptionsDialog::OnVerticalRulerIncreaseButtonClicked)
+	EVT_BUTTON(ID_VerticalRulerDecreaseButton, COptionsDialog::OnVerticalRulerDecreaseButtonClicked)
+	EVT_BUTTON(ID_HorizontalRulerIncreaseButton, COptionsDialog::OnHorizontalRulerIncreaseButtonClicked)
+	EVT_BUTTON(ID_HorizontalRulerDecreaseButton, COptionsDialog::OnHorizontalRulerDecreaseButtonClicked)
+
 #ifdef WR_WINDOWS // If platform is Windows.
-	EVT_CHECKBOX(
-		ID_SnapToEdgesOfScreen,
-		COptionsDialog::OnSnapToEdgesOfScreenCheckBoxClicked)
-	EVT_CHECKBOX(
-		ID_SnapToOtherWindows,
-		COptionsDialog::OnSnapToOtherWindowsCheckBoxClicked)
+	EVT_CHECKBOX(ID_SnapToEdgesOfScreen, COptionsDialog::OnSnapToEdgesOfScreenCheckBoxClicked)
+	EVT_CHECKBOX(ID_SnapToOtherWindows, COptionsDialog::OnSnapToOtherWindowsCheckBoxClicked)
 #endif
 
 	END_EVENT_TABLE()
 
-	COptionsDialog::COptionsDialog(
-		wxWindow* Parent, wxWindowID Id, const wxString& Title,
-		const wxPoint& Pos, const wxSize& Size, long Style) :
+	COptionsDialog::COptionsDialog(wxWindow* Parent, wxWindowID Id, const wxString& Title, const wxPoint& Pos, const wxSize& Size, long Style) :
 		wxDialog(Parent, Id, Title, Pos, Size, Style)
 	{
 		// Initialize class.
@@ -152,7 +133,7 @@ namespace WinRuler
 	void COptionsDialog::CreateControls()
 	{
 		// Set client size.
-		// @todo	Right now code below is a dirty hack.
+		// todo: Right now code below is a dirty hack.
 #ifdef WR_LINUX // If platform is Linux.
 		int cWidth = 700;
 		int cHeight = 860;
@@ -171,14 +152,13 @@ namespace WinRuler
         SetClientSize(wxSize(cWidth, cHeight));
 
 		// Create Notebook.
-		m_pNotebook =
-			new wxNotebook(
-				this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxNB_TOP);
+		m_pNotebook = new wxNotebook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxNB_TOP);
 		m_pNotebook->SetMaxClientSize(wxSize(cWidth, cHeight));
 
 		// Create Notebook pages.
 		m_pRulerPanel = new wxPanel(m_pNotebook, wxID_ANY);
 		m_pCalibrationPanel = new wxPanel(m_pNotebook, wxID_ANY);
+
 #ifdef WR_WINDOWS // If platform is Windows.
 		m_pAdditionalFeaturesPanel = new wxPanel(m_pNotebook, wxID_ANY);
 #endif
@@ -195,9 +175,9 @@ namespace WinRuler
 		// Add created notebook pages to notebook.
 		m_pNotebook->AddPage(m_pRulerPanel, wxString("Ruler"));
 		m_pNotebook->AddPage(m_pCalibrationPanel, wxString("Calibration"));
+
 #ifdef WR_WINDOWS // If platform is Windows.
-		m_pNotebook->AddPage(
-            m_pAdditionalFeaturesPanel, wxString("Additional features"));
+		m_pNotebook->AddPage(m_pAdditionalFeaturesPanel, wxString("Additional features"));
 #endif
 
 		// Add BottomPanel and OKButton.
@@ -220,10 +200,8 @@ namespace WinRuler
 		// Create wxBoxSizer and fit our Notebook and Bottom panel.
 		wxBoxSizer* pBoxSizer = new wxBoxSizer(wxVERTICAL);
 
-		wxSizerFlags flags1 =
-			wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
-		wxSizerFlags flags2 =
-			wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5);
+		wxSizerFlags flags1 = wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
+		wxSizerFlags flags2 = wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5);
 
 		pBoxSizer->Add(m_pNotebook, flags2);
 		pBoxSizer->Add(m_pBottomPanel, flags1);
@@ -281,9 +259,8 @@ namespace WinRuler
 
 		// Draw ruler's surface on specified display context.
 		pMainFrame->m_pDrawPanel->DrawRulerSurface(
-			dc, surfaceRect,
-			ERulerPosition::rpLeft,
-			pMainFrame->m_eRulerBackgroundType,
+			dc, surfaceRect, ERulerPosition::rpLeft, 
+			pMainFrame->m_eRulerBackgroundType, 
 			pMainFrame->m_cRulerBackgroundColour,
 			pMainFrame->m_cRulerBackgroundStartColour,
 			pMainFrame->m_cRulerBackgroundEndColour,
@@ -295,8 +272,7 @@ namespace WinRuler
 			pMainFrame->m_RulerBackgroundBitmapBottomV);
 
 		// Draw ruler's scale.
-		int nSelection =
-			m_pCalibrateUnitOfMeasurementTypeChoice->GetSelection();
+		int nSelection = m_pCalibrateUnitOfMeasurementTypeChoice->GetSelection();
 		ERulerUnits rulerUnits = ERulerUnits::ruCentimetres;
 
 		// If selection is valid, set ruler units to selected one.
@@ -315,20 +291,18 @@ namespace WinRuler
 			}
 		}
 		else // If selection is invalid, set ruler units to default one.
+		{
 			rulerUnits = ERulerUnits::ruCentimetres;
+		}
 
-		pMainFrame->m_pDrawPanel->DrawRulerScale(
-			dc, surfaceRect, pMainFrame->m_cRulerScaleColour,
-			ERulerPosition::rpLeft, rulerUnits);
+		pMainFrame->m_pDrawPanel->DrawRulerScale(dc, surfaceRect, pMainFrame->m_cRulerScaleColour, ERulerPosition::rpLeft, rulerUnits);
 
 		// Draw ruler's markers.
 		pMainFrame->m_pDrawPanel->DrawRulerMarkers(
-			dc, surfaceRect,
-			ERulerPosition::rpLeft,
+			dc, surfaceRect, ERulerPosition::rpLeft,
 			pMainFrame->m_eRulerUnits,
 			pMainFrame->m_cRulerScaleColour,
-			pMainFrame->m_cFirstMarkerColour,
-			pMainFrame->m_cSecondMarkerColour,
+			pMainFrame->m_cFirstMarkerColour, pMainFrame->m_cSecondMarkerColour,
 			-1, -1);
 	}
 
@@ -343,22 +317,15 @@ namespace WinRuler
 
 		// Draw ruler's surface.
 		pMainFrame->m_pDrawPanel->DrawRulerSurface(
-			dc, surfaceRect,
-			ERulerPosition::rpTop,
+			dc, surfaceRect, ERulerPosition::rpTop,
 			pMainFrame->m_eRulerBackgroundType,
 			pMainFrame->m_cRulerBackgroundColour,
-			pMainFrame->m_cRulerBackgroundStartColour,
-			pMainFrame->m_cRulerBackgroundEndColour,
-			pMainFrame->m_RulerBackgroundBitmapLeftH,
-			pMainFrame->m_RulerBackgroundBitmapMiddleH,
-			pMainFrame->m_RulerBackgroundBitmapRightH,
-			pMainFrame->m_RulerBackgroundBitmapTopV,
-			pMainFrame->m_RulerBackgroundBitmapMiddleV,
-			pMainFrame->m_RulerBackgroundBitmapBottomV);
+			pMainFrame->m_cRulerBackgroundStartColour, pMainFrame->m_cRulerBackgroundEndColour,
+			pMainFrame->m_RulerBackgroundBitmapLeftH, pMainFrame->m_RulerBackgroundBitmapMiddleH, pMainFrame->m_RulerBackgroundBitmapRightH, 
+			pMainFrame->m_RulerBackgroundBitmapTopV, pMainFrame->m_RulerBackgroundBitmapMiddleV, pMainFrame->m_RulerBackgroundBitmapBottomV);
 
 		// Draw ruler's scale.
-		int nSelection =
-			m_pCalibrateUnitOfMeasurementTypeChoice->GetSelection();
+		int nSelection = m_pCalibrateUnitOfMeasurementTypeChoice->GetSelection();
 		ERulerUnits rulerUnits = ERulerUnits::ruCentimetres;
 
 		// If selection is valid, set ruler units to selected one.
@@ -377,20 +344,18 @@ namespace WinRuler
 			}
 		}
 		else // If selection is invalid, set ruler units to default one.
+		{
 			rulerUnits = ERulerUnits::ruCentimetres;
+		}
 
-		pMainFrame->m_pDrawPanel->DrawRulerScale(
-			dc, surfaceRect, pMainFrame->m_cRulerScaleColour,
-			ERulerPosition::rpTop, rulerUnits);
+		pMainFrame->m_pDrawPanel->DrawRulerScale(dc, surfaceRect, pMainFrame->m_cRulerScaleColour, ERulerPosition::rpTop, rulerUnits);
 
 		// Draw ruler's markers.
 		pMainFrame->m_pDrawPanel->DrawRulerMarkers(
-			dc, surfaceRect,
-			ERulerPosition::rpTop,
+			dc, surfaceRect, ERulerPosition::rpTop,
 			pMainFrame->m_eRulerUnits,
 			pMainFrame->m_cRulerScaleColour,
-			pMainFrame->m_cFirstMarkerColour,
-			pMainFrame->m_cSecondMarkerColour,
+			pMainFrame->m_cFirstMarkerColour, pMainFrame->m_cSecondMarkerColour,
 			-1, -1);
 	}
 
@@ -400,9 +365,7 @@ namespace WinRuler
 		CMainFrame* pMainFrame = static_cast<CMainFrame*>(this->GetParent());
 
 		// Create ruler background StaticBox.
-		m_pBackgroundStaticBox =
-			new wxStaticBox(
-				m_pRulerPanel, wxID_ANY, wxString("Background"));
+		m_pBackgroundStaticBox = new wxStaticBox(m_pRulerPanel, wxID_ANY, wxString("Background"));
 
 		// Create ruler background type choice.
 		wxArrayString Choices;
@@ -410,120 +373,61 @@ namespace WinRuler
 		Choices.Add(wxString("Gradient"));
 		Choices.Add(wxString("Image"));
 
-		m_pBackgroundTypeText =
-			new wxStaticText(
-				m_pBackgroundStaticBox, wxID_ANY,
-				wxString("Ruler background type:"));
-		m_pBackgroundTypeChoice =
-			new wxChoice(
-				m_pBackgroundStaticBox, ID_BackgroundTypeChoice,
-				wxDefaultPosition, wxDefaultSize,
-				Choices);
+		m_pBackgroundTypeText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxString("Ruler background type:"));
+		m_pBackgroundTypeChoice = new wxChoice(m_pBackgroundStaticBox, ID_BackgroundTypeChoice, wxDefaultPosition, wxDefaultSize, Choices);
 
 		// Select current ruler background type.
 		m_pBackgroundTypeChoice->Select(pMainFrame->m_eRulerBackgroundType);
 
 		// Create ruler background colours picker.
-		m_pBackgroundColourText =
-			new wxStaticText(
-				m_pBackgroundStaticBox, wxID_ANY,
-				wxString("Ruler background colour:"));
-		m_pBackgroundColourPicker =
+		m_pBackgroundColourText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxString("Ruler background colour:"));
+		m_pBackgroundColourPicker = 
 			new wxColourPickerCtrl(
-				m_pBackgroundStaticBox, wxID_ANY,
-				pMainFrame->m_cRulerBackgroundColour,
-				wxDefaultPosition, wxDefaultSize,
-				wxCLRP_SHOW_LABEL);
+				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_cRulerBackgroundColour,
+				wxDefaultPosition, wxDefaultSize, wxCLRP_SHOW_LABEL);
 
 		// Create ruler background start and end colour picker.
-		m_pBackgroundStartEndColourText =
-			new wxStaticText(
-				m_pBackgroundStaticBox, wxID_ANY,
-				wxString("Ruler background start and end colour:"));
+		m_pBackgroundStartEndColourText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxString("Ruler background start and end colour:"));
 		m_pBackgroundStartColourPicker =
 			new wxColourPickerCtrl(
-				m_pBackgroundStaticBox, wxID_ANY,
-				pMainFrame->m_cRulerBackgroundStartColour,
-				wxDefaultPosition, wxDefaultSize,
-				wxCLRP_SHOW_LABEL);
+				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_cRulerBackgroundStartColour, wxDefaultPosition, wxDefaultSize, wxCLRP_SHOW_LABEL);
 		m_pBackgroundEndColourPicker =
 			new wxColourPickerCtrl(
-				m_pBackgroundStaticBox, wxID_ANY,
-				pMainFrame->m_cRulerBackgroundEndColour,
-				wxDefaultPosition, wxDefaultSize,
-				wxCLRP_SHOW_LABEL);
+				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_cRulerBackgroundEndColour, wxDefaultPosition, wxDefaultSize, wxCLRP_SHOW_LABEL);
 
 		// Create ruler background image picker.
-		m_pBackgroundImageText =
-			new wxStaticText(
-				m_pBackgroundStaticBox, wxID_ANY,
-				wxString("Ruler background image:"));
-		m_pBackgroundImagePicker =
-			new wxFilePickerCtrl(
-				m_pBackgroundStaticBox, wxID_ANY,
-				pMainFrame->m_sRulerBackgroundImagePath);
+		m_pBackgroundImageText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxString("Ruler background image:"));
+		m_pBackgroundImagePicker = new wxFilePickerCtrl(m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_sRulerBackgroundImagePath);
 
-		m_pScaleAndMarkersStaticBox =
-			new wxStaticBox(
-				m_pRulerPanel, wxID_ANY, wxString("Scale and markers"));
+		m_pScaleAndMarkersStaticBox = new wxStaticBox(m_pRulerPanel, wxID_ANY, wxString("Scale and markers"));
 
 		// Create ruler scale colour picker.
-		m_pRulerScaleColourText =
-			new wxStaticText(
-				m_pScaleAndMarkersStaticBox, wxID_ANY,
-				wxString("Ruler scale colour:"));
-		m_pRulerScaleColourPicker =
-			new wxColourPickerCtrl(
-				m_pScaleAndMarkersStaticBox, wxID_ANY,
-				pMainFrame->m_cRulerScaleColour);
+		m_pRulerScaleColourText = new wxStaticText(m_pScaleAndMarkersStaticBox, wxID_ANY, wxString("Ruler scale colour:"));
+		m_pRulerScaleColourPicker = new wxColourPickerCtrl(m_pScaleAndMarkersStaticBox, wxID_ANY, pMainFrame->m_cRulerScaleColour);
 
 		// Create ruler first and second marker colour.
-		m_pRulerFirstMarkerColourText =
-			new wxStaticText(
-				m_pScaleAndMarkersStaticBox, wxID_ANY,
-				wxString("Ruler first marker colour:"));
-		m_pFirstMarkerColourPicker =
-			new wxColourPickerCtrl(
-				m_pScaleAndMarkersStaticBox, wxID_ANY,
-				pMainFrame->m_cFirstMarkerColour);
+		m_pRulerFirstMarkerColourText = new wxStaticText(m_pScaleAndMarkersStaticBox, wxID_ANY, wxString("Ruler first marker colour:"));
+		m_pFirstMarkerColourPicker = new wxColourPickerCtrl(m_pScaleAndMarkersStaticBox, wxID_ANY, pMainFrame->m_cFirstMarkerColour);
 
-		m_pRulerSecondMarkerColourText =
-			new wxStaticText(
-				m_pScaleAndMarkersStaticBox, wxID_ANY,
-				wxString("Ruler second marker colour:"));
-		m_pSecondMarkerColourPicker =
-			new wxColourPickerCtrl(
-				m_pScaleAndMarkersStaticBox, wxID_ANY,
-				pMainFrame->m_cSecondMarkerColour);
+		m_pRulerSecondMarkerColourText = new wxStaticText(m_pScaleAndMarkersStaticBox, wxID_ANY, wxString("Ruler second marker colour:"));
+		m_pSecondMarkerColourPicker = new wxColourPickerCtrl(m_pScaleAndMarkersStaticBox, wxID_ANY, pMainFrame->m_cSecondMarkerColour);
 
 		// Create wxStaticBox for Special options.
-		m_pSpecialOptionsStaticBox =
-			new wxStaticBox(
-				m_pRulerPanel, wxID_ANY, wxString("Special options"));
+		m_pSpecialOptionsStaticBox = new wxStaticBox(m_pRulerPanel, wxID_ANY, wxString("Special options"));
 
 		// Create new ruler transparency check box.
-		m_pRulerTransparencyCheckBox =
-			new wxCheckBox(
-				m_pSpecialOptionsStaticBox, ID_RulerTransparency,
-				wxString("Ruler transparency"));
-		m_pRulerTransparencyCheckBox->SetValue(
-			pMainFrame->m_bRulerTransparency);
+		m_pRulerTransparencyCheckBox = new wxCheckBox(m_pSpecialOptionsStaticBox, ID_RulerTransparency, wxString("Ruler transparency"));
+		m_pRulerTransparencyCheckBox->SetValue(pMainFrame->m_bRulerTransparency);
 
 		// Create new ruler transparency slider.
-		m_pRulerTransparencyText =
-			new wxStaticText(
-				m_pSpecialOptionsStaticBox, wxID_ANY,
-				wxString("Ruler transparency value:"));
+		m_pRulerTransparencyText = new wxStaticText(m_pSpecialOptionsStaticBox, wxID_ANY, wxString("Ruler transparency value:"));
 
 		m_pRulerTransparencySlider =
 			new wxSlider(
-				m_pSpecialOptionsStaticBox, wxID_ANY,
-				static_cast<int>(pMainFrame->m_iRulerTransparencyValue),
-				0, 255, wxDefaultPosition, wxDefaultSize,
-				wxSL_HORIZONTAL | wxSL_VALUE_LABEL);
+				m_pSpecialOptionsStaticBox, wxID_ANY, static_cast<int>(pMainFrame->m_iRulerTransparencyValue), 0, 255, 
+				wxDefaultPosition, wxDefaultSize, wxSL_HORIZONTAL | wxSL_VALUE_LABEL);
 
-		// At the end of ruler page creation, enable proper items depending on
-		// current settings.
+		// At the end of ruler page creation, enable proper items depending on current settings.
 		switch (pMainFrame->m_eRulerBackgroundType)
 		{
 		case btSolid:
@@ -573,99 +477,51 @@ namespace WinRuler
 	void COptionsDialog::CreateCalibrationPageControls()
 	{
 		// Create Calibrate static box.
-		m_pCalibrateStaticBox =
-			new wxStaticBox(
-				m_pCalibrationPanel, wxID_ANY, wxString("Calibrate"));
+		m_pCalibrateStaticBox = new wxStaticBox(m_pCalibrationPanel, wxID_ANY, wxString("Calibrate"));
 
 		// Create Calibrate information text.
 		m_pCalibrateInfoText =
 			new wxStaticText(
 				m_pCalibrateStaticBox, wxID_ANY,
 				wxString(
-					"WinRuler is based on a operating system factor that "
-					"provides the vertical and horizontal pixels per inch "
-					"(PPI). In some computer configurations (often in "
-					"laptops), this factor indicates a default value of 96 "
-					"pixels per inch, which is not the correct one. This "
-					"value is not accurate, giving an incorrect scale in our "
-					"screen ruler. Manual calibration of the PPI value for "
-					"the height and width of the screen solves this problem. "
-					"This calibration is set only for WinRuler application. "
-					"To properly calibrate WinRuler, please put a real ruler "
-					"on your computer screen close to the displayed scale and "
-					"calibrate the scale on the screen by pressing the "
-					"""Increase"" or ""Decrease"" button. Note that you must "
-					"calibrate horizontal and vertical PPI values. After "
-					"proper calibration, the ruler should indicate the "
-					"correct distances."));
+					"WinRuler is based on a operating system factor that provides the vertical and horizontal pixels per inch (PPI). In some "
+					"computer configurations (often in laptops), this factor indicates a default value of 96 pixels per inch, which is not "
+					"the correct one. This value is not accurate, giving an incorrect scale in our screen ruler. Manual calibration of the PPI "
+					"value for the height and width of the screen solves this problem. This calibration is set only for WinRuler application. "
+					"To properly calibrate WinRuler, please put a real ruler on your computer screen close to the displayed scale and "
+					"calibrate the scale on the screen by pressing the ""Increase"" or ""Decrease"" button. Note that you must calibrate "
+					"horizontal and vertical PPI values. After proper calibration, the ruler should indicate the correct distances."));
 
 		// Create unit of measurement type choice.
 		wxArrayString Choices;
 		Choices.Add(wxString("Centimetres"));
 		Choices.Add(wxString("Inches"));
 
-		m_pCalibrateUnitOfMeasurementTypeText =
-			new wxStaticText(
-					m_pCalibrateStaticBox, wxID_ANY,
-					wxString("Unit of measurement type:"));
+		m_pCalibrateUnitOfMeasurementTypeText = new wxStaticText(m_pCalibrateStaticBox, wxID_ANY, wxString("Unit of measurement type:"));
 
-		m_pCalibrateUnitOfMeasurementTypeChoice =
-			new wxChoice(
-					m_pCalibrateStaticBox,
-					ID_CalibrateUnitOfMeasurementTypeChoice,
-					wxDefaultPosition, wxDefaultSize, Choices);
+		m_pCalibrateUnitOfMeasurementTypeChoice = 
+			new wxChoice(m_pCalibrateStaticBox, ID_CalibrateUnitOfMeasurementTypeChoice, wxDefaultPosition, wxDefaultSize, Choices);
 
 		// Select current unit of measurement type.
 		m_pCalibrateUnitOfMeasurementTypeChoice->Select(0);
 
-
-
-		// Create vertical and horizontal panels that will display rulers for
-		// calibration. Create also Increase and Decrease buttons for vertical
+		// Create vertical and horizontal panels that will display rulers for calibration. Create also Increase and Decrease buttons for vertical
 		// and horizontal ruler.
-		m_pVRulerPanel =
-			new wxPanel(
-				m_pCalibrateStaticBox, wxID_ANY,
-				wxDefaultPosition, wxSize(60, 200));
-		m_pVRulerPanel->Bind(
-			wxEVT_PAINT, &COptionsDialog::VRulerPanel_OnPaintEvent, this);
+		m_pVRulerPanel = new wxPanel(m_pCalibrateStaticBox, wxID_ANY, wxDefaultPosition, wxSize(60, 200));
+		m_pVRulerPanel->Bind(wxEVT_PAINT, &COptionsDialog::VRulerPanel_OnPaintEvent, this);
 
-		m_pV_IncButton =
-			new wxButton(
-				m_pCalibrateStaticBox, ID_VerticalRulerIncreaseButton,
-				wxString("&Increase"));
-		m_pV_DecButton =
-			new wxButton(
-				m_pCalibrateStaticBox, ID_VerticalRulerDecreaseButton,
-				wxString("&Decrease"));
+		m_pV_IncButton = new wxButton(m_pCalibrateStaticBox, ID_VerticalRulerIncreaseButton, wxString("&Increase"));
+		m_pV_DecButton = new wxButton(m_pCalibrateStaticBox, ID_VerticalRulerDecreaseButton, wxString("&Decrease"));
 
-		m_pHRulerPanel =
-			new wxPanel(
-				m_pCalibrateStaticBox, wxID_ANY,
-				wxDefaultPosition, wxSize(200, 60));
-		m_pHRulerPanel->Bind(
-			wxEVT_PAINT, &COptionsDialog::HRulerPanel_OnPaintEvent, this);
+		m_pHRulerPanel = new wxPanel(m_pCalibrateStaticBox, wxID_ANY, wxDefaultPosition, wxSize(200, 60));
+		m_pHRulerPanel->Bind(wxEVT_PAINT, &COptionsDialog::HRulerPanel_OnPaintEvent, this);
 
-		m_pH_IncButton =
-			new wxButton(
-				m_pCalibrateStaticBox, ID_HorizontalRulerIncreaseButton,
-				wxString("&Increase"));
-		m_pH_DecButton =
-			new wxButton(
-				m_pCalibrateStaticBox, ID_HorizontalRulerDecreaseButton,
-				wxString("&Decrease"));
+		m_pH_IncButton = new wxButton(m_pCalibrateStaticBox, ID_HorizontalRulerIncreaseButton, wxString("&Increase"));
+		m_pH_DecButton = new wxButton(m_pCalibrateStaticBox, ID_HorizontalRulerDecreaseButton, wxString("&Decrease"));
 
 		// Create vertical and horizontal PPI static texts.
-		m_pVPPIStaticText =
-			new wxStaticText(
-				m_pCalibrateStaticBox, wxID_ANY,
-				wxString::Format(
-					"Vertical PPI: %d", g_vPixelPerInch[0].GetY()));
-		m_pHPPIStaticText =
-			new wxStaticText(
-				m_pCalibrateStaticBox, wxID_ANY,
-				wxString::Format(
-					"Horizontal PPI: %d", g_vPixelPerInch[0].GetX()));
+		m_pVPPIStaticText = new wxStaticText(m_pCalibrateStaticBox, wxID_ANY, wxString::Format("Vertical PPI: %d", g_vPixelPerInch[0].GetY()));
+		m_pHPPIStaticText = new wxStaticText(m_pCalibrateStaticBox, wxID_ANY, wxString::Format("Horizontal PPI: %d", g_vPixelPerInch[0].GetX()));
 	}
 
 	void COptionsDialog::CreateAdditionalFeaturesPageControls()
@@ -675,93 +531,61 @@ namespace WinRuler
 		CMainFrame* pMainFrame = static_cast<CMainFrame*>(this->GetParent());
 
 		// Create snap to edges of the screen static box.
-		m_pSnapToEdgesOfScreenStaticBox =
-			new wxStaticBox(
-				m_pAdditionalFeaturesPanel, wxID_ANY,
-				wxString("Snap ruler to edges of the screen"));
+		m_pSnapToEdgesOfScreenStaticBox = new wxStaticBox(m_pAdditionalFeaturesPanel, wxID_ANY, wxString("Snap ruler to edges of the screen"));
 
 		// Create snap to edges of the screen check box.
 		m_pSnapToEdgesOfScreenCheckBox =
-			new wxCheckBox(
-				m_pSnapToEdgesOfScreenStaticBox, ID_SnapToEdgesOfScreen,
-				wxString("Enable snapping to edges of the screen"));
-		m_pSnapToEdgesOfScreenCheckBox->SetValue(
-			pMainFrame->m_bSnapToEdgesOfScreen);
+			new wxCheckBox(m_pSnapToEdgesOfScreenStaticBox, ID_SnapToEdgesOfScreen, wxString("Enable snapping to edges of the screen"));
+		m_pSnapToEdgesOfScreenCheckBox->SetValue(pMainFrame->m_bSnapToEdgesOfScreen);
 
 		// Create snap to edges of the screen static text.
-		m_pSnapToEdgesOfScreenStaticText =
-			new wxStaticText(
-				m_pSnapToEdgesOfScreenStaticBox, wxID_ANY,
-				wxString("Snap to edges of the screen distance:"));
+		m_pSnapToEdgesOfScreenStaticText = 
+			new wxStaticText(m_pSnapToEdgesOfScreenStaticBox, wxID_ANY, wxString("Snap to edges of the screen distance:"));
 
-		// If snap to edges of the screen is enabled, enable also
-		// our static text. Otherwise disable it.
-		m_pSnapToEdgesOfScreenStaticText->Enable(
-			pMainFrame->m_bSnapToEdgesOfScreen);
+		// If snap to edges of the screen is enabled, enable also our static text. Otherwise disable it.
+		m_pSnapToEdgesOfScreenStaticText->Enable(pMainFrame->m_bSnapToEdgesOfScreen);
 
 		// Create snap to edges of the screen spin control.
 		m_pSnapToEdgesOfScreenSpinCtrl =
 			new wxSpinCtrl(
-				m_pSnapToEdgesOfScreenStaticBox, wxID_ANY,
-				wxString::Format(
-					"%d", pMainFrame->m_iSnapToEdgesOfScreenDistance),
+				m_pSnapToEdgesOfScreenStaticBox, wxID_ANY, wxString::Format("%d", pMainFrame->m_iSnapToEdgesOfScreenDistance), 
 				wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 2, 10);
 
-		// If snap to edges of the screen is enabled, enable also our spin
-		// control. Otherwise disable it.
-		m_pSnapToEdgesOfScreenSpinCtrl->Enable(
-			pMainFrame->m_bSnapToEdgesOfScreen);
+		// If snap to edges of the screen is enabled, enable also our spin control. Otherwise disable it.
+		m_pSnapToEdgesOfScreenSpinCtrl->Enable(pMainFrame->m_bSnapToEdgesOfScreen);
 
 		// Create snap to other windows static box.
-		m_pSnapToOtherWindowsStaticBox =
-			new wxStaticBox(
-				m_pAdditionalFeaturesPanel, wxID_ANY,
-				wxString("Snap ruler to other windows"));
+		m_pSnapToOtherWindowsStaticBox = new wxStaticBox(m_pAdditionalFeaturesPanel, wxID_ANY, wxString("Snap ruler to other windows"));
 
 		// Create snap to other windows check box.
 		m_pSnapToOtherWindowsCheckBox =
-			new wxCheckBox(
-				m_pSnapToOtherWindowsStaticBox, ID_SnapToOtherWindows,
-				wxString("Enable snapping to other windows"));
-		m_pSnapToOtherWindowsCheckBox->SetValue(
-			pMainFrame->m_bSnapToOtherWindows);
+			new wxCheckBox(m_pSnapToOtherWindowsStaticBox, ID_SnapToOtherWindows, wxString("Enable snapping to other windows"));
+		m_pSnapToOtherWindowsCheckBox->SetValue(pMainFrame->m_bSnapToOtherWindows);
 
 		// Create snap to other windows static text.
-		m_pSnapToOtherWindowsStaticText =
-			new wxStaticText(
-				m_pSnapToOtherWindowsStaticBox, wxID_ANY,
-				wxString("Snap to other window distance:"));
+		m_pSnapToOtherWindowsStaticText = new wxStaticText(m_pSnapToOtherWindowsStaticBox, wxID_ANY, wxString("Snap to other window distance:"));
 
-		// If snap to other windows is enabled, enable also our
-		// static box. Otherwise disable it.
-		m_pSnapToOtherWindowsStaticText->Enable(
-			pMainFrame->m_bSnapToOtherWindows);
+		// If snap to other windows is enabled, enable also our static box. Otherwise disable it.
+		m_pSnapToOtherWindowsStaticText->Enable(pMainFrame->m_bSnapToOtherWindows);
 
 		// Create snap to other windows spin control.
 		m_pSnapToOtherWindowsSpinCtrl =
 			new wxSpinCtrl(
-				m_pSnapToOtherWindowsStaticBox, wxID_ANY,
-				wxString::Format(
-					"%d", pMainFrame->m_iSnapToOtherWindowsDistance),
+				m_pSnapToOtherWindowsStaticBox, wxID_ANY, wxString::Format("%d", pMainFrame->m_iSnapToOtherWindowsDistance), 
 				wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 2, 10);
 
-		// If snap to other windows is enabled, enable also our spin control.
-		// Otherwise disable it.
-		m_pSnapToOtherWindowsSpinCtrl->Enable(
-			pMainFrame->m_bSnapToOtherWindows);
+		// If snap to other windows is enabled, enable also our spin control. Otherwise disable it.
+		m_pSnapToOtherWindowsSpinCtrl->Enable(pMainFrame->m_bSnapToOtherWindows);
 #endif
 	}
 
 	void COptionsDialog::SetupRulerPageSizers()
 	{
-		// Create wxBoxSizer and apply it on all components inside
-		// m_pBackgroundStaticBox.
+		// Create wxBoxSizer and apply it on all components inside m_pBackgroundStaticBox.
 		wxBoxSizer* pBackgroundBoxSizer = new wxBoxSizer(wxVERTICAL);
 
-		wxSizerFlags flags1 =
-			wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
-		wxSizerFlags flags2 =
-			wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5);
+		wxSizerFlags flags1 = wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
+		wxSizerFlags flags2 = wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5);
 
 		pBackgroundBoxSizer->AddSpacer(20);
 		pBackgroundBoxSizer->Add(m_pBackgroundTypeText, flags1);
@@ -780,8 +604,7 @@ namespace WinRuler
 
 		m_pBackgroundStaticBox->SetSizerAndFit(pBackgroundBoxSizer);
 
-		// Create wxBoxSizer and apply it on all components inside
-		// m_pRulerStaticBox.
+		// Create wxBoxSizer and apply it on all components inside m_pRulerStaticBox.
 		wxBoxSizer* pScaleAndMarkersBoxSizer = new wxBoxSizer(wxVERTICAL);
 
 		pScaleAndMarkersBoxSizer->AddSpacer(20);
@@ -796,8 +619,7 @@ namespace WinRuler
 
 		m_pScaleAndMarkersStaticBox->SetSizerAndFit(pScaleAndMarkersBoxSizer);
 
-		// Create new wxBoxSizer and apply it on all components inside
-		// m_pSpecialOptionsStaticBox.
+		// Create new wxBoxSizer and apply it on all components inside m_pSpecialOptionsStaticBox.
 		wxBoxSizer* pSpecialOptionsBoxSizer = new wxBoxSizer(wxVERTICAL);
 
 		pSpecialOptionsBoxSizer->AddSpacer(20);
@@ -823,17 +645,14 @@ namespace WinRuler
 		// Create wxBoxSizer and fit all calibrate components.
 		wxBoxSizer* pCalibrateBoxSizer = new wxBoxSizer(wxVERTICAL);
 
-		wxSizerFlags flags1 =
-			wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
-		wxSizerFlags flags2 =
-			wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5);
+		wxSizerFlags flags1 = wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
+		wxSizerFlags flags2 = wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5);
 
 		pCalibrateBoxSizer->AddSpacer(20);
 		pCalibrateBoxSizer->Add(m_pCalibrateInfoText, flags2);
 		pCalibrateBoxSizer->AddSpacer(5);
 		pCalibrateBoxSizer->Add(m_pCalibrateUnitOfMeasurementTypeText, flags1);
-		pCalibrateBoxSizer->Add(
-			m_pCalibrateUnitOfMeasurementTypeChoice, flags1);
+		pCalibrateBoxSizer->Add(m_pCalibrateUnitOfMeasurementTypeChoice, flags1);
 
 		wxBoxSizer* pVerticalSizer = new wxBoxSizer(wxVERTICAL);
 
@@ -882,8 +701,7 @@ namespace WinRuler
 #ifdef WR_WINDOWS // If platform is Windows.
 		wxBoxSizer* pSnappingBoxSizer = new wxBoxSizer(wxVERTICAL);
 
-		wxSizerFlags flags =
-			wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
+		wxSizerFlags flags = wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5);
 
 		pSnappingBoxSizer->Add(m_pSnapToEdgesOfScreenStaticBox, flags);
 		pSnappingBoxSizer->Add(m_pSnapToOtherWindowsStaticBox, flags);
@@ -902,100 +720,82 @@ namespace WinRuler
 		wxBoxSizer* pSnapToOtherWindowsBoxSizer = new wxBoxSizer(wxVERTICAL);
 
 		pSnapToOtherWindowsBoxSizer->AddSpacer(20);
-		pSnapToOtherWindowsBoxSizer->Add(
-			m_pSnapToOtherWindowsCheckBox, flags);
-		pSnapToOtherWindowsBoxSizer->Add(
-			m_pSnapToOtherWindowsStaticText, flags);
-		pSnapToOtherWindowsBoxSizer->Add(
-			m_pSnapToOtherWindowsSpinCtrl, flags);
+		pSnapToOtherWindowsBoxSizer->Add(m_pSnapToOtherWindowsCheckBox, flags);
+		pSnapToOtherWindowsBoxSizer->Add(m_pSnapToOtherWindowsStaticText, flags);
+		pSnapToOtherWindowsBoxSizer->Add(m_pSnapToOtherWindowsSpinCtrl, flags);
 
-		m_pSnapToOtherWindowsStaticBox->SetSizerAndFit(
-			pSnapToOtherWindowsBoxSizer);
+		m_pSnapToOtherWindowsStaticBox->SetSizerAndFit(pSnapToOtherWindowsBoxSizer);
 #endif
 	}
 
-	void COptionsDialog::OnRulerTransparencyCheckBoxClicked(
-        wxCommandEvent& Event)
+	void COptionsDialog::OnRulerTransparencyCheckBoxClicked(wxCommandEvent& Event)
 	{
 		// Retrieve our check box by static casting of Event object.
-		wxCheckBox* pCheckBox =
-            static_cast<wxCheckBox*>(Event.GetEventObject());
+		wxCheckBox* pCheckBox = static_cast<wxCheckBox*>(Event.GetEventObject());
 
-		// If our check box is checked, enable controls bellow. Otherwise
-		// disable controls below.
+		// If our check box is checked, enable controls bellow. Otherwise disable controls below.
 		m_pRulerTransparencyText->Enable(pCheckBox->IsChecked());
 		m_pRulerTransparencySlider->Enable(pCheckBox->IsChecked());
 	}
 
-	void COptionsDialog::OnVerticalRulerIncreaseButtonClicked(
-        wxCommandEvent& Event)
+	void COptionsDialog::OnVerticalRulerIncreaseButtonClicked(wxCommandEvent& Event)
 	{
 		// Increment vertical PPI value by 1.
 		g_vPixelPerInch[0].y++;
 
 		// Update m_pVPPIStaticText label text.
-		m_pVPPIStaticText->SetLabel(
-			wxString::Format("Vertical PPI: %d", g_vPixelPerInch[0].GetY()));
+		m_pVPPIStaticText->SetLabel(wxString::Format("Vertical PPI: %d", g_vPixelPerInch[0].GetY()));
 
 		// Redraw vertical ruler panel.
 		m_pVRulerPanel->Refresh();
 	}
 
-	void COptionsDialog::OnVerticalRulerDecreaseButtonClicked(
-        wxCommandEvent& Event)
+	void COptionsDialog::OnVerticalRulerDecreaseButtonClicked(wxCommandEvent& Event)
 	{
 		// Decrement vertical PPI value by 1.
 		g_vPixelPerInch[0].y--;
 
 		// Update m_pVPPIStaticText label text.
-		m_pVPPIStaticText->SetLabel(
-			wxString::Format("Vertical PPI: %d", g_vPixelPerInch[0].GetY()));
+		m_pVPPIStaticText->SetLabel(wxString::Format("Vertical PPI: %d", g_vPixelPerInch[0].GetY()));
 
 		// Redraw vertical ruler panel.
 		m_pVRulerPanel->Refresh();
 	}
 
-	void COptionsDialog::OnHorizontalRulerIncreaseButtonClicked(
-        wxCommandEvent& Event)
+	void COptionsDialog::OnHorizontalRulerIncreaseButtonClicked(wxCommandEvent& Event)
 	{
 		// Increment horizontal PPI value by 1.
 		g_vPixelPerInch[0].x++;
 
 		// Update m_pHPPIStaticText label text.
-		m_pHPPIStaticText->SetLabel(
-			wxString::Format("Horizontal PPI: %d", g_vPixelPerInch[0].GetX()));
+		m_pHPPIStaticText->SetLabel(wxString::Format("Horizontal PPI: %d", g_vPixelPerInch[0].GetX()));
 
 		// Redraw horizontal ruler panel.
 		m_pHRulerPanel->Refresh();
 	}
 
-	void COptionsDialog::OnHorizontalRulerDecreaseButtonClicked(
-        wxCommandEvent& Event)
+	void COptionsDialog::OnHorizontalRulerDecreaseButtonClicked(wxCommandEvent& Event)
 	{
 		// Decrement horizontal PPI value by 1.
 		g_vPixelPerInch[0].x--;
 
 		// Update m_pHPPIStaticText label text.
-		m_pHPPIStaticText->SetLabel(
-			wxString::Format("Horizontal PPI: %d", g_vPixelPerInch[0].GetX()));
+		m_pHPPIStaticText->SetLabel(wxString::Format("Horizontal PPI: %d", g_vPixelPerInch[0].GetX()));
 
 		// Redraw horizontal ruler panel.
 		m_pHRulerPanel->Refresh();
 	}
 
 #ifdef WR_WINDOWS // If platform is Windows.
-	void COptionsDialog::OnSnapToEdgesOfScreenCheckBoxClicked(
-        wxCommandEvent& Event)
+	void COptionsDialog::OnSnapToEdgesOfScreenCheckBoxClicked(wxCommandEvent& Event)
 	{
 		// Retrieve our MainFrame.
 		CMainFrame* pMainFrame = static_cast<CMainFrame*>(this->GetParent());
 
 		// Retrieve our check box by static casting of Event object.
-		wxCheckBox* pCheckBox =
-            static_cast<wxCheckBox*>(Event.GetEventObject());
+		wxCheckBox* pCheckBox = static_cast<wxCheckBox*>(Event.GetEventObject());
 
-		// If our check box is checked, enable controls below. Otherwise
-		// disable controls below.
+		// If our check box is checked, enable controls below. Otherwise disable controls below.
 		m_pSnapToEdgesOfScreenStaticText->Enable(pCheckBox->IsChecked());
 		m_pSnapToEdgesOfScreenSpinCtrl->Enable(pCheckBox->IsChecked());
 
@@ -1003,18 +803,15 @@ namespace WinRuler
 		pMainFrame->m_bSnapToEdgesOfScreen = pCheckBox->IsChecked();
 	}
 
-	void COptionsDialog::OnSnapToOtherWindowsCheckBoxClicked(
-        wxCommandEvent& Event)
+	void COptionsDialog::OnSnapToOtherWindowsCheckBoxClicked(wxCommandEvent& Event)
 	{
 		// Retrieve CMainFrame pointer.
 		CMainFrame* pMainFrame = static_cast<CMainFrame*>(this->GetParent());
 
 		// Retrieve our check box by static casting of Event object.
-		wxCheckBox* pCheckBox =
-            static_cast<wxCheckBox*>(Event.GetEventObject());
+		wxCheckBox* pCheckBox = static_cast<wxCheckBox*>(Event.GetEventObject());
 
-		// If our check box is checked, enable controls below. Otherwise
-		// disable controls below.
+		// If our check box is checked, enable controls below. Otherwise disable controls below.
 		m_pSnapToOtherWindowsStaticText->Enable(pCheckBox->IsChecked());
 		m_pSnapToOtherWindowsSpinCtrl->Enable(pCheckBox->IsChecked());
 
@@ -1025,8 +822,7 @@ namespace WinRuler
 
 	void COptionsDialog::OnBackgroundTypeChoiceChanged(wxCommandEvent& Event)
 	{
-		// Depending on selected background type, enable or disable proper
-		// controls.
+		// Depending on selected background type, enable or disable proper controls.
 		switch (Event.GetSelection())
 		{
 		case btSolid:
@@ -1062,11 +858,9 @@ namespace WinRuler
 		}
 	}
 
-	void COptionsDialog::OnCalibrateUnitOfMeasurementTypeChoiceChanged(
-		wxCommandEvent& Event)
+	void COptionsDialog::OnCalibrateUnitOfMeasurementTypeChoiceChanged(wxCommandEvent& Event)
 	{
-		// When this event is triggered, we need to redraw both vertical and
-		// horizontal ruler panels.
+		// When this event is triggered, we need to redraw both vertical and horizontal ruler panels.
 		m_pVRulerPanel->Refresh();
 		m_pHRulerPanel->Refresh();
 	}

@@ -6,12 +6,11 @@
 #ifndef _WRPLATFORM_H_
 #define _WRPLATFORM_H_
 
-#if (defined(_WIN32) || defined(_WIN64) || defined(WIN32) ||	\
-	defined(WIN64) || defined(CYGWIN))
- // If platform is all supported Windows versions.
+#if (defined(_WIN32) || defined(_WIN64) || defined(WIN32) || defined(WIN64) || defined(CYGWIN))
+// If platform is all supported Windows versions.
 # define WR_WINDOWS
 #elif (defined(__unix__))
- // If platform is Linux, BSD, or any other Unix-like system.
+// If platform is Linux, BSD, or any other Unix-like system.
 # define WR_LINUX
 #elif (defined(__APPLE__) || defined(__MACH__))
 // If platform is macOS.

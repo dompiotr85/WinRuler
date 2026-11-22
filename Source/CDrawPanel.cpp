@@ -24,6 +24,9 @@ namespace WinRuler
 
     END_EVENT_TABLE()
 
+    /**
+     * Constructor,
+     */
     CDrawPanel::CDrawPanel(wxFrame* pParent) :
         wxPanel(pParent),
         m_bDragging(false)
@@ -31,6 +34,9 @@ namespace WinRuler
         // No code.
     }
 
+    /**
+     * Handles mouse events within the ruler's drawing panel.
+     */
     void CDrawPanel::OnMouseEvent(wxMouseEvent& Event)
     {
         wxPoint Pos = Event.GetPosition();
@@ -39,8 +45,7 @@ namespace WinRuler
         if (Event.RightDown())
         {
             // Retrieve pointer to CMainFrame class.
-            CMainFrame* pMainFrame = 
-                static_cast<CMainFrame*>(this->GetParent());
+            CMainFrame* pMainFrame = static_cast<CMainFrame*>(this->GetParent());
 
             // Create pMenu, pRulerPositionMenu.
             wxMenu* pMenu = new wxMenu();
@@ -49,64 +54,43 @@ namespace WinRuler
             // Build pRulerPositionMenu items.
             pRulerPositionMenu->AppendRadioItem(
                 ID_RULER_POSITION_SCALE_ON_LEFT,
-                wxString("Scale on &left side"))->Check(
-                    pMainFrame->m_eRulerPosition == ERulerPosition::rpLeft ? 
-                        true : false);
+                wxString("Scale on &left side"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpLeft ? true : false);
             pRulerPositionMenu->AppendRadioItem(
                 ID_RULER_POSITION_SCALE_ON_RIGHT,
-                wxString("Scale on &right side"))->Check(
-                    pMainFrame->m_eRulerPosition == ERulerPosition::rpRight ? 
-                        true : false);
+                wxString("Scale on &right side"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpRight ? true : false);
             pRulerPositionMenu->AppendRadioItem(
                 ID_RULER_POSITION_SCALE_ON_TOP,
-                wxString("Scale on &top"))->Check(
-                    pMainFrame->m_eRulerPosition == ERulerPosition::rpTop ? 
-                        true : false);
+                wxString("Scale on &top"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpTop ? true : false);
             pRulerPositionMenu->AppendRadioItem(
                 ID_RULER_POSITION_SCALE_ON_BOTTOM,
-                wxString("Scale on &bottom"))->Check(
-                    pMainFrame->m_eRulerPosition == ERulerPosition::rpBottom ?
-                        true : false);
+                wxString("Scale on &bottom"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpBottom ? true : false);
 
             // Append pRulerPositionMenu as submenu of ID_RULER_POSITION item.
-            pMenu->Append(
-                ID_RULER_POSITION, wxString("&Ruler position"),
-                pRulerPositionMenu);
+            pMenu->Append(ID_RULER_POSITION, wxString("&Ruler position"), pRulerPositionMenu);
             pMenu->AppendSeparator();
 
             // Append measuring units as radio items.
             pMenu->AppendRadioItem(
-                ID_PIXELS_AS_UNIT,
-                wxString("&Pixels as unit"))->Check(
-                    pMainFrame->m_eRulerUnits == ERulerUnits::ruPixels ? 
-                        true : false);
+                ID_PIXELS_AS_UNIT, 
+                wxString("&Pixels as unit"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruPixels ? true : false);
             pMenu->AppendRadioItem(
-                ID_CENTIMETRES_AS_UNIT,
-                wxString("&Centimetres as unit"))->Check(
-                    pMainFrame->m_eRulerUnits == ERulerUnits::ruCentimetres ? 
-                        true : false);
+                ID_CENTIMETRES_AS_UNIT, 
+                wxString("&Centimetres as unit"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruCentimetres ? true : false);
             pMenu->AppendRadioItem(
                 ID_INCHES_AS_UNIT,
-                wxString("&Inches as unit"))->Check(
-                    pMainFrame->m_eRulerUnits == ERulerUnits::ruInches ? 
-                        true : false);
+                wxString("&Inches as unit"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruInches ? true : false);
             pMenu->AppendRadioItem(
                 ID_PICAS_AS_UNIT,
-                wxString("&Picas as unit"))->Check(
-                    pMainFrame->m_eRulerUnits == ERulerUnits::ruPicas ? 
-                        true : false);
+                wxString("&Picas as unit"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruPicas ? true : false);
             pMenu->AppendSeparator();
 
             // Append AlwaysOnTop item separated.
-            wxMenuItem* pMenuItem =
-                pMenu->AppendCheckItem(
-                    ID_ALWAYS_ON_TOP, wxString("&Always on top"));
+            wxMenuItem* pMenuItem = pMenu->AppendCheckItem(ID_ALWAYS_ON_TOP, wxString("&Always on top"));
             pMenuItem->Check(pMainFrame->m_bAlwaysOnTop);
             pMenu->AppendSeparator();
 
             // Append new ruler length MenuItem.
-            pMenu->Append(
-                ID_NEW_RULER_LENGTH, wxString("Set new ruler &length..."));
+            pMenu->Append(ID_NEW_RULER_LENGTH, wxString("Set new ruler &length..."));
             pMenu->AppendSeparator();
 
             // Append option menu item.
@@ -159,69 +143,50 @@ namespace WinRuler
 
         // Draw ruler's surface.
         DrawRulerSurface(
-            dc, surfaceRect,
-            pMainFrame->m_eRulerPosition,
+            dc, surfaceRect, pMainFrame->m_eRulerPosition,
             pMainFrame->m_eRulerBackgroundType,
             pMainFrame->m_cRulerBackgroundColour,
-            pMainFrame->m_cRulerBackgroundStartColour,
-            pMainFrame->m_cRulerBackgroundEndColour,
-            pMainFrame->m_RulerBackgroundBitmapLeftH,
-            pMainFrame->m_RulerBackgroundBitmapMiddleH,
-            pMainFrame->m_RulerBackgroundBitmapRightH,
-            pMainFrame->m_RulerBackgroundBitmapTopV,
-            pMainFrame->m_RulerBackgroundBitmapMiddleV,
-            pMainFrame->m_RulerBackgroundBitmapBottomV);
+            pMainFrame->m_cRulerBackgroundStartColour, pMainFrame->m_cRulerBackgroundEndColour,
+            pMainFrame->m_RulerBackgroundBitmapLeftH, pMainFrame->m_RulerBackgroundBitmapMiddleH, pMainFrame->m_RulerBackgroundBitmapRightH,
+            pMainFrame->m_RulerBackgroundBitmapTopV, pMainFrame->m_RulerBackgroundBitmapMiddleV, pMainFrame->m_RulerBackgroundBitmapBottomV);
 
         // Draw ruler's scale.
-        DrawRulerScale(
-            dc, surfaceRect,
-            pMainFrame->m_cRulerScaleColour,
-            pMainFrame->m_eRulerPosition,
-            pMainFrame->m_eRulerUnits);
+        DrawRulerScale(dc, surfaceRect, pMainFrame->m_cRulerScaleColour, pMainFrame->m_eRulerPosition, pMainFrame->m_eRulerUnits);
 
         // Draw ruler's markers.
         DrawRulerMarkers(
-            dc, surfaceRect, 
-            pMainFrame->m_eRulerPosition,
-            pMainFrame->m_eRulerUnits,
+            dc, surfaceRect, pMainFrame->m_eRulerPosition, pMainFrame->m_eRulerUnits,
             pMainFrame->m_cRulerScaleColour,
-            pMainFrame->m_cFirstMarkerColour,
-            pMainFrame->m_cSecondMarkerColour,
-            pMainFrame->m_iFirstMarkerPosition,
-            pMainFrame->m_iSecondMarkerPosition);
+            pMainFrame->m_cFirstMarkerColour, pMainFrame->m_cSecondMarkerColour,
+            pMainFrame->m_iFirstMarkerPosition, pMainFrame->m_iSecondMarkerPosition);
     }
 
     void CDrawPanel::DrawRulerMarkers(
-        wxDC& dc, wxRect& SurfaceRect,
-        ERulerPosition eRulerPosition,
-        ERulerUnits eRulerUnits,
+        wxDC& dc, wxRect& SurfaceRect, ERulerPosition eRulerPosition, ERulerUnits eRulerUnits,
         wxColour& cRulerScaleColour,
-        wxColour& cFirstMarkerColour,
-        wxColour& cSecondMarkerColour,
-        int iFirstMarkerPosition,
-        int iSecondMarkerPosition)
+        wxColour& cFirstMarkerColour, wxColour& cSecondMarkerColour,
+        int iFirstMarkerPosition, int iSecondMarkerPosition)
     {
         wxString TmpS;
         wxCoord TextWidth, TextHeight;
 
 		// If first marker position is -1, do not draw anything and return.
         if (iFirstMarkerPosition == -1)
+        {
             return;
+        }
 
 		// Prepare device context. We will draw ruler's markers on it.
         
         // Set device context brush to transparent.
         dc.SetBrush(wxBrush(wxTransparentColour, wxBRUSHSTYLE_TRANSPARENT));
 
-		// Set device context pen colour to first marker colour and style to
-        // solid.
+		// Set device context pen colour to first marker colour and style to solid.
         dc.SetPen(wxPen(cFirstMarkerColour, 1, wxPENSTYLE_SOLID));
 
-		// Set device context font size to 6 and font colour to
-		// m_RulerScaleColour. Additionally, set font style to normal and
-		// weight to normal and family to default.
-        wxFont font(
-            6, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
+		// Set device context font size to 6 and font colour to m_RulerScaleColour. Additionally, set font style to normal and weight to normal and
+        // family to default.
+        wxFont font(6, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
         dc.SetFont(font);
 		// Set device context text foreground colour to m_RulerScaleColour.
         dc.SetTextForeground(cRulerScaleColour);
@@ -233,44 +198,26 @@ namespace WinRuler
         case ERulerPosition::rpLeft:
             // Draw first marker.
             dc.DrawLine(
-                wxPoint(
-                    SurfaceRect.GetLeft(), SurfaceRect.GetTop() + 4 +
-                    iFirstMarkerPosition),
-                wxPoint(
-                    SurfaceRect.GetRight(), SurfaceRect.GetTop() + 4 +
-                    iFirstMarkerPosition));
+                wxPoint(SurfaceRect.GetLeft(), SurfaceRect.GetTop() + 4 + iFirstMarkerPosition),
+                wxPoint(SurfaceRect.GetRight(), SurfaceRect.GetTop() + 4 + iFirstMarkerPosition));
 
 			// Prepare temporary string TmpS for first marker.
             switch (eRulerUnits)
             {
             case ERulerUnits::ruCentimetres:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToCentimetresHorizontal(
-                            0, iFirstMarkerPosition), 2) +
-                    wxString(" cm");
+                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iFirstMarkerPosition), 2) + wxString(" cm");
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToInchesHorizontal(
-                            0, iFirstMarkerPosition), 2) +
-                    wxString(" in");
+                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + wxString(" in");
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToPicasHorizontal(
-                            0, iFirstMarkerPosition), 2) +
-                    wxString(" pica");
+                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + wxString(" pica");
 
                 break;
             case ERulerUnits::ruPixels:
-                TmpS =
-                    wxString::Format(
-                        wxT("%d px"), iFirstMarkerPosition);
+                TmpS = wxString::Format(wxT("%d px"), iFirstMarkerPosition);
 
                 break;
             }
@@ -280,26 +227,21 @@ namespace WinRuler
 
 			// Draw text of first marker on device context depending on ruler's
             // position and text width and height.
-            if (SurfaceRect.GetTop() + 4 + iFirstMarkerPosition + 4 +
-                TextHeight > SurfaceRect.GetBottom())
+            if (SurfaceRect.GetTop() + 4 + iFirstMarkerPosition + 4 + TextHeight > SurfaceRect.GetBottom())
             {
                 dc.DrawText(
                     TmpS,
                     wxPoint(
-                        SurfaceRect.GetLeft() +
-                        ((SurfaceRect.GetWidth() / 3) * 2) - (TextWidth / 2),
-                        SurfaceRect.GetTop() + 4 +
-                        iFirstMarkerPosition - 4 - TextHeight));
+                        SurfaceRect.GetLeft() + ((SurfaceRect.GetWidth() / 3) * 2) - (TextWidth / 2),
+                        SurfaceRect.GetTop() + 4 + iFirstMarkerPosition - 4 - TextHeight));
             }
             else
             {
                 dc.DrawText(
                     TmpS,
                     wxPoint(
-                        SurfaceRect.GetLeft() +
-                        ((SurfaceRect.GetWidth() / 3) * 2) - (TextWidth / 2),
-                        SurfaceRect.GetTop() + 4 +
-                        iFirstMarkerPosition + 4));
+                        SurfaceRect.GetLeft() + ((SurfaceRect.GetWidth() / 3) * 2) - (TextWidth / 2),
+                        SurfaceRect.GetTop() + 4 + iFirstMarkerPosition + 4));
             }
 
             // If second marker's position is other than -1, we can draw it.
@@ -309,43 +251,26 @@ namespace WinRuler
                 dc.SetPen(wxPen(cSecondMarkerColour, 1, wxPENSTYLE_SOLID));
 
                 dc.DrawLine(
-                    wxPoint(
-                        SurfaceRect.GetLeft(), SurfaceRect.GetTop() + 4 +
-                        iSecondMarkerPosition),
-                    wxPoint(
-                        SurfaceRect.GetRight(), SurfaceRect.GetTop() + 4 +
-                        iSecondMarkerPosition));
+                    wxPoint(SurfaceRect.GetLeft(), SurfaceRect.GetTop() + 4 + iSecondMarkerPosition),
+                    wxPoint(SurfaceRect.GetRight(), SurfaceRect.GetTop() + 4 + iSecondMarkerPosition));
 
                 // Prepare temporary string TmpS for second marker.
                 switch (eRulerUnits)
                 {
                 case ERulerUnits::ruCentimetres:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToCentimetresHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" cm");
+                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + wxString(" cm");
 
                     break;
                 case ERulerUnits::ruInches:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToInchesHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" in");
+                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + wxString(" in");
 
                     break;
                 case ERulerUnits::ruPicas:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToPicasHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" pica");
+                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + wxString(" pica");
 
                     break;
                 case ERulerUnits::ruPixels:
-                    TmpS =
-                        wxString::Format(wxT("%d px"), iSecondMarkerPosition);
+                    TmpS = wxString::Format(wxT("%d px"), iSecondMarkerPosition);
 
                     break;
                 }
@@ -355,28 +280,21 @@ namespace WinRuler
 
                 // Draw text of second marker on device context depending on
                 // ruler's position and text width and height.
-                if (SurfaceRect.GetTop() + 4 + iSecondMarkerPosition + 4 +
-                    TextHeight > SurfaceRect.GetBottom())
+                if (SurfaceRect.GetTop() + 4 + iSecondMarkerPosition + 4 + TextHeight > SurfaceRect.GetBottom())
                 {
                     dc.DrawText(
                         TmpS,
                         wxPoint(
-                            SurfaceRect.GetLeft() +
-                            ((SurfaceRect.GetWidth() / 3) * 2) - 
-                            (TextWidth / 2),
-                            SurfaceRect.GetTop() + 4 +
-                            iSecondMarkerPosition - 4 - TextHeight));
+                            SurfaceRect.GetLeft() + ((SurfaceRect.GetWidth() / 3) * 2) - (TextWidth / 2),
+                            SurfaceRect.GetTop() + 4 + iSecondMarkerPosition - 4 - TextHeight));
                 }
                 else
                 {
                     dc.DrawText(
                         TmpS,
                         wxPoint(
-                            SurfaceRect.GetLeft() +
-                            ((SurfaceRect.GetWidth() / 3) * 2) - 
-                            (TextWidth / 2),
-                            SurfaceRect.GetTop() + 4 + 
-                            iSecondMarkerPosition + 4));
+                            SurfaceRect.GetLeft() + ((SurfaceRect.GetWidth() / 3) * 2) - (TextWidth / 2),
+                            SurfaceRect.GetTop() + 4 + iSecondMarkerPosition + 4));
                 }
             }
 
@@ -384,36 +302,23 @@ namespace WinRuler
         case ERulerPosition::rpTop:
             // Draw first marker.
             dc.DrawLine(
-                wxPoint(
-                    SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition,
-                    SurfaceRect.GetTop()),
-                wxPoint(
-                    SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition,
-                    SurfaceRect.GetBottom()));
+                wxPoint(SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition, SurfaceRect.GetTop()),
+                wxPoint(SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition, SurfaceRect.GetBottom()));
 
 			// Prepare temporary string TmpS for first marker.
             switch (eRulerUnits)
             {
             case ERulerUnits::ruCentimetres:
                 TmpS =
-                    wxString::FromDouble(
-                        PixelsToCentimetresVertical(0, iFirstMarkerPosition), 
-                        2) +
-                    wxString(" cm");
+                    wxString::FromDouble(PixelsToCentimetresVertical(0, iFirstMarkerPosition), 2) + wxString(" cm");
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToInchesVertical(0, iFirstMarkerPosition), 2) +
-                    wxString(" in");
+                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + wxString(" in");
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToPicasVertical(0, iFirstMarkerPosition), 2) +
-                    wxString(" pica");
+                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + wxString(" pica");
 
                 break;
             case ERulerUnits::ruPixels:
@@ -427,16 +332,13 @@ namespace WinRuler
 
 			// Draw text of first marker on device context depending on ruler's
 			// position and text width and height.
-            if (SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition +
-                TextWidth > SurfaceRect.GetRight())
+            if (SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition + TextWidth > SurfaceRect.GetRight())
             {
                 dc.DrawText(
                     TmpS,
                     wxPoint(
-                        SurfaceRect.GetLeft() + 4 +
-                        iFirstMarkerPosition - 4 - TextWidth,
-                        SurfaceRect.GetTop() +
-                        ((SurfaceRect.GetHeight() / 3) * 2)));
+                        SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition - 4 - TextWidth, 
+                        SurfaceRect.GetTop() + ((SurfaceRect.GetHeight() / 3) * 2)));
             }
             else
             {
@@ -444,8 +346,7 @@ namespace WinRuler
                     TmpS,
                     wxPoint(
                         SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition + 4,
-                        SurfaceRect.GetTop() +
-                        ((SurfaceRect.GetHeight() / 3) * 2)));
+                        SurfaceRect.GetTop() + ((SurfaceRect.GetHeight() / 3) * 2)));
             }
 
             // If second marker's position is other than -1, we can draw it.
@@ -455,43 +356,26 @@ namespace WinRuler
                 dc.SetPen(wxPen(cSecondMarkerColour, 1, wxPENSTYLE_SOLID));
 
                 dc.DrawLine(
-                    wxPoint(
-                        SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition,
-                        SurfaceRect.GetTop()),
-                    wxPoint(
-                        SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition,
-                        SurfaceRect.GetBottom()));
+                    wxPoint(SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition, SurfaceRect.GetTop()),
+                    wxPoint(SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition, SurfaceRect.GetBottom()));
 
 				// Prepare temporary string TmpS for second marker.
                 switch (eRulerUnits)
                 {
                 case ERulerUnits::ruCentimetres:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToCentimetresHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" cm");
+                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + wxString(" cm");
 
                     break;
                 case ERulerUnits::ruInches:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToInchesHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" in");
+                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + wxString(" in");
 
                     break;
                 case ERulerUnits::ruPicas:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToPicasHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" pica");
+                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + wxString(" pica");
 
                     break;
                 case ERulerUnits::ruPixels:
-                    TmpS =
-                        wxString::Format(wxT("%d px"), iSecondMarkerPosition);
+                    TmpS = wxString::Format(wxT("%d px"), iSecondMarkerPosition);
 
                     break;
                 }
@@ -501,26 +385,21 @@ namespace WinRuler
 
 				// Draw text of second marker on device context depending on
 				// ruler's position and text width and height.
-                if (SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition + 4 +
-                    TextWidth > SurfaceRect.GetRight())
+                if (SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition + 4 + TextWidth > SurfaceRect.GetRight())
                 {
                     dc.DrawText(
                         TmpS,
                         wxPoint(
-                            SurfaceRect.GetLeft() + 4 +
-                            iSecondMarkerPosition - 4 - TextWidth,
-                            SurfaceRect.GetTop() +
-                            ((SurfaceRect.GetHeight() / 3) * 2)));
+                            SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition - 4 - TextWidth,
+                            SurfaceRect.GetTop() + ((SurfaceRect.GetHeight() / 3) * 2)));
                 }
                 else
                 {
                     dc.DrawText(
                         TmpS,
                         wxPoint(
-                            SurfaceRect.GetLeft() + 4 + 
-                            iSecondMarkerPosition + 4,
-                            SurfaceRect.GetTop() +
-                            ((SurfaceRect.GetHeight() / 3) * 2)));
+                            SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition + 4,
+                            SurfaceRect.GetTop() + ((SurfaceRect.GetHeight() / 3) * 2)));
                 }
             }
 
@@ -539,172 +418,15 @@ namespace WinRuler
             switch (eRulerUnits)
             {
             case ERulerUnits::ruCentimetres:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToCentimetresHorizontal(0, iFirstMarkerPosition), 
-                        2) +
-                    wxString(" cm");
+                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iFirstMarkerPosition), 2) + wxString(" cm");
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) +
-                    wxString(" in");
+                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + wxString(" in");
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) +
-                    wxString(" pica");
-
-                break;
-            case ERulerUnits::ruPixels:
-                TmpS =
-                    wxString::Format(wxT("%d px"), iFirstMarkerPosition);
-
-                break;
-            }
-
-			// Retrieve text width and text height of TmpS string.
-            dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-
-			// Draw text of first marker on device context depending on ruler's
-			// position and text width and height.
-            if (SurfaceRect.GetTop() + 4 + iFirstMarkerPosition + 4 +
-                TextHeight > SurfaceRect.GetBottom())
-            {
-                dc.DrawText(
-                    TmpS,
-                    wxPoint(
-                        SurfaceRect.GetLeft() +
-                        (SurfaceRect.GetWidth() / 3) - (TextWidth / 2),
-                        SurfaceRect.GetTop() + 4 +
-                        iFirstMarkerPosition - 4 - TextHeight));
-            }
-            else
-            {
-                dc.DrawText(
-                    TmpS,
-                    wxPoint(
-                        SurfaceRect.GetLeft() +
-                        (SurfaceRect.GetWidth() / 3) - (TextWidth / 2),
-                        SurfaceRect.GetTop() + 4 + iFirstMarkerPosition + 4));
-            }
-
-			// If second marker's position is other than -1, we can draw it.
-            if (iSecondMarkerPosition != -1)
-            {
-                // Set pen colour to second marker's colour.
-                dc.SetPen(wxPen(cSecondMarkerColour, 1, wxPENSTYLE_SOLID));
-
-                dc.DrawLine(
-                    wxPoint(
-                        SurfaceRect.GetLeft(),
-                        SurfaceRect.GetTop() + 4 + iSecondMarkerPosition),
-                    wxPoint(
-                        SurfaceRect.GetRight(),
-                        SurfaceRect.GetTop() + 4 + iSecondMarkerPosition));
-
-				// Prepare temporary string TmpS for second marker.
-                switch (eRulerUnits)
-                {
-                case ERulerUnits::ruCentimetres:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToCentimetresHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" cm");
-
-                    break;
-                case ERulerUnits::ruInches:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToInchesHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" in");
-
-                    break;
-                case ERulerUnits::ruPicas:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToPicasHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" pica");
-
-                    break;
-                case ERulerUnits::ruPixels:
-                    TmpS =
-                        wxString::Format(wxT("%d px"), iSecondMarkerPosition);
-
-                    break;
-                }
-
-				// Retrieve text width and text height of TmpS string.
-                dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                
-				// Draw text of second marker on device context depending on
-				// ruler's position and text width and height.
-                if (SurfaceRect.GetTop() + 4 + iSecondMarkerPosition + 4 +
-                    TextHeight > SurfaceRect.GetBottom())
-                {
-                    dc.DrawText(
-                        TmpS,
-                        wxPoint(
-                            SurfaceRect.GetLeft() +
-                            (SurfaceRect.GetWidth() / 3) - (TextWidth / 2),
-                            SurfaceRect.GetTop() + 4 +
-                            iSecondMarkerPosition - 4 - TextHeight));
-                }
-                else
-                {
-                    dc.DrawText(
-                        TmpS,
-                        wxPoint(
-                            SurfaceRect.GetLeft() +
-                            (SurfaceRect.GetWidth() / 3) - (TextWidth / 2),
-                            SurfaceRect.GetTop() + 4 +
-                            iSecondMarkerPosition + 4));
-                }
-            }
-
-            break;
-        case ERulerPosition::rpBottom:
-            // Draw first marker.
-            dc.DrawLine(
-                wxPoint(
-                    SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition,
-                    SurfaceRect.GetTop()),
-                wxPoint(
-                    SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition,
-                    SurfaceRect.GetBottom()));
-
-			// Prepare temporary string TmpS for first marker.
-            switch (eRulerUnits)
-            {
-            case ERulerUnits::ruCentimetres:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToCentimetresVertical(
-                            0, iFirstMarkerPosition), 2) +
-                    wxString(" cm");
-
-                break;
-            case ERulerUnits::ruInches:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToInchesVertical(
-                            0, iFirstMarkerPosition), 2) +
-                    wxString(" in");
-
-                break;
-            case ERulerUnits::ruPicas:
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToPicasVertical(
-                            0, iFirstMarkerPosition), 2) +
-                    wxString(" pica");
+                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + wxString(" pica");
 
                 break;
             case ERulerUnits::ruPixels:
@@ -718,25 +440,21 @@ namespace WinRuler
 
 			// Draw text of first marker on device context depending on ruler's
 			// position and text width and height.
-            if (SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition +
-                4 + TextWidth > SurfaceRect.GetRight())
+            if (SurfaceRect.GetTop() + 4 + iFirstMarkerPosition + 4 + TextHeight > SurfaceRect.GetBottom())
             {
                 dc.DrawText(
                     TmpS,
                     wxPoint(
-                        SurfaceRect.GetLeft() + 4 +
-                        iFirstMarkerPosition - 4 - TextWidth,
-                        SurfaceRect.GetTop() +
-                        (SurfaceRect.GetHeight() / 3) - TextHeight));
+                        SurfaceRect.GetLeft() + (SurfaceRect.GetWidth() / 3) - (TextWidth / 2),
+                        SurfaceRect.GetTop() + 4 + iFirstMarkerPosition - 4 - TextHeight));
             }
             else
             {
                 dc.DrawText(
                     TmpS,
                     wxPoint(
-                        SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition + 4,
-                        SurfaceRect.GetTop() +
-                        (SurfaceRect.GetHeight() / 3) - TextHeight));
+                        SurfaceRect.GetLeft() + (SurfaceRect.GetWidth() / 3) - (TextWidth / 2),
+                        SurfaceRect.GetTop() + 4 + iFirstMarkerPosition + 4));
             }
 
 			// If second marker's position is other than -1, we can draw it.
@@ -746,44 +464,129 @@ namespace WinRuler
                 dc.SetPen(wxPen(cSecondMarkerColour, 1, wxPENSTYLE_SOLID));
 
                 dc.DrawLine(
-                    wxPoint(
-                        SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition,
-                        SurfaceRect.GetTop()),
-                    wxPoint(
-                        SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition,
-                        SurfaceRect.GetBottom()));
+                    wxPoint(SurfaceRect.GetLeft(), SurfaceRect.GetTop() + 4 + iSecondMarkerPosition),
+                    wxPoint(SurfaceRect.GetRight(), SurfaceRect.GetTop() + 4 + iSecondMarkerPosition));
 
 				// Prepare temporary string TmpS for second marker.
                 switch (eRulerUnits)
                 {
                 case ERulerUnits::ruCentimetres:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToCentimetresHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" cm");
+                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + wxString(" cm");
 
                     break;
                 case ERulerUnits::ruInches:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToInchesHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" in");
+                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + wxString(" in");
 
                     break;
                 case ERulerUnits::ruPicas:
-                    TmpS =
-                        wxString::FromDouble(
-                            PixelsToPicasHorizontal(
-                                0, iSecondMarkerPosition), 2) +
-                        wxString(" pica");
+                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + wxString(" pica");
 
                     break;
                 case ERulerUnits::ruPixels:
-                    TmpS =
-                        wxString::Format(
-                            wxT("%d px"), iSecondMarkerPosition);
+                    TmpS = wxString::Format(wxT("%d px"), iSecondMarkerPosition);
+
+                    break;
+                }
+
+				// Retrieve text width and text height of TmpS string.
+                dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
+                
+				// Draw text of second marker on device context depending on ruler's position and text width and height.
+                if (SurfaceRect.GetTop() + 4 + iSecondMarkerPosition + 4 + TextHeight > SurfaceRect.GetBottom())
+                {
+                    dc.DrawText(
+                        TmpS,
+                        wxPoint(
+                            SurfaceRect.GetLeft() + (SurfaceRect.GetWidth() / 3) - (TextWidth / 2),
+                            SurfaceRect.GetTop() + 4 + iSecondMarkerPosition - 4 - TextHeight));
+                }
+                else
+                {
+                    dc.DrawText(
+                        TmpS,
+                        wxPoint(
+                            SurfaceRect.GetLeft() + (SurfaceRect.GetWidth() / 3) - (TextWidth / 2),
+                            SurfaceRect.GetTop() + 4 + iSecondMarkerPosition + 4));
+                }
+            }
+
+            break;
+        case ERulerPosition::rpBottom:
+            // Draw first marker.
+            dc.DrawLine(
+                wxPoint(SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition, SurfaceRect.GetTop()),
+                wxPoint(SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition, SurfaceRect.GetBottom()));
+
+			// Prepare temporary string TmpS for first marker.
+            switch (eRulerUnits)
+            {
+            case ERulerUnits::ruCentimetres:
+                TmpS = wxString::FromDouble(PixelsToCentimetresVertical(0, iFirstMarkerPosition), 2) + wxString(" cm");
+
+                break;
+            case ERulerUnits::ruInches:
+                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + wxString(" in");
+
+                break;
+            case ERulerUnits::ruPicas:
+                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + wxString(" pica");
+
+                break;
+            case ERulerUnits::ruPixels:
+                TmpS = wxString::Format(wxT("%d px"), iFirstMarkerPosition);
+
+                break;
+            }
+
+			// Retrieve text width and text height of TmpS string.
+            dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
+
+			// Draw text of first marker on device context depending on ruler's
+			// position and text width and height.
+            if (SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition + 4 + TextWidth > SurfaceRect.GetRight())
+            {
+                dc.DrawText(
+                    TmpS,
+                    wxPoint(
+                        SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition - 4 - TextWidth,
+                        SurfaceRect.GetTop() + (SurfaceRect.GetHeight() / 3) - TextHeight));
+            }
+            else
+            {
+                dc.DrawText(
+                    TmpS,
+                    wxPoint(
+                        SurfaceRect.GetLeft() + 4 + iFirstMarkerPosition + 4,
+                        SurfaceRect.GetTop() + (SurfaceRect.GetHeight() / 3) - TextHeight));
+            }
+
+			// If second marker's position is other than -1, we can draw it.
+            if (iSecondMarkerPosition != -1)
+            {
+                // Set pen colour to second marker's colour.
+                dc.SetPen(wxPen(cSecondMarkerColour, 1, wxPENSTYLE_SOLID));
+
+                dc.DrawLine(
+                    wxPoint(SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition, SurfaceRect.GetTop()),
+                    wxPoint(SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition, SurfaceRect.GetBottom()));
+
+				// Prepare temporary string TmpS for second marker.
+                switch (eRulerUnits)
+                {
+                case ERulerUnits::ruCentimetres:
+                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + wxString(" cm");
+
+                    break;
+                case ERulerUnits::ruInches:
+                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + wxString(" in");
+
+                    break;
+                case ERulerUnits::ruPicas:
+                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + wxString(" pica");
+
+                    break;
+                case ERulerUnits::ruPixels:
+                    TmpS = wxString::Format(wxT("%d px"), iSecondMarkerPosition);
 
                     break;
                 }
@@ -791,28 +594,22 @@ namespace WinRuler
 				// Retrieve text width and text height of TmpS string.
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
 
-				// Draw text of second marker on device context depending on
-				// ruler's position and text width and height.
-                if (SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition + 4 +
-                    TextWidth > SurfaceRect.GetRight())
+				// Draw text of second marker on device context depending on ruler's position and text width and height.
+                if (SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition + 4 + TextWidth > SurfaceRect.GetRight())
                 {
                     dc.DrawText(
                         TmpS,
                         wxPoint(
-                            SurfaceRect.GetLeft() + 4 +
-                            iSecondMarkerPosition - 4 - TextWidth,
-                            SurfaceRect.GetTop() +
-                            (SurfaceRect.GetHeight() / 3) - TextHeight));
+                            SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition - 4 - TextWidth,
+                            SurfaceRect.GetTop() + (SurfaceRect.GetHeight() / 3) - TextHeight));
                 }
                 else
                 {
                     dc.DrawText(
                         TmpS,
                         wxPoint(
-                            SurfaceRect.GetLeft() + 4 + 
-                            iSecondMarkerPosition + 4,
-                            SurfaceRect.GetTop() +
-                            (SurfaceRect.GetHeight() / 3) - TextHeight));
+                            SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition + 4,
+                            SurfaceRect.GetTop() + (SurfaceRect.GetHeight() / 3) - TextHeight));
                 }
             }
 
@@ -821,10 +618,7 @@ namespace WinRuler
     }
 
     void CDrawPanel::DrawRulerScale(
-        wxDC& dc, wxRect& SurfaceRect,
-        wxColour& cRulerScaleColour,
-        ERulerPosition eRulerPosition,
-        ERulerUnits eRulerUnits)
+        wxDC& dc, wxRect& SurfaceRect, wxColour& cRulerScaleColour, ERulerPosition eRulerPosition, ERulerUnits eRulerUnits)
     {
 		// Prepare device context. We will draw ruler's scale on it.
         unsigned int I, sT, pT;
@@ -841,9 +635,9 @@ namespace WinRuler
 
         // Set device context font size to 6 and font style to normal, weight
         // to normal and family to default.
-        wxFont font(
-            6, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
+        wxFont font(6, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
         dc.SetFont(font);
+
 		// Set device context text foreground colour to m_RulerScaleColour.
         dc.SetTextForeground(cRulerScaleColour);
 
@@ -857,6 +651,7 @@ namespace WinRuler
                 sT = SurfaceRect.GetHeight() - 10;
                 ID = 0.0;
                 I = CentimetresToPixelsVertical(0, ID);
+                
                 while (I < sT)
                 {
                     pT = 4 + I;
@@ -876,8 +671,7 @@ namespace WinRuler
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS, wxPoint(5, pT - (TextHeight / 2)));
+                            dc.DrawText(TmpS, wxPoint(5, pT - (TextHeight / 2)));
                         }
                         else
                         {
@@ -891,9 +685,7 @@ namespace WinRuler
 
                 dc.DrawLine(wxPoint(0, 4 + sT), wxPoint(12, 4 + sT));
 
-                TmpS = 
-                    wxString::FromDouble(
-                        PixelsToCentimetresVertical(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToCentimetresVertical(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
                 dc.DrawText(TmpS, wxPoint(14, 4 + sT - TextHeight));
 
@@ -921,8 +713,7 @@ namespace WinRuler
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS, wxPoint(5, pT - (TextHeight / 2)));
+                            dc.DrawText(TmpS, wxPoint(5, pT - (TextHeight / 2)));
                         }
                         else
                         {
@@ -936,8 +727,7 @@ namespace WinRuler
 
                 dc.DrawLine(wxPoint(0, 4 + sT), wxPoint(12, 4 + sT));
 
-                TmpS = 
-                    wxString::FromDouble(PixelsToInchesVertical(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
                 dc.DrawText(TmpS, wxPoint(14, 4 + sT - TextHeight));
 
@@ -963,8 +753,7 @@ namespace WinRuler
                         {
                             TmpS = wxString::Format(wxT("%d"), (sT - 1) * 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS, wxPoint(14, pT - TextHeight + 2));
+                            dc.DrawText(TmpS, wxPoint(14, pT - TextHeight + 2));
                         }
                     }
                     else
@@ -974,8 +763,7 @@ namespace WinRuler
                             dc.DrawLine(wxPoint(0, pT), wxPoint(5, pT));
                             TmpS = wxString::Format(wxT("%d"), I * 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS, wxPoint(5, pT - (TextHeight / 2)));
+                            dc.DrawText(TmpS, wxPoint(5, pT - (TextHeight / 2)));
                         }
                         else
                         {
@@ -1008,8 +796,7 @@ namespace WinRuler
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS, wxPoint(5, pT - (TextHeight / 2)));
+                            dc.DrawText(TmpS, wxPoint(5, pT - (TextHeight / 2)));
                         }
                         else
                         {
@@ -1064,8 +851,7 @@ namespace WinRuler
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS, wxPoint(pT - (TextWidth / 2), 5));
+                            dc.DrawText(TmpS, wxPoint(pT - (TextWidth / 2), 5));
                         }
                         else
                         {
@@ -1079,9 +865,7 @@ namespace WinRuler
 
                 dc.DrawLine(wxPoint(4 + sT, 0), wxPoint(4 + sT, 12));
 
-                TmpS = 
-                    wxString::FromDouble(
-                        PixelsToCentimetresHorizontal(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
                 dc.DrawText(TmpS, wxPoint(4 + sT - TextWidth, 12));
 
@@ -1109,8 +893,7 @@ namespace WinRuler
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS, wxPoint(pT - (TextWidth / 2), 5));
+                            dc.DrawText(TmpS, wxPoint(pT - (TextWidth / 2), 5));
                         }
                         else
                         {
@@ -1124,8 +907,7 @@ namespace WinRuler
 
                 dc.DrawLine(wxPoint(4 + sT, 0), wxPoint(4 + sT, 12));
 
-                TmpS = 
-                    wxString::FromDouble(PixelsToInchesHorizontal(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
                 dc.DrawText(TmpS, wxPoint(4 + sT - TextWidth, 12));
 
@@ -1162,8 +944,7 @@ namespace WinRuler
 
                             TmpS = wxString::Format(wxT("%d"), I * 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS, wxPoint(pT - (TextWidth / 2) + 2, 5));
+                            dc.DrawText(TmpS, wxPoint(pT - (TextWidth / 2) + 2, 5));
                         }
                         else
                         {
@@ -1196,8 +977,7 @@ namespace WinRuler
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS, wxPoint(pT - (TextWidth / 2), 5));
+                            dc.DrawText(TmpS, wxPoint(pT - (TextWidth / 2), 5));
                         }
                         else
                         {
@@ -1239,39 +1019,25 @@ namespace WinRuler
 
                     if (AreSame(ID, 0.0))
                     {
-                        dc.DrawLine(
-                            wxPoint(SurfaceRect.GetRight() - 1 - 12, pT),
-                            wxPoint(SurfaceRect.GetRight(), pT));
+                        dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 12, pT), wxPoint(SurfaceRect.GetRight(), pT));
 
                         TmpS = wxString("0.00");
                         dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                        dc.DrawText(
-                            TmpS,
-                            wxPoint(
-                                SurfaceRect.GetRight() - 1 - 14 - TextWidth,
-                                pT - 2));
+                        dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 14 - TextWidth, pT - 2));
                     }
                     else
                     {
                         if (AreSame(std::fmod(ID, 1.0), 0.0))
                         {
-                            dc.DrawLine(
-                                wxPoint(SurfaceRect.GetRight() - 1 - 5, pT),
-                                wxPoint(SurfaceRect.GetRight(), pT));
+                            dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 5, pT), wxPoint(SurfaceRect.GetRight(), pT));
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    SurfaceRect.GetRight() - 1 - 5 - TextWidth,
-                                    pT - (TextHeight / 2)));
+                            dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 5 - TextWidth, pT - (TextHeight / 2)));
                         }
                         else
                         {
-                            dc.DrawLine(
-                                wxPoint(SurfaceRect.GetRight() - 1 - 3, pT),
-                                wxPoint(SurfaceRect.GetRight(), pT));
+                            dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 3, pT), wxPoint(SurfaceRect.GetRight(), pT));
                         }
                     }
 
@@ -1279,19 +1045,11 @@ namespace WinRuler
                     I = CentimetresToPixelsVertical(0, ID);
                 }
 
-                dc.DrawLine(
-                    wxPoint(SurfaceRect.GetRight() - 1 - 12, 4 + sT),
-                    wxPoint(SurfaceRect.GetRight(), 4 + sT));
+                dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 12, 4 + sT), wxPoint(SurfaceRect.GetRight(), 4 + sT));
 
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToCentimetresVertical(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToCentimetresVertical(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                dc.DrawText(
-                    TmpS,
-                    wxPoint(
-                        SurfaceRect.GetRight() - 1 - 14 - TextWidth,
-                        4 + sT - TextHeight));
+                dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 14 - TextWidth, 4 + sT - TextHeight));
 
                 break;
             case ERulerUnits::ruInches:  // Ruler's unit as inches.
@@ -1304,39 +1062,25 @@ namespace WinRuler
 
                     if (AreSame(ID, 0.0))
                     {
-                        dc.DrawLine(
-                            wxPoint(SurfaceRect.GetRight(), pT),
-                            wxPoint(SurfaceRect.GetRight() - 1 - 12, pT));
+                        dc.DrawLine(wxPoint(SurfaceRect.GetRight(), pT), wxPoint(SurfaceRect.GetRight() - 1 - 12, pT));
 
                         TmpS = wxString("0.00");
                         dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                        dc.DrawText(
-                            TmpS,
-                            wxPoint(
-                                SurfaceRect.GetRight() - 1 - 14 - TextWidth,
-                                pT - 2));
+                        dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 14 - TextWidth, pT - 2));
                     }
                     else
                     {
                         if (AreSame(std::fmod(ID, 1.0), 0.0))
                         {
-                            dc.DrawLine(
-                                wxPoint(SurfaceRect.GetRight(), pT),
-                                wxPoint(SurfaceRect.GetRight() - 1 - 5, pT));
+                            dc.DrawLine(wxPoint(SurfaceRect.GetRight(), pT), wxPoint(SurfaceRect.GetRight() - 1 - 5, pT));
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    SurfaceRect.GetRight() - 1 - 5 - TextWidth,
-                                    pT - (TextHeight / 2)));
+                            dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 5 - TextWidth, pT - (TextHeight / 2)));
                         }
                         else
                         {
-                            dc.DrawLine(
-                                wxPoint(SurfaceRect.GetRight() - 1 - 3, pT),
-                                wxPoint(SurfaceRect.GetRight(), pT));
+                            dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 3, pT), wxPoint(SurfaceRect.GetRight(), pT));
                         }
                     }
 
@@ -1344,17 +1088,11 @@ namespace WinRuler
                     I = InchesToPixelsVertical(0, ID);
                 }
 
-                dc.DrawLine(
-                    wxPoint(SurfaceRect.GetRight() - 1 - 12, 4 + sT),
-                    wxPoint(SurfaceRect.GetRight(), 4 + sT));
+                dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 12, 4 + sT), wxPoint(SurfaceRect.GetRight(), 4 + sT));
 
                 TmpS = wxString::FromDouble(PixelsToInchesVertical(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                dc.DrawText(
-                    TmpS,
-                    wxPoint(
-                        SurfaceRect.GetRight() - 1 - 14 - TextWidth,
-                        4 + sT - TextHeight));
+                dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 14 - TextWidth, 4 + sT - TextHeight));
 
                 break;
             case ERulerUnits::ruPixels:  // Ruler's unit as pixels.
@@ -1366,52 +1104,34 @@ namespace WinRuler
 
                     if ((I == 0) || (I == sT - 1))
                     {
-                        dc.DrawLine(
-                            wxPoint(SurfaceRect.GetRight() - 1 - 12, pT),
-                            wxPoint(SurfaceRect.GetRight(), pT));
+                        dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 12, pT), wxPoint(SurfaceRect.GetRight(), pT));
 
                         if (I == 0)
                         {
                             TmpS = wxString("0");
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    SurfaceRect.GetRight() - 1 - 15 - 
-                                    TextWidth, pT - 2));
+                            dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 15 - TextWidth, pT - 2));
                         }
 
                         if (I == sT - 1)
                         {
                             TmpS = wxString::Format(wxT("%d"), (sT - 1) * 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    SurfaceRect.GetRight() - 1 - 17 - 
-                                    TextWidth, pT - TextHeight + 2));
+                            dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 17 - TextWidth, pT - TextHeight + 2));
                         }
                     }
                     else
                     {
                         if (I % 10 == 0)
                         {
-                            dc.DrawLine(
-                                wxPoint(SurfaceRect.GetRight() - 1 - 5, pT),
-                                wxPoint(SurfaceRect.GetRight(), pT));
+                            dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 5, pT), wxPoint(SurfaceRect.GetRight(), pT));
                             TmpS = wxString::Format(wxT("%d"), I * 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    SurfaceRect.GetRight() - 1 - 5 - TextWidth,
-                                    pT - (TextHeight / 2)));
+                            dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 5 - TextWidth, pT - (TextHeight / 2)));
                         }
                         else
                         {
-                            dc.DrawLine(
-                                wxPoint(SurfaceRect.GetRight() - 1 - 3, pT),
-                                wxPoint(SurfaceRect.GetRight(), pT));
+                            dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 3, pT), wxPoint(SurfaceRect.GetRight(), pT));
                         }
                     }
                 }
@@ -1427,49 +1147,31 @@ namespace WinRuler
 
                     if (AreSame(ID, 0.0))
                     {
-                        dc.DrawLine(
-                            wxPoint(SurfaceRect.GetRight() - 1 - 12, pT),
-                            wxPoint(SurfaceRect.GetRight(), pT));
+                        dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 12, pT), wxPoint(SurfaceRect.GetRight(), pT));
 
                         TmpS = wxString("0.00");
                         dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                        dc.DrawText(
-                            TmpS,
-                            wxPoint(
-                                SurfaceRect.GetRight() - 1 - 14 - TextWidth,
-                                pT - 2));
+                        dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 14 - TextWidth, pT - 2));
                     }
                     else
                     {
                         if (AreSame(std::fmod(ID, 6.0), 0.0))
                         {
-                            dc.DrawLine(
-                                wxPoint(SurfaceRect.GetRight() - 1 - 5, pT),
-                                wxPoint(SurfaceRect.GetRight(), pT));
+                            dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 5, pT), wxPoint(SurfaceRect.GetRight(), pT));
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    SurfaceRect.GetRight() - 1 - 5 - TextWidth,
-                                    pT - (TextHeight / 2)));
+                            dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 5 - TextWidth, pT - (TextHeight / 2)));
                         }
                         else
                         {
                             if (AreSame(std::fmod(ID, 1.0), 0.0))
                             {
-                                dc.DrawLine(
-                                    wxPoint(
-                                        SurfaceRect.GetRight() - 1 - 8, pT),
-                                    wxPoint(SurfaceRect.GetRight(), pT));
+                                dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 8, pT), wxPoint(SurfaceRect.GetRight(), pT));
                             }
                             else
                             {
-                                dc.DrawLine(
-                                    wxPoint(
-                                        SurfaceRect.GetRight() - 1 - 3, pT),
-                                    wxPoint(SurfaceRect.GetRight(), pT));
+                                dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 3, pT), wxPoint(SurfaceRect.GetRight(), pT));
                             }
                         }
                     }
@@ -1478,17 +1180,11 @@ namespace WinRuler
                     I = PicasToPixelsVertical(0, ID);
                 }
 
-                dc.DrawLine(
-                    wxPoint(SurfaceRect.GetRight() - 1 - 12, 4 + sT),
-                    wxPoint(SurfaceRect.GetRight(), 4 + sT));
+                dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 12, 4 + sT), wxPoint(SurfaceRect.GetRight(), 4 + sT));
 
                 TmpS = wxString::FromDouble(PixelsToPicasVertical(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                dc.DrawText(
-                    TmpS,
-                    wxPoint(
-                        SurfaceRect.GetRight() - 1 - 14 - TextWidth,
-                        4 + sT - TextHeight));
+                dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 14 - TextWidth, 4 + sT - TextHeight));
 
                 break;
             }
@@ -1507,41 +1203,25 @@ namespace WinRuler
 
                     if (AreSame(ID, 0.0))
                     {
-                        dc.DrawLine(
-                            wxPoint(pT, SurfaceRect.GetBottom() - 1 - 12),
-                            wxPoint(pT, SurfaceRect.GetBottom()));
+                        dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 1 - 12), wxPoint(pT, SurfaceRect.GetBottom()));
 
                         TmpS = wxString("0.00");
                         dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                        dc.DrawText(
-                            TmpS,
-                            wxPoint(
-                                pT,
-                                SurfaceRect.GetBottom() - 1 - 12 - 
-                                TextHeight));
+                        dc.DrawText(TmpS, wxPoint(pT, SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
                     }
                     else
                     {
                         if (AreSame(std::fmod(ID, 1.0), 0.0))
                         {
-                            dc.DrawLine(
-                                wxPoint(pT, SurfaceRect.GetBottom() - 1 - 5),
-                                wxPoint(pT, SurfaceRect.GetBottom()));
+                            dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 1 - 5), wxPoint(pT, SurfaceRect.GetBottom()));
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    pT - (TextWidth / 2),
-                                    SurfaceRect.GetBottom() - 1 - 5 - 
-                                    TextHeight));
+                            dc.DrawText(TmpS, wxPoint(pT - (TextWidth / 2), SurfaceRect.GetBottom() - 1 - 5 - TextHeight));
                         }
                         else
                         {
-                            dc.DrawLine(
-                                wxPoint(pT, SurfaceRect.GetBottom() - 1 - 3),
-                                wxPoint(pT, SurfaceRect.GetBottom()));
+                            dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 1 - 3), wxPoint(pT, SurfaceRect.GetBottom()));
                         }
                     }
 
@@ -1549,19 +1229,11 @@ namespace WinRuler
                     I = CentimetresToPixelsHorizontal(0, ID);
                 }
 
-                dc.DrawLine(
-                    wxPoint(4 + sT, SurfaceRect.GetBottom() - 1 - 12),
-                    wxPoint(4 + sT, SurfaceRect.GetBottom()));
+                dc.DrawLine(wxPoint(4 + sT, SurfaceRect.GetBottom() - 1 - 12), wxPoint(4 + sT, SurfaceRect.GetBottom()));
 
-                TmpS =
-                    wxString::FromDouble(
-                        PixelsToCentimetresHorizontal(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                dc.DrawText(
-                    TmpS,
-                    wxPoint(
-                        4 + sT - TextWidth,
-                        SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
+                dc.DrawText(TmpS, wxPoint(4 + sT - TextWidth, SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
 
                 break;
             case ERulerUnits::ruInches:  // Ruler's unit as inches.
@@ -1574,41 +1246,25 @@ namespace WinRuler
 
                     if (AreSame(ID, 0.0))
                     {
-                        dc.DrawLine(
-                            wxPoint(pT, SurfaceRect.GetBottom() - 1 - 12),
-                            wxPoint(pT, SurfaceRect.GetBottom()));
+                        dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 1 - 12), wxPoint(pT, SurfaceRect.GetBottom()));
 
                         TmpS = wxString("0.00");
                         dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                        dc.DrawText(
-                            TmpS,
-                            wxPoint(
-                                pT,
-                                SurfaceRect.GetBottom() - 1 - 12 - 
-                                TextHeight));
+                        dc.DrawText(TmpS, wxPoint( pT, SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
                     }
                     else
                     {
                         if (AreSame(std::fmod(ID, 1.0), 0.0))
                         {
-                            dc.DrawLine(
-                                wxPoint(pT, SurfaceRect.GetBottom() - 5),
-                                wxPoint(pT, SurfaceRect.GetBottom()));
+                            dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 5), wxPoint(pT, SurfaceRect.GetBottom()));
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    pT - (TextWidth / 2),
-                                    SurfaceRect.GetBottom() - 1 - 5 - 
-                                    TextHeight));
+                            dc.DrawText(TmpS, wxPoint(pT - (TextWidth / 2), SurfaceRect.GetBottom() - 1 - 5 - TextHeight));
                         }
                         else
                         {
-                            dc.DrawLine(
-                                wxPoint(pT, SurfaceRect.GetBottom() - 1 - 3),
-                                wxPoint(pT, SurfaceRect.GetBottom()));
+                            dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 1 - 3), wxPoint(pT, SurfaceRect.GetBottom()));
                         }
                     }
 
@@ -1616,18 +1272,11 @@ namespace WinRuler
                     I = InchesToPixelsHorizontal(0, ID);
                 }
 
-                dc.DrawLine(
-                    wxPoint(4 + sT, SurfaceRect.GetBottom() - 1 - 12),
-                    wxPoint(4 + sT, SurfaceRect.GetBottom()));
+                dc.DrawLine(wxPoint(4 + sT, SurfaceRect.GetBottom() - 1 - 12), wxPoint(4 + sT, SurfaceRect.GetBottom()));
 
-                TmpS =
-                    wxString::FromDouble(PixelsToInchesHorizontal(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                dc.DrawText(
-                    TmpS,
-                    wxPoint(
-                        4 + sT - TextWidth,
-                        SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
+                dc.DrawText(TmpS, wxPoint(4 + sT - TextWidth, SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
 
                 break;
             case ERulerUnits::ruPixels:  // Ruler's unit as pixels.
@@ -1639,55 +1288,35 @@ namespace WinRuler
 
                     if ((I == 0) || (I == sT - 1))
                     {
-                        dc.DrawLine(
-                            wxPoint(pT, SurfaceRect.GetBottom() - 12),
-                            wxPoint(pT, SurfaceRect.GetBottom()));
+                        dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 12), wxPoint(pT, SurfaceRect.GetBottom()));
 
                         if (I == 0)
                         {
                             TmpS = wxString("0");
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    pT,
-                                    SurfaceRect.GetBottom() - 12 - 
-                                    TextHeight));
+                            dc.DrawText(TmpS, wxPoint(pT, SurfaceRect.GetBottom() - 12 - TextHeight));
                         }
 
                         if (I == sT - 1)
                         {
                             TmpS = wxString::Format(wxT("%d"), (sT - 1) * 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    pT - TextWidth,
-                                    SurfaceRect.GetBottom() - 12 - 
-                                    TextHeight));
+                            dc.DrawText(TmpS, wxPoint(pT - TextWidth, SurfaceRect.GetBottom() - 12 - TextHeight));
                         }
                     }
                     else
                     {
                         if (I % 10 == 0)
                         {
-                            dc.DrawLine(
-                                wxPoint(pT, SurfaceRect.GetBottom() - 6),
-                                wxPoint(pT, SurfaceRect.GetBottom()));
+                            dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 6), wxPoint(pT, SurfaceRect.GetBottom()));
 
                             TmpS = wxString::Format(wxT("%d"), I * 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    pT - (TextWidth / 2) + 2,
-                                    SurfaceRect.GetBottom() - 5 - TextHeight));
+                            dc.DrawText(TmpS, wxPoint(pT - (TextWidth / 2) + 2, SurfaceRect.GetBottom() - 5 - TextHeight));
                         }
                         else
                         {
-                            dc.DrawLine(
-                                wxPoint(pT, SurfaceRect.GetBottom() - 4),
-                                wxPoint(pT, SurfaceRect.GetBottom()));
+                            dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 4), wxPoint(pT, SurfaceRect.GetBottom()));
                         }
                     }
                 }
@@ -1703,51 +1332,31 @@ namespace WinRuler
 
                     if (AreSame(ID, 0.0))
                     {
-                        dc.DrawLine(
-                            wxPoint(pT, SurfaceRect.GetBottom() - 1 - 12),
-                            wxPoint(pT, SurfaceRect.GetBottom()));
+                        dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 1 - 12), wxPoint(pT, SurfaceRect.GetBottom()));
 
                         TmpS = wxString("0.00");
                         dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                        dc.DrawText(
-                            TmpS,
-                            wxPoint(
-                                pT,
-                                SurfaceRect.GetBottom() - 1 - 12 - 
-                                TextHeight));
+                        dc.DrawText(TmpS, wxPoint(pT, SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
                     }
                     else
                     {
                         if (AreSame(std::fmod(ID, 6.0), 0.0))
                         {
-                            dc.DrawLine(
-                                wxPoint(pT, SurfaceRect.GetBottom() - 1 - 5),
-                                wxPoint(pT, SurfaceRect.GetBottom()));
+                            dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 1 - 5), wxPoint(pT, SurfaceRect.GetBottom()));
 
                             TmpS = wxString::FromDouble(ID, 2);
                             dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                            dc.DrawText(
-                                TmpS,
-                                wxPoint(
-                                    pT - (TextWidth / 2),
-                                    SurfaceRect.GetBottom() - 1 - 5 - 
-                                    TextHeight));
+                            dc.DrawText(TmpS, wxPoint(pT - (TextWidth / 2), SurfaceRect.GetBottom() - 1 - 5 - TextHeight));
                         }
                         else
                         {
                             if (AreSame(std::fmod(ID, 1.0), 0.0))
                             {
-                                dc.DrawLine(
-                                    wxPoint(
-                                        pT, SurfaceRect.GetBottom() - 1 - 8),
-                                    wxPoint(pT, SurfaceRect.GetBottom()));
+                                dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 1 - 8), wxPoint(pT, SurfaceRect.GetBottom()));
                             }
                             else
                             {
-                                dc.DrawLine(
-                                    wxPoint(
-                                        pT, SurfaceRect.GetBottom() - 1 - 3),
-                                    wxPoint(pT, SurfaceRect.GetBottom()));
+                                dc.DrawLine(wxPoint(pT, SurfaceRect.GetBottom() - 1 - 3), wxPoint(pT, SurfaceRect.GetBottom()));
                             }
                         }
                     }
@@ -1756,18 +1365,11 @@ namespace WinRuler
                     I = PicasToPixelsHorizontal(0, ID);
                 }
 
-                dc.DrawLine(
-                    wxPoint(4 + sT, SurfaceRect.GetBottom() - 1 - 12),
-                    wxPoint(4 + sT, SurfaceRect.GetBottom()));
+                dc.DrawLine(wxPoint(4 + sT, SurfaceRect.GetBottom() - 1 - 12), wxPoint(4 + sT, SurfaceRect.GetBottom()));
 
-                TmpS =
-                    wxString::FromDouble(PixelsToPicasHorizontal(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
-                dc.DrawText(
-                    TmpS,
-                    wxPoint(
-                        4 + sT - TextWidth,
-                        SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
+                dc.DrawText(TmpS, wxPoint(4 + sT - TextWidth, SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
 
                 break;
             }
@@ -1780,15 +1382,9 @@ namespace WinRuler
         wxDC& dc, wxRect& SurfaceRect,
         ERulerPosition eRulerPosition,
         ERulerBackgroundType eRulerBackgroundType,
-        wxColour& cRulerBackgroundColour,
-        wxColour& cRulerBackgroundStartColour,
-        wxColour& cRulerBackgroundEndColour,
-        wxBitmap RulerBackgroundBitmapLeftH,
-        wxBitmap RulerBackgroundBitmapMiddleH,
-        wxBitmap RulerBackgroundBitmapRightH,
-        wxBitmap RulerBackgroundBitmapTopV,
-        wxBitmap RulerBackgroundBitmapMiddleV,
-        wxBitmap RulerBackgroundBitmapBottomV)
+        wxColour& cRulerBackgroundColour, wxColour& cRulerBackgroundStartColour, wxColour& cRulerBackgroundEndColour,
+        wxBitmap RulerBackgroundBitmapLeftH, wxBitmap RulerBackgroundBitmapMiddleH, wxBitmap RulerBackgroundBitmapRightH,
+        wxBitmap RulerBackgroundBitmapTopV, wxBitmap RulerBackgroundBitmapMiddleV, wxBitmap RulerBackgroundBitmapBottomV)
     {
         // Draw surface of ruler:
         switch (eRulerPosition)
@@ -1799,8 +1395,7 @@ namespace WinRuler
             // Ruler's background as solid.
             case ERulerBackgroundType::btSolid:
 				// Prepare display context's brush.
-                dc.SetBrush(
-                    wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
+                dc.SetBrush(wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
 
 				// Prepare display context's pen.
                 dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
@@ -1815,10 +1410,7 @@ namespace WinRuler
                 dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
 
                 // Draw gradient rectangle on whole surface size.
-                dc.GradientFillLinear(
-                    SurfaceRect,
-                    cRulerBackgroundStartColour, cRulerBackgroundEndColour,
-                    wxRIGHT);
+                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColour, cRulerBackgroundEndColour, wxRIGHT);
 
                 break;
                // Ruler's background as image.
@@ -1826,25 +1418,15 @@ namespace WinRuler
                 // TODO: For now we use simple bitmap drawing. It must be done
                 //       in a better way.
 
-				dc.DrawBitmap(
-					RulerBackgroundBitmapLeftH,
-					wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
-                dc.DrawBitmap(
-                    RulerBackgroundBitmapTopV,
-                    wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
+				dc.DrawBitmap(RulerBackgroundBitmapLeftH, wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
+                dc.DrawBitmap(RulerBackgroundBitmapTopV, wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
 
                 for (int i = 0; i <= (SurfaceRect.GetHeight() - 8) / 2; i++)
                 {
-                    dc.DrawBitmap(
-                        RulerBackgroundBitmapMiddleV,
-                        wxPoint(
-                            SurfaceRect.GetX(),
-                            SurfaceRect.GetY() + 4 + (2 * i)));
+                    dc.DrawBitmap(RulerBackgroundBitmapMiddleV, wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY() + 4 + (2 * i)));
                 }
 
-                dc.DrawBitmap(
-                    RulerBackgroundBitmapBottomV,
-                    wxPoint(SurfaceRect.GetX(), SurfaceRect.GetBottom() - 3));
+                dc.DrawBitmap(RulerBackgroundBitmapBottomV, wxPoint(SurfaceRect.GetX(), SurfaceRect.GetBottom() - 3));
 
                 break;
             }
@@ -1857,8 +1439,7 @@ namespace WinRuler
             // Ruler's background as solid.
             case ERulerBackgroundType::btSolid:
 				// Prepare display context's brush.
-                dc.SetBrush(
-                    wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
+                dc.SetBrush(wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
 
 				// Prepare display context's pen.
                 dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
@@ -1873,10 +1454,7 @@ namespace WinRuler
                 dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
 
                 // Draw gradient rectangle on whole surface size.
-                dc.GradientFillLinear(
-                    SurfaceRect,
-                    cRulerBackgroundStartColour, cRulerBackgroundEndColour,
-                    wxDOWN);
+                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColour, cRulerBackgroundEndColour, wxDOWN);
 
                 break;
             // Ruler's background as image.
@@ -1884,22 +1462,14 @@ namespace WinRuler
                 // TODO: For now we use simple bitmap drawing. It must be done
                 //       in a better way.
 
-                dc.DrawBitmap(
-                    RulerBackgroundBitmapLeftH,
-                    wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
+                dc.DrawBitmap(RulerBackgroundBitmapLeftH, wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
 
                 for (int i = 0; i <= (SurfaceRect.GetWidth() - 8) / 2; i++)
                 {
-                    dc.DrawBitmap(
-                        RulerBackgroundBitmapMiddleH,
-                        wxPoint(
-                            SurfaceRect.GetX() + 4 + (2 * i),
-                            SurfaceRect.GetY()));
+                    dc.DrawBitmap(RulerBackgroundBitmapMiddleH, wxPoint(SurfaceRect.GetX() + 4 + (2 * i), SurfaceRect.GetY()));
                 }
 
-                dc.DrawBitmap(
-                    RulerBackgroundBitmapRightH,
-                    wxPoint(SurfaceRect.GetRight() - 3, SurfaceRect.GetTop()));
+                dc.DrawBitmap(RulerBackgroundBitmapRightH, wxPoint(SurfaceRect.GetRight() - 3, SurfaceRect.GetTop()));
 
                 break;
             }
@@ -1912,8 +1482,7 @@ namespace WinRuler
             // Ruler's background as solid.
             case ERulerBackgroundType::btSolid:
 				// Prepare display context's brush.
-                dc.SetBrush(
-                    wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
+                dc.SetBrush(wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
 
 				// Prepare display context's pen.
                 dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
@@ -1928,10 +1497,7 @@ namespace WinRuler
                 dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
 
                 // Draw gradient rectangle on whole surface size.
-                dc.GradientFillLinear(
-                    SurfaceRect,
-                    cRulerBackgroundStartColour, cRulerBackgroundEndColour,
-                    wxLEFT);
+                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColour, cRulerBackgroundEndColour, wxLEFT);
 
                 break;
             // Ruler's background as image.
@@ -1939,22 +1505,14 @@ namespace WinRuler
                 // TODO: For now we use simple bitmap drawing. It must be done
                 //       in a better way.
 
-                dc.DrawBitmap(
-                    RulerBackgroundBitmapTopV,
-                    wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
+                dc.DrawBitmap(RulerBackgroundBitmapTopV, wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
 
                 for (int i = 0; i <= (SurfaceRect.GetHeight() - 8) / 2; i++)
                 {
-                    dc.DrawBitmap(
-                        RulerBackgroundBitmapMiddleV,
-                        wxPoint(
-                            SurfaceRect.GetX(),
-                            SurfaceRect.GetY() + 4 + (2 * i)));
+                    dc.DrawBitmap(RulerBackgroundBitmapMiddleV, wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY() + 4 + (2 * i)));
                 }
 
-                dc.DrawBitmap(
-                    RulerBackgroundBitmapBottomV,
-                    wxPoint(SurfaceRect.GetX(), SurfaceRect.GetBottom() - 3));
+                dc.DrawBitmap(RulerBackgroundBitmapBottomV, wxPoint(SurfaceRect.GetX(), SurfaceRect.GetBottom() - 3));
 
                 break;
             }
@@ -1983,10 +1541,7 @@ namespace WinRuler
                 dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
 
                 // Draw gradient rectangle on whole surface size.
-                dc.GradientFillLinear(
-                    SurfaceRect,
-                    cRulerBackgroundStartColour, cRulerBackgroundEndColour,
-                    wxUP);
+                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColour, cRulerBackgroundEndColour, wxUP);
 
                 break;
             // Ruler's background as image.
@@ -1994,22 +1549,14 @@ namespace WinRuler
                 // TODO: For now we use simple bitmap drawing. It must be done
                 //       in a better way.
 
-                dc.DrawBitmap(
-                    RulerBackgroundBitmapLeftH,
-                    wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
+                dc.DrawBitmap(RulerBackgroundBitmapLeftH, wxPoint(SurfaceRect.GetX(), SurfaceRect.GetY()));
 
                 for (int i = 0; i <= (SurfaceRect.GetWidth() - 8) / 2; i++)
                 {
-                    dc.DrawBitmap(
-                        RulerBackgroundBitmapMiddleH,
-                        wxPoint(
-                            SurfaceRect.GetX() + 4 + (2 * i),
-                            SurfaceRect.GetY()));
+                    dc.DrawBitmap(RulerBackgroundBitmapMiddleH, wxPoint(SurfaceRect.GetX() + 4 + (2 * i), SurfaceRect.GetY()));
                 }
 
-                dc.DrawBitmap(
-                    RulerBackgroundBitmapRightH,
-                    wxPoint(SurfaceRect.GetRight() - 3, SurfaceRect.GetTop()));
+                dc.DrawBitmap(RulerBackgroundBitmapRightH, wxPoint(SurfaceRect.GetRight() - 3, SurfaceRect.GetTop()));
 
                 break;
             }
@@ -2020,12 +1567,13 @@ namespace WinRuler
         // If m_eRulerBackgroundType is btImage, then return. Otherwise we will
 		// draw black outline around ruler.
 		if (eRulerBackgroundType == ERulerBackgroundType::btImage)
-			return;
+        {
+            return;
+        }
 
         dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_SOLID));
         dc.SetBrush(wxBrush(wxColour(0, 0, 0), wxBRUSHSTYLE_TRANSPARENT));
-        dc.DrawRectangle(
-            wxRect(0, 0, SurfaceRect.GetWidth(), SurfaceRect.GetHeight()));
+        dc.DrawRectangle(wxRect(0, 0, SurfaceRect.GetWidth(), SurfaceRect.GetHeight()));
     }
 
     void CDrawPanel::OnLeftDown(wxMouseEvent& Event)
@@ -2056,8 +1604,7 @@ namespace WinRuler
                     pMainFrame->m_iSecondMarkerPosition = Pos.y - 4;
 
 #ifdef _DEBUG
-                    wxLogInfo(
-                        wxString("New position of second marker was set."));
+                    wxLogInfo(wxString("New position of second marker was set."));
 #endif
                 }
 
@@ -2069,8 +1616,7 @@ namespace WinRuler
                     pMainFrame->m_iSecondMarkerPosition = Pos.x - 4;
 
 #ifdef _DEBUG
-                    wxLogInfo(
-                        wxString("New position of second marker was set."));
+                    wxLogInfo(wxString("New position of second marker was set."));
 #endif
                 }
 
@@ -2080,9 +1626,7 @@ namespace WinRuler
 
         // If mouse left button is down and Event mouse position is inside
         // dragging space, then ...
-        if (Event.LeftDown() &&
-            ((Pos.x >= Offset && Pos.y >= Offset) &&
-             (Pos.x < Width - Offset && Pos.y < Height - Offset)))
+        if (Event.LeftDown() && ((Pos.x >= Offset && Pos.y >= Offset) && (Pos.x < Width - Offset && Pos.y < Height - Offset)))
         {
 #ifdef _DEBUG
             wxLogInfo(wxString("Dragging started."));
@@ -2194,4 +1738,5 @@ namespace WinRuler
             Event.Skip();
         }
     }
+
 } // end namespace WinRuler

@@ -14,9 +14,7 @@ namespace WinRuler
     END_EVENT_TABLE()
 
     CNewRulerLengthDialog::CNewRulerLengthDialog(
-        wxWindow* Parent, wxWindowID Id,
-        const wxString& Title, const wxPoint& Pos, const wxSize& Size,
-        long Style) :
+        wxWindow* Parent, wxWindowID Id, const wxString& Title, const wxPoint& Pos, const wxSize& Size, long Style) :
         wxDialog(Parent, Id, Title, Pos, Size, Style)
     {
         // Initialize class.
@@ -57,20 +55,13 @@ namespace WinRuler
         SetClientSize(400, 200);
 
         // Create Choose static text.
-        m_pChooseStaticText =
-            new wxStaticText(
-                this, wxID_ANY,
-                wxString(
-                    "Please enter the new length of the ruler (in pixels):"));
+        m_pChooseStaticText = new wxStaticText(this, wxID_ANY, wxString("Please enter the new length of the ruler (in pixels):"));
 
         // Create Spin control.
-        m_pSpinCtrl =
+        m_pSpinCtrl = 
             new wxSpinCtrl(
-                this, wxID_ANY,
-                wxString::Format(
-                    "%d", static_cast<int>(pMainFrame->m_iRulerLength)),
-                wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS,
-                pMainFrame->m_iRulerMinimumLengthLimit, 2000);
+                this, wxID_ANY, wxString::Format("%d", static_cast<int>(pMainFrame->m_iRulerLength)),
+                wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, pMainFrame->m_iRulerMinimumLengthLimit, 2000);
 
         // Create OK button.
         m_pOKButton = new wxButton(this, wxID_OK, "&OK");
@@ -81,16 +72,10 @@ namespace WinRuler
         // Create wxBoxSizer and fit all components.
         wxBoxSizer* pBoxSizer = new wxBoxSizer(wxVERTICAL);
 
-        pBoxSizer->Add(
-            m_pChooseStaticText,
-            wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5));
-        pBoxSizer->Add(
-            m_pSpinCtrl,
-            wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5));
+        pBoxSizer->Add(m_pChooseStaticText, wxSizerFlags().Proportion(0).Expand().Border(wxALL, 5));
+        pBoxSizer->Add(m_pSpinCtrl, wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5));
         pBoxSizer->AddSpacer(8);
-        pBoxSizer->Add(
-            m_pOKButton,
-            wxSizerFlags().Proportion(0).Center().Border(wxALL, 5));
+        pBoxSizer->Add(m_pOKButton, wxSizerFlags().Proportion(0).Center().Border(wxALL, 5));
 
         SetSizerAndFit(pBoxSizer);
     }

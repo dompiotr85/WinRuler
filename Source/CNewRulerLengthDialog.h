@@ -12,8 +12,8 @@
 namespace WinRuler
 {
 	/**
-	 * CNewRulerLengthDialog class definition.
-	 **/
+	 * New Ruler Length Dialog class definition.
+	 */
 	class CNewRulerLengthDialog :
 		public wxDialog
 	{
@@ -24,54 +24,49 @@ namespace WinRuler
 		 *
 		 * \param Parent	Pointer to parent instance.
 		 * \param Id		Window Id. Default: wxID_ANY
-		 * \param Title		Reference to dialog title string.
-		 *					Default: "Choose new ruler's length"
-		 * \param Pos		Dialog position. Default: wxDefaultPosition
-		 * \param Size		Dialog size. Default: wxSize(200, 150)
-		 * \param Style		Dialog style.
-		 *					Default: wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | 
-		 *					wxTAB_TRAVERSAL
-		 **/
+		 * \param Title		Reference to dialog title string. (Default is "Choose new ruler's length")
+		 * \param Pos		Dialog position. (Default is wxDefaultPosition)
+		 * \param Size		Dialog size. (Default is wxSize(200, 150))
+		 * \param Style		Dialog style. (Default is wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL)
+		 */
 		CNewRulerLengthDialog(
 			wxWindow* Parent, wxWindowID Id = wxID_ANY,
-			const wxString& Title = wxString("Choose new ruler's length"),
-			const wxPoint& Pos = wxDefaultPosition,
-			const wxSize& Size = wxDefaultSize,
-			long Style = 
-				wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL);
+			const wxString& Title = wxString("Choose new ruler's length"), 
+			const wxPoint& Pos = wxDefaultPosition, const wxSize& Size = wxDefaultSize,
+			long Style = wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL);
 
 		/**
 		 * Default destructor.
-		 **/
+		 */
 		~CNewRulerLengthDialog();
 
 		/**
 		 * Initialize about dialog.
-		 **/
+		 */
 		void Init();
 
 		/**
 		 * Creates all controls for this new ruler length dialog.
-		 **/
+		 */
 		void CreateControls();
 
 		/**
 		 * Setup sizers.
-		 **/
+		 */
 		void SetupSizers();
 	private:
 		/**
 		 * OnClose() method event.
 		 *
 		 * \param Event		Reference to wxCloseEvent instance.
-		 **/
+		 */
 		void OnClose(wxCloseEvent& Event);
 
 		/**
 		 * OnOKButtonClicked() method event.
 		 *
 		 * \param Event		Reference to wxCommandEvent instance.
-		 **/
+		 */
 		void OnOKButtonClicked(wxCommandEvent& Event);
 	private:
 		//! Choose static text.

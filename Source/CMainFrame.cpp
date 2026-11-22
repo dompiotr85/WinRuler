@@ -39,20 +39,16 @@ namespace WinRuler
 	EVT_MENU(ID_PICAS_AS_UNIT, CMainFrame::OnPicasAsUnitClicked)
 	EVT_MENU(ID_ALWAYS_ON_TOP, CMainFrame::OnAlwaysOnTopClicked)
 	EVT_MENU(ID_RULER_POSITION_SCALE_ON_LEFT, CMainFrame::OnScaleOnLeftClicked)
-	EVT_MENU(
-		ID_RULER_POSITION_SCALE_ON_RIGHT, CMainFrame::OnScaleOnRightClicked)
+	EVT_MENU(ID_RULER_POSITION_SCALE_ON_RIGHT, CMainFrame::OnScaleOnRightClicked)
 	EVT_MENU(ID_RULER_POSITION_SCALE_ON_TOP, CMainFrame::OnScaleOnTopClicked)
-	EVT_MENU(
-		ID_RULER_POSITION_SCALE_ON_BOTTOM, CMainFrame::OnScaleOnBottomClicked)
+	EVT_MENU(ID_RULER_POSITION_SCALE_ON_BOTTOM, CMainFrame::OnScaleOnBottomClicked)
 	EVT_MENU(wxID_ABOUT, CMainFrame::OnAboutClicked)
 	EVT_MENU(wxID_CLOSE, CMainFrame::OnCloseClicked)
 
 	END_EVENT_TABLE()
 
 	CMainFrame::CMainFrame(const wxString& Title) :
-		wxFrame(
-			nullptr, wxID_ANY, Title, wxDefaultPosition, wxDefaultSize,
-			wxBORDER_NONE | wxCLIP_CHILDREN | wxSTAY_ON_TOP)
+		wxFrame(nullptr, wxID_ANY, Title, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE | wxCLIP_CHILDREN | wxSTAY_ON_TOP)
 	{
 		// Initialize CMainFrame.
 		Init();
@@ -66,14 +62,12 @@ namespace WinRuler
 		// Load all settings of our application.
 		LoadApplicationSettings();
 
-		// Try to apply all loaded settings now when everything is stored and
-		// our MainFrame need special changes.
+		// Try to apply all loaded settings now when everything is stored and our MainFrame need special changes.
 		ChangeRulerLength(m_iRulerLength);
 		ChangeRulerPosition(m_eRulerPosition);
 		ChangeRulerUnitOfMeasurement(m_eRulerUnits);
 		StayOnTop(m_bAlwaysOnTop);
-		if ((m_eRulerBackgroundType == ERulerBackgroundType::btImage) &&
-			(!LoadAndPrepareRulerBackgroundImage()))
+		if ((m_eRulerBackgroundType == ERulerBackgroundType::btImage) && (!LoadAndPrepareRulerBackgroundImage()))
 		{
 			wxLogError("Can not load ruler background image!");
 		}
@@ -91,9 +85,7 @@ namespace WinRuler
 		}
 
 		// Bind OnExit event for command button clicked event.
-		Bind(
-			wxEVT_COMMAND_BUTTON_CLICKED, &CMainFrame::OnExit, this, 
-			wxID_EXIT);
+		Bind(wxEVT_COMMAND_BUTTON_CLICKED, &CMainFrame::OnExit, this, wxID_EXIT);
 
 		// Bind OnClose event for close window event.
 		Bind(wxEVT_CLOSE_WINDOW, &CMainFrame::OnClose, this);
@@ -111,9 +103,7 @@ namespace WinRuler
 		SaveApplicationSettings();
 
 		// Unbind command button clicked event.
-		this->Unbind(
-			wxEVT_COMMAND_BUTTON_CLICKED, &CMainFrame::OnExit, this,
-			wxID_EXIT);
+		this->Unbind(wxEVT_COMMAND_BUTTON_CLICKED, &CMainFrame::OnExit, this, wxID_EXIT);
 
 		// Release COptionsDialog instance.
 		if (m_pOptionsDialog != nullptr)
@@ -212,9 +202,7 @@ namespace WinRuler
 		wxBoxSizer* pSizer = new wxBoxSizer(wxHORIZONTAL);
 
 		// Add m_pDrawPanel to pSizer.
-		pSizer->Add(
-			m_pDrawPanel,
-			wxSizerFlags().Proportion(1).Expand());
+		pSizer->Add(m_pDrawPanel, wxSizerFlags().Proportion(1).Expand());
 
 		// Set pSizer in CMainFrame.
 		SetSizer(pSizer);
@@ -225,40 +213,28 @@ namespace WinRuler
 
 	bool CMainFrame::LoadAndPrepareRulerBackgroundImage()
 	{
-		// Verify that there is image file that can be loaded from location
-		// specified in m_sRulerBackgroundImagePath.
+		// Verify that there is image file that can be loaded from location specified in m_sRulerBackgroundImagePath.
 		if (!wxFile::Exists(m_sRulerBackgroundImagePath))
 		{
-			// There is no file at specified localization, so log error and
-			// return false.
+			// There is no file at specified localization, so log error and return false.
 			wxLogError("There is no file at specified localization!");
 
 			return false;
 		}
 
-		// Load image from m_sRulerBackgroundImagePath location to Bitmap
-		// instance.
+		// Load image from m_sRulerBackgroundImagePath location to Bitmap instance.
 		wxBitmap* Bitmap = 
 			new wxBitmap(m_sRulerBackgroundImagePath, wxBITMAP_TYPE_PNG);
 
 		// Extract parts of loaded Bitmap into separate bitmaps.
-		m_RulerBackgroundBitmapLeftH = 
-			Bitmap->GetSubBitmap(wxRect(0, 0, 4, 60));
-		m_RulerBackgroundBitmapMiddleH = 
-			Bitmap->GetSubBitmap(wxRect(4, 0, 2, 60));
-		m_RulerBackgroundBitmapRightH = 
-			Bitmap->GetSubBitmap(wxRect(6, 0, 4, 60));
+		m_RulerBackgroundBitmapLeftH = Bitmap->GetSubBitmap(wxRect(0, 0, 4, 60));
+		m_RulerBackgroundBitmapMiddleH = Bitmap->GetSubBitmap(wxRect(4, 0, 2, 60));
+		m_RulerBackgroundBitmapRightH = Bitmap->GetSubBitmap(wxRect(6, 0, 4, 60));
 
 		// Rotate previously created bitmaps and store them in other bitmaps.
-		m_RulerBackgroundBitmapTopV =
-			static_cast<wxBitmap>(
-				m_RulerBackgroundBitmapLeftH.ConvertToImage().Rotate90());
-		m_RulerBackgroundBitmapMiddleV =
-			static_cast<wxBitmap>(
-				m_RulerBackgroundBitmapMiddleH.ConvertToImage().Rotate90());
-		m_RulerBackgroundBitmapBottomV =
-			static_cast<wxBitmap>(
-				m_RulerBackgroundBitmapRightH.ConvertToImage().Rotate90());
+		m_RulerBackgroundBitmapTopV = static_cast<wxBitmap>(m_RulerBackgroundBitmapLeftH.ConvertToImage().Rotate90());
+		m_RulerBackgroundBitmapMiddleV = static_cast<wxBitmap>(m_RulerBackgroundBitmapMiddleH.ConvertToImage().Rotate90());
+		m_RulerBackgroundBitmapBottomV = static_cast<wxBitmap>(m_RulerBackgroundBitmapRightH.ConvertToImage().Rotate90());
 
 		wxDELETE(Bitmap);
 
@@ -275,78 +251,38 @@ namespace WinRuler
 		// Create new COptionsDialog instance.
 		m_pOptionsDialog = new COptionsDialog(static_cast<wxFrame*>(this));
 
-		// Call COptionsDialog::ShowModal() method. If wxID_OK is returned,
-		// then save new options.
+		// Call COptionsDialog::ShowModal() method. If wxID_OK is returned, then save new options.
 		if (m_pOptionsDialog->ShowModal() == wxID_OK)
 		{
 			// Set ruler background type.
-			m_eRulerBackgroundType =
-				static_cast<ERulerBackgroundType>(
-					m_pOptionsDialog->m_pBackgroundTypeChoice->GetSelection());
+			m_eRulerBackgroundType = static_cast<ERulerBackgroundType>(m_pOptionsDialog->m_pBackgroundTypeChoice->GetSelection());
 
 			// Set ruler background colour.
-			m_cRulerBackgroundColour =
-				static_cast<wxColour>(
-					m_pOptionsDialog->
-					m_pBackgroundColourPicker->
-					GetColour());
+			m_cRulerBackgroundColour = static_cast<wxColour>(m_pOptionsDialog->m_pBackgroundColourPicker->GetColour());
 
 			// Set ruler background start colour and end colour.
-			m_cRulerBackgroundStartColour =
-				static_cast<wxColour>(
-					m_pOptionsDialog->
-					m_pBackgroundStartColourPicker->
-					GetColour());
-			m_cRulerBackgroundEndColour =
-				static_cast<wxColour>(
-					m_pOptionsDialog->
-					m_pBackgroundEndColourPicker->
-					GetColour());
+			m_cRulerBackgroundStartColour = static_cast<wxColour>(m_pOptionsDialog->m_pBackgroundStartColourPicker->GetColour());
+			m_cRulerBackgroundEndColour = static_cast<wxColour>(m_pOptionsDialog->m_pBackgroundEndColourPicker->GetColour());
 
 			// Set ruler background image.
-			m_sRulerBackgroundImagePath =
-				static_cast<wxString>(
-					m_pOptionsDialog->
-					m_pBackgroundImagePicker->
-					GetFileName().GetFullPath());
+			m_sRulerBackgroundImagePath = static_cast<wxString>(m_pOptionsDialog->m_pBackgroundImagePicker->GetFileName().GetFullPath());
 
 			// Load and prepare ruler background images.
-			if ((m_eRulerBackgroundType == ERulerBackgroundType::btImage) &&
-				(!LoadAndPrepareRulerBackgroundImage()))
+			if ((m_eRulerBackgroundType == ERulerBackgroundType::btImage) && (!LoadAndPrepareRulerBackgroundImage()))
 			{
 				wxLogError("Can not load ruler background image!");
 			}
 
 			// Set ruler scale colour.
-			m_cRulerScaleColour =
-				static_cast<wxColour>(
-					m_pOptionsDialog->
-					m_pRulerScaleColourPicker->
-					GetColour());
+			m_cRulerScaleColour = static_cast<wxColour>(m_pOptionsDialog->m_pRulerScaleColourPicker->GetColour());
 
 			// Set first and second marker colour.
-			m_cFirstMarkerColour =
-				static_cast<wxColour>(
-					m_pOptionsDialog->
-					m_pFirstMarkerColourPicker->
-					GetColour());
-			m_cSecondMarkerColour =
-				static_cast<wxColour>(
-					m_pOptionsDialog->
-					m_pSecondMarkerColourPicker->
-					GetColour());
+			m_cFirstMarkerColour = static_cast<wxColour>(m_pOptionsDialog->m_pFirstMarkerColourPicker->GetColour());
+			m_cSecondMarkerColour = static_cast<wxColour>(m_pOptionsDialog->m_pSecondMarkerColourPicker->GetColour());
 
 			// Set ruler transparency.
-			m_bRulerTransparency =
-				static_cast<bool>(
-					m_pOptionsDialog->
-					m_pRulerTransparencyCheckBox->
-					IsChecked());
-			m_iRulerTransparencyValue =
-				static_cast<wxByte>(
-					m_pOptionsDialog->
-					m_pRulerTransparencySlider->
-					GetValue());
+			m_bRulerTransparency = static_cast<bool>(m_pOptionsDialog->m_pRulerTransparencyCheckBox->IsChecked());
+			m_iRulerTransparencyValue = static_cast<wxByte>(m_pOptionsDialog->m_pRulerTransparencySlider->GetValue());
 			if (m_bRulerTransparency)
 			{
 				if (CanSetTransparent())
@@ -362,14 +298,8 @@ namespace WinRuler
 #ifdef WR_WINDOWS // If platform is Windows.
 			// Set snap to edges of the screen distance and snap to other
 			// windows distance.
-            m_iSnapToEdgesOfScreenDistance =
-                m_pOptionsDialog->
-				m_pSnapToEdgesOfScreenSpinCtrl->
-				GetValue();
-            m_iSnapToOtherWindowsDistance =
-                m_pOptionsDialog->
-				m_pSnapToOtherWindowsSpinCtrl->
-				GetValue();
+            m_iSnapToEdgesOfScreenDistance = m_pOptionsDialog->m_pSnapToEdgesOfScreenSpinCtrl->GetValue();
+            m_iSnapToOtherWindowsDistance = m_pOptionsDialog->m_pSnapToOtherWindowsSpinCtrl->GetValue();
 #endif
 
 			// Save all settings of our application.
@@ -390,8 +320,7 @@ namespace WinRuler
 #endif
 
 		// Create new CNewRulerLengthDialog instance.
-		m_pNewRulerLengthDialog =
-            new CNewRulerLengthDialog(static_cast<wxFrame*>(this));
+		m_pNewRulerLengthDialog = new CNewRulerLengthDialog(static_cast<wxFrame*>(this));
 
 		// Call CNewRulerLengthDialog::ShowModal() method.
 		if (m_pNewRulerLengthDialog->ShowModal() == wxID_OK)
@@ -417,8 +346,7 @@ namespace WinRuler
 		SaveApplicationSettings();
 	}
 
-	void CMainFrame::OnCentimetresAsUnitClicked(
-		wxCommandEvent& WXUNUSED(Event))
+	void CMainFrame::OnCentimetresAsUnitClicked(wxCommandEvent& WXUNUSED(Event))
 	{
 #ifdef _DEBUG
 	    wxLogInfo(wxString("Centimetres as unit of measurement selected."));
@@ -460,10 +388,7 @@ namespace WinRuler
 	void CMainFrame::OnAlwaysOnTopClicked(wxCommandEvent& WXUNUSED(Event))
 	{
 #ifdef _DEBUG
-	    wxLogInfo(
-               !m_bAlwaysOnTop ?
-                    wxString("AlwaysOnTop enabled.") :
-                    wxString("AlwaysOnTop disabled."));
+	    wxLogInfo(!m_bAlwaysOnTop ? wxString("AlwaysOnTop enabled.") : wxString("AlwaysOnTop disabled."));
 #endif
 
 		// Change ruler's StayOnTop state to negative one.
@@ -554,10 +479,7 @@ namespace WinRuler
 	void CMainFrame::OnExit(wxCommandEvent& Event)
 	{
 		// If user decided that WinRuler should be closed, then ...
-		if (wxMessageBox(
-				"Are you sure that you want to exit the WinRuler?",
-				"WinRuler - Please confirm",
-				wxICON_QUESTION | wxYES_NO) == wxYES)
+		if (wxMessageBox("Are you sure that you want to exit the WinRuler?", "WinRuler - Please confirm", wxICON_QUESTION | wxYES_NO) == wxYES)
 		{
 			// ... close CMainFrame.
 			this->Close(true);
@@ -570,10 +492,7 @@ namespace WinRuler
 		if (wxGetKeyState(WXK_ALT) && wxGetKeyState(WXK_F4))
 		{
 			// If user decided that WinRuler should be closed, then ...
-			if (wxMessageBox(
-					"Are you sure that you want to exit the WinRuler?",
-					"WinRuler - Plase confirm",
-					wxICON_QUESTION | wxYES_NO) == wxYES)
+			if (wxMessageBox("Are you sure that you want to exit the WinRuler?", "WinRuler - Plase confirm", wxICON_QUESTION | wxYES_NO) == wxYES)
 			{
 				// .. close CMainFrame.
 				this->Close(true);
@@ -591,7 +510,9 @@ namespace WinRuler
 	{
 		// If requested ruler position is already set, return from this method.
 		if (NewPosition == m_eRulerPosition)
+		{
 			return;
+		}
 
 		// Set proposed ruler's position as current ruler's position and ...
 		m_eRulerPosition = NewPosition;
@@ -621,13 +542,14 @@ namespace WinRuler
 	{
 		// If requested State is already set, return from this method.
 		if (State == m_bAlwaysOnTop)
+		{
 			return;
+		}
 
 		// Update current StayOnTop state and ...
 		m_bAlwaysOnTop = State;
 
-		// ... set CMainFrame window style according to the current StayOnTop
-		// state.
+		// ... set CMainFrame window style according to the current StayOnTop state.
 		if (m_bAlwaysOnTop)
 		{
 			SetWindowStyle(wxBORDER_NONE | wxCLIP_CHILDREN | wxSTAY_ON_TOP);
@@ -645,7 +567,9 @@ namespace WinRuler
 	{
 		// If requested NewUnit is already set, return from this method.
 		if (NewUnit == m_eRulerUnits)
+		{
 			return;
+		}
 
 		// Set new ruler units.
 		m_eRulerUnits = NewUnit;
@@ -656,12 +580,11 @@ namespace WinRuler
 
 	void CMainFrame::ChangeRulerLength(int NewLength)
 	{
-		// If requested NewLength is already set or requested NewLength is
-		// smaller than m_iRulerMinimumLengthLimit, then return from this
-		// method.
-		if (NewLength == m_iRulerLength || 
-			NewLength < m_iRulerMinimumLengthLimit)
+		// If requested NewLength is already set or requested NewLength is smaller than m_iRulerMinimumLengthLimit, then return from this method.
+		if (NewLength == m_iRulerLength || NewLength < m_iRulerMinimumLengthLimit)
+		{
 			return;
+		}
 
 		// Set NewLength as current ruler's length.
 		m_iRulerLength = NewLength;
@@ -673,10 +596,12 @@ namespace WinRuler
 		case ERulerPosition::rpLeft:
 		case ERulerPosition::rpRight:
 			NewSize = wxSize(60, m_iRulerLength);
+			
 			break;
 		case ERulerPosition::rpTop:
 		case ERulerPosition::rpBottom:
 			NewSize = wxSize(m_iRulerLength, 60);
+			
 			break;
 		}
 
@@ -687,22 +612,17 @@ namespace WinRuler
 		Refresh();
 	}
 
-	bool CMainFrame::LoadSettingsFromDatabase(
-		const wxString& dbPath, std::map<wxString, wxString>& Settings)
+	bool CMainFrame::LoadSettingsFromDatabase(const wxString& dbPath, std::map<wxString, wxString>& Settings)
 	{
 		sqlite3* db = nullptr;
 		sqlite3_stmt* stmt = nullptr;
 		int rc;
 
 		// Open connection with database.
-		rc =
-			sqlite3_open_v2(
-				dbPath.mb_str(), &db,
-				SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr);
+		rc = sqlite3_open_v2(dbPath.mb_str(), &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr);
 		if (rc != SQLITE_OK)
 		{
-			wxLogError(
-				"Can not open database '%s': %s", dbPath, sqlite3_errmsg(db));
+			wxLogError("Can not open database '%s': %s", dbPath, sqlite3_errmsg(db));
 
 			if (db)
 			{
@@ -713,18 +633,12 @@ namespace WinRuler
 		}
 
 		// Create table 'Settings' if not exists.
-		const char* CreateTableSQL = R"(
-			CREATE TABLE IF NOT EXISTS Settings (
-				Key TEXT PRIMARY KEY,
-				Value TEXT NOT NULL
-			);
-		)";
+		const char* CreateTableSQL = R"(CREATE TABLE IF NOT EXISTS Settings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL);)";
 
 		rc = sqlite3_exec(db, CreateTableSQL, nullptr, nullptr, nullptr);
 		if (rc != SQLITE_OK)
 		{
-			wxLogError(
-				"Can not create table 'Settings': %s", sqlite3_errmsg(db));
+			wxLogError("Can not create table 'Settings': %s", sqlite3_errmsg(db));
 
 			sqlite3_close(db);
 
@@ -736,9 +650,7 @@ namespace WinRuler
 		rc = sqlite3_prepare_v2(db, SelectSQL, -1, &stmt, nullptr);
 		if (rc != SQLITE_OK)
 		{
-			wxLogError(
-				"There was an error while SELECT query was prepared: %s",
-				sqlite3_errmsg(db));
+			wxLogError("There was an error while SELECT query was prepared: %s", sqlite3_errmsg(db));
 
 			sqlite3_close(db);
 
@@ -748,14 +660,8 @@ namespace WinRuler
 		// Execute query and load results into Settings map.
 		while ((rc = sqlite3_step(stmt)) == SQLITE_ROW)
 		{
-			wxString Key =
-				wxString::FromUTF8(
-					reinterpret_cast<const char*>(
-						sqlite3_column_text(stmt, 0)));
-			wxString Value =
-				wxString::FromUTF8(
-					reinterpret_cast<const char*>(
-						sqlite3_column_text(stmt, 1)));
+			wxString Key = wxString::FromUTF8(reinterpret_cast<const char*>(sqlite3_column_text(stmt, 0)));
+			wxString Value = wxString::FromUTF8(reinterpret_cast<const char*>(sqlite3_column_text(stmt, 1)));
 
 			Settings[Key] = Value;
 
@@ -766,9 +672,7 @@ namespace WinRuler
 
 		if (rc != SQLITE_DONE)
 		{
-			wxLogError(
-				"There was an error while SELECT query was executed: %s",
-				sqlite3_errmsg(db));
+			wxLogError("There was an error while SELECT query was executed: %s", sqlite3_errmsg(db));
 
 			sqlite3_finalize(stmt);
 			sqlite3_close(db);
@@ -787,11 +691,9 @@ namespace WinRuler
 		return true;
 	}
 
-	bool CMainFrame::SaveSettingsToDatabase(
-		const wxString& dbPath, const std::map<wxString, wxString>& Settings)
+	bool CMainFrame::SaveSettingsToDatabase(const wxString& dbPath, const std::map<wxString, wxString>& Settings)
 	{
-		// If there is no settings in Settings map, then display warning
-		// message and return true.
+		// If there is no settings in Settings map, then display warning message and return true.
 		if (Settings.empty())
 		{
 #ifdef _DEBUG
@@ -806,14 +708,10 @@ namespace WinRuler
 		int rc;
 
 		// Open connection with SQLite database.
-		rc =
-			sqlite3_open_v2(
-				dbPath.mb_str(), &db,
-				SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr);
+		rc = sqlite3_open_v2(dbPath.mb_str(), &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr);
 		if (rc != SQLITE_OK)
 		{
-			wxLogError(
-				"Can not open database '%s': %s", dbPath, sqlite3_errmsg(db));
+			wxLogError("Can not open database '%s': %s", dbPath, sqlite3_errmsg(db));
 
 			if (db)
 			{
@@ -824,18 +722,12 @@ namespace WinRuler
 		}
 
 		// Create table 'Settings' if not exists.
-		const char* CreateTableSQL = R"(
-			CREATE TABLE IF NOT EXISTS Settings (
-				Key TEXT PRIMARY KEY,
-				Value TEXT NOT NULL
-			);
-		)";
+		const char* CreateTableSQL = R"(CREATE TABLE IF NOT EXISTS Settings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL);)";
 
 		rc = sqlite3_exec(db, CreateTableSQL, nullptr, nullptr, nullptr);
 		if (rc != SQLITE_OK)
 		{
-			wxLogError(
-				"Can not create table 'Settings': %s", sqlite3_errmsg(db));
+			wxLogError("Can not create table 'Settings': %s", sqlite3_errmsg(db));
 
 			sqlite3_close(db);
 
@@ -843,14 +735,11 @@ namespace WinRuler
 		}
 
 		// Prepare SQL query INSERT OR REPLACE.
-		const char* InsertSQL =
-			"INSERT OR REPLACE INTO Settings (Key, Value) VALUES (?, ?);";
+		const char* InsertSQL = "INSERT OR REPLACE INTO Settings (Key, Value) VALUES (?, ?);";
 		rc = sqlite3_prepare_v2(db, InsertSQL, -1, &stmt, nullptr);
 		if (rc != SQLITE_OK)
 		{
-			wxLogError(
-				"There was an error while preparing SQL query INSERT: %s",
-				sqlite3_errmsg(db));
+			wxLogError("There was an error while preparing SQL query INSERT: %s", sqlite3_errmsg(db));
 
 			sqlite3_close(db);
 
@@ -861,9 +750,7 @@ namespace WinRuler
 		rc = sqlite3_exec(db, "BEGIN TRANSACTION;", nullptr, nullptr, nullptr);
 		if (rc != SQLITE_OK)
 		{
-			wxLogError(
-				"There was an error while beginning transaction: %s",
-				sqlite3_errmsg(db));
+			wxLogError("There was an error while beginning transaction: %s", sqlite3_errmsg(db));
 
 			sqlite3_finalize(stmt);
 			sqlite3_close(db);
@@ -877,26 +764,18 @@ namespace WinRuler
 			sqlite3_reset(stmt);
 			sqlite3_clear_bindings(stmt);
 
-			rc =
-				sqlite3_bind_text(
-					stmt, 1, Key.mb_str(), -1, SQLITE_TRANSIENT);
+			rc = sqlite3_bind_text(stmt, 1, Key.mb_str(), -1, SQLITE_TRANSIENT);
 			if (rc != SQLITE_OK)
 			{
-				wxLogError(
-					"There was an error while binding Key '%s': %s",
-					Key, sqlite3_errmsg(db));
+				wxLogError("There was an error while binding Key '%s': %s", Key, sqlite3_errmsg(db));
 
 				continue;
 			}
 
-			rc =
-				sqlite3_bind_text(
-					stmt, 2, Value.mb_str(), -1, SQLITE_TRANSIENT);
+			rc = sqlite3_bind_text(stmt, 2, Value.mb_str(), -1, SQLITE_TRANSIENT);
 			if (rc != SQLITE_OK)
 			{
-				wxLogError(
-					"There was an error while binding Value for Key '%s': %s",
-					Key, sqlite3_errmsg(db));
+				wxLogError("There was an error while binding Value for Key '%s': %s", Key, sqlite3_errmsg(db));
 
 				continue;
 			}
@@ -904,9 +783,7 @@ namespace WinRuler
 			rc = sqlite3_step(stmt);
 			if (rc != SQLITE_DONE)
 			{
-				wxLogError(
-					"There was an error while inserting setting '%s': %s",
-					Key, sqlite3_errmsg(db));
+				wxLogError("There was an error while inserting setting '%s': %s", Key, sqlite3_errmsg(db));
 			}
 #ifdef _DEBUG
 			else
@@ -941,8 +818,7 @@ namespace WinRuler
 
 	void CMainFrame::LoadApplicationSettings()
 	{
-		// SQLite database file is stored in 
-		// "$(CURRENT_DIRECTORY)/WinRuler.db".
+		// SQLite database file is stored in "$(CURRENT_DIRECTORY)/WinRuler.db".
 		wxString dbPath = wxGetCwd() + "/WinRuler.db";
 		std::map<wxString, wxString> Settings;
 
@@ -950,9 +826,7 @@ namespace WinRuler
 		// this method.
 		if (!LoadSettingsFromDatabase(dbPath, Settings))
 		{
-			wxLogError(
-				"There was an error while application settings was loaded "
-				"from database!");
+			wxLogError("There was an error while application settings was loaded from database!");
 
 			return;
 		}
@@ -970,8 +844,7 @@ namespace WinRuler
 			}
 			else if (Key == "ruler_background_type")
 			{
-				m_eRulerBackgroundType =
-					static_cast<ERulerBackgroundType>(wxAtoi(Value));
+				m_eRulerBackgroundType = static_cast<ERulerBackgroundType>(wxAtoi(Value));
 			}
 			else if (Key == "ruler_scale_colour")
 			{
@@ -1042,8 +915,7 @@ namespace WinRuler
 			}
 			else if (Key == "snap_to_edges_distance")
 			{
-				m_iSnapToEdgesOfScreenDistance = 
-					static_cast<int>(wxAtoi(Value));
+				m_iSnapToEdgesOfScreenDistance = static_cast<int>(wxAtoi(Value));
 			}
 			else if (Key == "snap_to_other_windows")
 			{
@@ -1051,15 +923,18 @@ namespace WinRuler
 			}
 			else if (Key == "snap_to_other_windows_distance")
 			{
-				m_iSnapToOtherWindowsDistance = 
-					static_cast<int>(wxAtoi(Value));
+				m_iSnapToOtherWindowsDistance = static_cast<int>(wxAtoi(Value));
 			}
 			else if (Key == "language_file")
 			{
 				if (Value != "")
+				{
 					m_sLanguageFile = Value;
+				}
 				else
+				{
 					m_sLanguageFile = "WinRuler_en-GB.db";
+				}
 			}
 
 #ifdef _DEBUG
@@ -1071,8 +946,7 @@ namespace WinRuler
 
 	void CMainFrame::SaveApplicationSettings()
 	{
-		// SQLite database file is stored in 
-		// "$(CURRENT_DIRECTORY)/WinRuler.db".
+		// SQLite database file is stored in "$(CURRENT_DIRECTORY)/WinRuler.db".
 		wxString dbPath = wxGetCwd() + "/WinRuler.db";
 		std::map<wxString, wxString> Settings;
 
@@ -1081,55 +955,37 @@ namespace WinRuler
 
 		Settings["ruler_units"] = wxString::Format("%d", m_eRulerUnits);
 
-		Settings["ruler_background_type"] =
-			wxString::Format("%d", m_eRulerBackgroundType);
+		Settings["ruler_background_type"] = wxString::Format("%d", m_eRulerBackgroundType);
 
-		Settings["ruler_scale_colour"] =
-			m_cRulerScaleColour.GetAsString(wxC2S_HTML_SYNTAX);
-		Settings["ruler_background_colour"] =
-			m_cRulerBackgroundColour.GetAsString(wxC2S_HTML_SYNTAX);
-		Settings["ruler_background_start_colour"] =
-			m_cRulerBackgroundStartColour.GetAsString(wxC2S_HTML_SYNTAX);
-		Settings["ruler_background_end_colour"] =
-			m_cRulerBackgroundEndColour.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_scale_colour"] = m_cRulerScaleColour.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_background_colour"] = m_cRulerBackgroundColour.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_background_start_colour"] = m_cRulerBackgroundStartColour.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_background_end_colour"] = m_cRulerBackgroundEndColour.GetAsString(wxC2S_HTML_SYNTAX);
 
 		Settings["ruler_length"] = wxString::Format("%d", m_iRulerLength);
-		Settings["ruler_minimum_length_limit"] =
-			wxString::Format("%d", m_iRulerMinimumLengthLimit);
+		Settings["ruler_minimum_length_limit"] = wxString::Format("%d", m_iRulerMinimumLengthLimit);
 
-		Settings["ruler_always_on_top"] =
-			m_bAlwaysOnTop ? wxString("true") : wxString("false");
+		Settings["ruler_always_on_top"] = m_bAlwaysOnTop ? wxString("true") : wxString("false");
 
-		Settings["ruler_transparency"] =
-			m_bRulerTransparency ? wxString("true") : wxString("false");
-		Settings["ruler_transparency_value"] =
-			wxString::Format("%d", m_iRulerTransparencyValue);
+		Settings["ruler_transparency"] = m_bRulerTransparency ? wxString("true") : wxString("false");
+		Settings["ruler_transparency_value"] = wxString::Format("%d", m_iRulerTransparencyValue);
 
-		Settings["ruler_first_marker_colour"] =
-			m_cFirstMarkerColour.GetAsString(wxC2S_HTML_SYNTAX);
-		Settings["ruler_second_marker_colour"] =
-			m_cSecondMarkerColour.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_first_marker_colour"] = m_cFirstMarkerColour.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_second_marker_colour"] = m_cSecondMarkerColour.GetAsString(wxC2S_HTML_SYNTAX);
 
 		Settings["ruler_background_image_path"] = m_sRulerBackgroundImagePath;
 
-		Settings["vertical_ppi"] =
-			wxString::Format("%d", g_vPixelPerInch[0].GetY());
-		Settings["horizontal_ppi"] =
-			wxString::Format("%d", g_vPixelPerInch[0].GetX());
+		Settings["vertical_ppi"] = wxString::Format("%d", g_vPixelPerInch[0].GetY());
+		Settings["horizontal_ppi"] = wxString::Format("%d", g_vPixelPerInch[0].GetX());
 
 		wxPoint WindowPosition = GetPosition();
-		Settings["window_position"] =
-			wxString::Format("%d:%d", WindowPosition.x, WindowPosition.y);
+		Settings["window_position"] = wxString::Format("%d:%d", WindowPosition.x, WindowPosition.y);
 
-		Settings["snap_to_edges"] =
-			m_bSnapToEdgesOfScreen ? wxString("true") : wxString("false");
-		Settings["snap_to_edges_distance"] =
-			wxString::Format("%d", m_iSnapToEdgesOfScreenDistance);
+		Settings["snap_to_edges"] = m_bSnapToEdgesOfScreen ? wxString("true") : wxString("false");
+		Settings["snap_to_edges_distance"] = wxString::Format("%d", m_iSnapToEdgesOfScreenDistance);
 
-		Settings["snap_to_other_windows"] =
-			m_bSnapToOtherWindows ? wxString("true") : wxString("false");
-		Settings["snap_to_other_windows_distance"] =
-			wxString::Format("%d", m_iSnapToOtherWindowsDistance);
+		Settings["snap_to_other_windows"] = m_bSnapToOtherWindows ? wxString("true") : wxString("false");
+		Settings["snap_to_other_windows_distance"] = wxString::Format("%d", m_iSnapToOtherWindowsDistance);
 
 		Settings["language_file"] = m_sLanguageFile;
 
@@ -1137,8 +993,7 @@ namespace WinRuler
 		// this method.
 		if (!SaveSettingsToDatabase(dbPath, Settings))
 		{
-			wxLogError(
-				"There was an error while saving application settings!");
+			wxLogError("There was an error while saving application settings!");
 
 			return;
 		}
@@ -1164,12 +1019,9 @@ namespace WinRuler
 			Pos.x = ScreenRect.GetX();
 		}
 
-		if (abs((Pos.x + WindowSize.GetX()) -
-				(ScreenRect.GetX() + ScreenRect.GetWidth())) <=
-                    m_iSnapToEdgesOfScreenDistance)
+		if (abs((Pos.x + WindowSize.GetX()) - (ScreenRect.GetX() + ScreenRect.GetWidth())) <= m_iSnapToEdgesOfScreenDistance)
 		{ // Right edge of the screen.
-			Pos.x =
-				ScreenRect.GetX() + ScreenRect.GetWidth() - WindowSize.GetX();
+			Pos.x = ScreenRect.GetX() + ScreenRect.GetWidth() - WindowSize.GetX();
 		}
 
 		if (abs(Pos.y - ScreenRect.GetY()) <= m_iSnapToEdgesOfScreenDistance)
@@ -1177,12 +1029,9 @@ namespace WinRuler
 			Pos.y = ScreenRect.GetY();
 		}
 
-		if (abs((Pos.y + WindowSize.GetY()) -
-				(ScreenRect.GetY() + ScreenRect.GetHeight())) <=
-                    m_iSnapToEdgesOfScreenDistance)
+		if (abs((Pos.y + WindowSize.GetY()) - (ScreenRect.GetY() + ScreenRect.GetHeight())) <= m_iSnapToEdgesOfScreenDistance)
 		{ // Bottom edge of the screen.
-			Pos.y =
-				ScreenRect.GetY() + ScreenRect.GetHeight() - WindowSize.GetY();
+			Pos.y = ScreenRect.GetY() + ScreenRect.GetHeight() - WindowSize.GetY();
 		}
 
 		// Move our window to calculated position.
@@ -1209,47 +1058,37 @@ namespace WinRuler
 		{
 			// Skip CMainFrame window.
 			if (win.hwnd == RulerHwnd)
+			{
 				continue;
+			}
 
 			// Snap to horizontal edges of iterated window.
-			if (abs(RulerRect.right - win.Rect.left) <=
-                    m_iSnapToOtherWindowsDistance)
+			if (abs(RulerRect.right - win.Rect.left) <= m_iSnapToOtherWindowsDistance)
 			{
-				RulerRect.left =
-					win.Rect.left - (RulerRect.right - RulerRect.left);
+				RulerRect.left = win.Rect.left - (RulerRect.right - RulerRect.left);
 				RulerRect.right = win.Rect.left;
 			}
-			else if (abs(RulerRect.left - win.Rect.right) <=
-                    m_iSnapToOtherWindowsDistance)
+			else if (abs(RulerRect.left - win.Rect.right) <= m_iSnapToOtherWindowsDistance)
 			{
-				RulerRect.right =
-					win.Rect.right + (RulerRect.right - RulerRect.left);
+				RulerRect.right = win.Rect.right + (RulerRect.right - RulerRect.left);
 				RulerRect.left = win.Rect.right;
 			}
 
 			// Snap to vertical edges of iterated window.
-			if (abs(RulerRect.bottom - win.Rect.top) <=
-                    m_iSnapToOtherWindowsDistance)
+			if (abs(RulerRect.bottom - win.Rect.top) <= m_iSnapToOtherWindowsDistance)
 			{
-				RulerRect.top =
-					win.Rect.top - (RulerRect.bottom - RulerRect.top);
+				RulerRect.top = win.Rect.top - (RulerRect.bottom - RulerRect.top);
 				RulerRect.bottom = win.Rect.top;
 			}
-			else if (abs(RulerRect.top - win.Rect.bottom) <=
-                        m_iSnapToOtherWindowsDistance)
+			else if (abs(RulerRect.top - win.Rect.bottom) <= m_iSnapToOtherWindowsDistance)
 			{
-				RulerRect.bottom =
-					win.Rect.bottom + (RulerRect.bottom - RulerRect.top);
+				RulerRect.bottom = win.Rect.bottom + (RulerRect.bottom - RulerRect.top);
 				RulerRect.top = win.Rect.bottom;
 			}
 		}
 
 		// Apply calculated coordinates to CMainFrame window.
-		MoveWindow(
-			RulerHwnd,
-			RulerRect.left, RulerRect.top,
-			RulerRect.right - RulerRect.left, RulerRect.bottom - RulerRect.top,
-			TRUE);
+		MoveWindow(RulerHwnd, RulerRect.left, RulerRect.top, RulerRect.right - RulerRect.left, RulerRect.bottom - RulerRect.top, TRUE);
 #endif
 	}
 
@@ -1283,14 +1122,17 @@ namespace WinRuler
 			ReleaseMouse();
 			SetCursor(*wxSTANDARD_CURSOR);
 		}  // Left up && dragging.
-		else if ((Event.Moving() || Event.Leaving() || Event.Entering()) &&
-				 (m_eBorderDragMode == HT_client))
+		else if ((Event.Moving() || Event.Leaving() || Event.Entering()) && (m_eBorderDragMode == HT_client))
 		{
 			int hitPos = BorderHitTest(Pos);
 			if (Event.Leaving() || m_eBorderDragMode == HT_client)
+			{
 				OnLeaveBorder(hitPos);
+			}
 			else
+			{
 				OnEnterBorder();
+			}
 		}
 		else if (Event.Dragging() && (m_eBorderDragMode != HT_client))
 		{
@@ -1314,16 +1156,8 @@ namespace WinRuler
 		wxRect Rect = GetRect();
 
 		// Calculate x and y values.
-		int x =
-			Clamp(
-				Pos.x,
-				Rect.GetX() + m_iOffsetBorder,
-				Rect.GetX() + Rect.GetWidth() - m_iOffsetBorder);
-		int y =
-			Clamp(
-				Pos.y,
-				Rect.GetY() + m_iOffsetBorder,
-				Rect.GetY() + Rect.GetHeight() - m_iOffsetBorder);
+		int x = Clamp(Pos.x, Rect.GetX() + m_iOffsetBorder, Rect.GetX() + Rect.GetWidth() - m_iOffsetBorder);
+		int y = Clamp(Pos.y, Rect.GetY() + m_iOffsetBorder, Rect.GetY() + Rect.GetHeight() - m_iOffsetBorder);
 
 		// Create default HotArea array.
 		static int HotArea[3][3] =
@@ -1379,9 +1213,14 @@ namespace WinRuler
 
 		// Perform window snapping in needed.
 		if (m_bSnapToEdgesOfScreen)
+		{
 			SnapToEdges(Pos);
+		}
+		
 		if (m_bSnapToOtherWindows)
+		{
 			SnapToOtherWindows();
+		}
 
 		// Continue event handling.
 		Event.Skip();
@@ -1408,8 +1247,7 @@ namespace WinRuler
 
 	void CMainFrame::SetResizeCursor(int HitPos)
 	{
-		// Depending on m_eRulerPosition and htPos values, set proper mouse
-		// cursor.
+		// Depending on m_eRulerPosition and htPos values, set proper mouse cursor.
 		switch (m_eRulerPosition)
 		{
 		case ERulerPosition::rpLeft:
@@ -1419,6 +1257,7 @@ namespace WinRuler
 			case HT_Pos::HT_top:
 			case HT_Pos::HT_bottom:
 				SetCursor(wxCURSOR_SIZENS);
+				
 				break;
 			default:
 				SetCursor(*wxSTANDARD_CURSOR);
@@ -1432,6 +1271,7 @@ namespace WinRuler
 			case HT_Pos::HT_left:
 			case HT_Pos::HT_right:
 				SetCursor(wxCURSOR_SIZEWE);
+				
 				break;
 			default:
 				SetCursor(*wxSTANDARD_CURSOR);
@@ -1449,8 +1289,7 @@ namespace WinRuler
 		wxPoint Offset = Pos - m_ptDragStart;
 		wxRect Rect;
 
-		// Depending on current m_eRulerPosition, calculate Rect.Width and
-		// Rect.Height taking m_iRulerMinimumLengthLimit in mind.
+		// Depending on current m_eRulerPosition, calculate Rect.Width and Rect.Height taking m_iRulerMinimumLengthLimit in mind.
 		Rect.SetWidth(Offset.x * m_ptDirection.x + m_rectBorder.GetWidth());
 		Rect.SetHeight(Offset.y * m_ptDirection.y + m_rectBorder.GetHeight());
 
@@ -1458,20 +1297,18 @@ namespace WinRuler
 		{
 		case ERulerPosition::rpLeft:
 		case ERulerPosition::rpRight:
-			Rect.SetHeight(
-				std::max<int>(m_iRulerMinimumLengthLimit, Rect.GetHeight()));
+			Rect.SetHeight(std::max<int>(m_iRulerMinimumLengthLimit, Rect.GetHeight()));
+			
 			break;
 		case ERulerPosition::rpTop:
 		case ERulerPosition::rpBottom:
-			Rect.SetWidth(
-				std::max<int>(m_iRulerMinimumLengthLimit, Rect.GetWidth()));
+			Rect.SetWidth(std::max<int>(m_iRulerMinimumLengthLimit, Rect.GetWidth()));
+			
 			break;
 		}
 
-		Rect.SetX(
-			(Offset.x * (m_ptDirection.x == -1 ? 1 : 0)) + m_rectBorder.x);
-		Rect.SetY(
-			(Offset.y * (m_ptDirection.y == -1 ? 1 : 0)) + m_rectBorder.y);
+		Rect.SetX((Offset.x * (m_ptDirection.x == -1 ? 1 : 0)) + m_rectBorder.x);
+		Rect.SetY((Offset.y * (m_ptDirection.y == -1 ? 1 : 0)) + m_rectBorder.y);
 
 		// Set new size.
 		SetSize(Rect);
@@ -1497,4 +1334,5 @@ namespace WinRuler
 		// Refresh m_pDrawPanel.
 		m_pDrawPanel->Refresh();
 	}
+
 } // end namespace WinRuler
