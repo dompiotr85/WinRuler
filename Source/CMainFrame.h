@@ -10,6 +10,7 @@
 #include "CAboutDialog.h"
 #include "CNewRulerLengthDialog.h"
 #include "COptionsDialog.h"
+#include "CLanguageWrapper.h"
 #include "WRUtilities.h"
 
 #include <wx/wx.h>
@@ -51,7 +52,8 @@ namespace WinRuler
 	 * MainFrame class definition.
 	 */
 	class CMainFrame :
-		public wxFrame
+		public wxFrame,
+		protected CLanguageWrapper
 	{
 		DECLARE_EVENT_TABLE()
 	private:
@@ -75,9 +77,10 @@ namespace WinRuler
 		/**
 		 * CMainFrame constructor.
 		 *
-		 * \param Title		Reference to MainFrame title string.
+		 * \param Title			Reference to MainFrame title string.
+		 * \param LanguageMgr	Reference to the shared language manager.
 		 */
-		CMainFrame(const wxString& Title);
+		CMainFrame(const wxString& Title, CLanguageManager& LanguageMgr);
 
 		/**
 		 * Default destructor.
@@ -242,10 +245,10 @@ namespace WinRuler
 		 * This method is called when.
 		 */
 		void ResizeSize(const wxPoint& Pos);
+	private:
+		//! Non-owning reference to the shared language manager.
+		CLanguageManager& m_LanguageMgr;
 	public:
-		//! Ruler's language file.
-		wxString m_sLanguageFile;
-
 		//! Ruler's scale position.
 		ERulerPosition m_eRulerPosition = rpTop;
 
@@ -319,16 +322,16 @@ namespace WinRuler
 		int m_iSnapToOtherWindowsDistance = 4;
 	public:
 		//! Pointer to CDrawPanel instance, which is used for all drawing of our ruler.
-		CDrawPanel* m_pDrawPanel;
+		CDrawPanel* m_pDrawPanel = nullptr;
 
 		//! Pointer to CAboutDialog instance.
-		CAboutDialog* m_pAboutDialog;
+		CAboutDialog* m_pAboutDialog = nullptr;
 
 		//! Pointer to CNewRulerLengthDialog instance.
-		CNewRulerLengthDialog* m_pNewRulerLengthDialog;
+		CNewRulerLengthDialog* m_pNewRulerLengthDialog = nullptr;
 
 		//! Pointer to COptionsDialog instance.
-		COptionsDialog* m_pOptionsDialog;
+		COptionsDialog* m_pOptionsDialog = nullptr;
 	public:
 		//! Is caption drag starts operation.
 		bool m_bCaptionDragStart;

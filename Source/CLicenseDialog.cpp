@@ -11,11 +11,20 @@ namespace WinRuler
 	EVT_CLOSE(CLicenseDialog::OnClose)
 	END_EVENT_TABLE()
 
-	CLicenseDialog::CLicenseDialog(wxWindow* Parent, wxWindowID Id, const wxString& Title, const wxPoint& Pos, const wxSize& Size, long Style) :
-		wxDialog(Parent, Id, Title, Pos, Size, Style)
+	CLicenseDialog::CLicenseDialog(
+		wxWindow* Parent, const CLanguageManager& LanguageMgr, wxWindowID Id, 
+		const wxString& Title, const wxPoint& Pos, const wxSize& Size, long Style) :
+		wxDialog(Parent, Id, Title, Pos, Size, Style),
+		CLanguageWrapper(LanguageMgr)
 	{
 		// Initialize class.
 		Init();
+
+		// Set the localized dialog title if no custom title was provided.
+		if (Title.IsEmpty())
+		{
+			SetTitle(translate("dialog.license.title"));
+		}
 
 		// Create class controls.
 		CreateControls();
@@ -36,25 +45,24 @@ namespace WinRuler
 
 	void CLicenseDialog::Init()
 	{
-		// Set all class instances as NULL.
-		m_pTextCtrl = NULL;
-		m_pCloseButton = NULL;
+		// Set default values for class variables.
+		m_pTextCtrl = nullptr;
+		m_pCloseButton = nullptr;
 	}
 
 	void CLicenseDialog::CreateControls()
 	{
-	    // Set client size.
-	    SetClientSize(wxSize(450, 300));
+		// Set client size.
+		SetClientSize(wxSize(450, 300));
 
-		// Create m_pTextCtrl and load it content from LICENSE file.
-		m_pTextCtrl = new wxRichTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(450, 200), wxRE_MULTILINE | wxRE_READONLY);
-		if (!m_pTextCtrl->LoadFile(wxString("../../../../LICENSE"), wxRICHTEXT_TYPE_TEXT))
-		{
-			wxLogError("Can not load LICENSE file!");
-		}
+		// Create localized license text control.
+		m_pTextCtrl = 
+			new wxRichTextCtrl(
+				this, wxID_ANY, translate("dialog.license.content"),
+				wxDefaultPosition, wxSize(450, 200), wxRE_MULTILINE | wxRE_READONLY);
 
-		// Create m_pCloseButton.
-		m_pCloseButton = new wxButton(this, wxID_OK, wxString("&Close"));
+		// Create localized Close button.
+		m_pCloseButton = new wxButton(this, wxID_OK, translate("common.button.close"));
 	}
 
 	void CLicenseDialog::SetupSizers()
@@ -70,7 +78,11 @@ namespace WinRuler
 
 	void CLicenseDialog::OnClose(wxCloseEvent& Event)
 	{
-		// Destroy class.
-		Destroy();
+		// End the modal dialog without destroying its instance.
+		EndModal(wxID_CANCEL);
+
+#ifdef _DEBUG
+		wxLogInfo(wxString("License dialog canceled."));
+#endif
 	}
 } // end namespace WinRuler

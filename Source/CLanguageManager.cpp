@@ -5,296 +5,554 @@
 
 #include "CLanguageManager.h"
 
-#include <filesystem>
-#include <string>
+#include <wx/dir.h>
+#include <wx/filename.h>
+#include <wx/log.h>
+
+#include <sqlite3.h>
 
 namespace WinRuler
 {
-	/**
-	 * Constructor.
-	 */
-	CLanguageManager::CLanguageManager(const wxString& LanguagesPath) :
-		m_LanguagesPath(LanguagesPath),
-		m_CurrentLanguageFilename(),
-		m_CurrentLanguageName(),
-		m_CurrentLanguageCode(),
-		m_LanguagesFileList(),
-		m_LanguageFileLoaded(false),
-		m_Translations()
+	CLanguageManager::CLanguageManager(const wxString& LanguageDirectory) :
+		m_LanguageDirectory(LanguageDirectory)
 	{
-		// Set nulptr to our database pointer.
-		m_pDb = nullptr;
-
-		// Populate languages file list.
-		ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
+		// Convert the language directory path to an absolute path.
+		wxFileName Directory = wxFileName::DirName(m_LanguageDirectory);
+		if (Directory.MakeAbsolute())
+		{
+			m_LanguageDirectory = Directory.GetPath();
+			wxLogInfo("[DLE] Language directory is: %s", m_LanguageDirectory);
+		}
+		
+		// Discover available language files.
+		scanLanguageDirectory();
 	}
 
-	/**
-	 * Destructor.
-	 */
-	CLanguageManager::~CLanguageManager()
+	CLanguageManager::~CLanguageManager() = default;
+
+	bool CLanguageManager::loadLanguage(const wxString& LocaleIdentifier)
 	{
-		if (!m_LanguagesFileList.empty())
+		// Validate the locale identifier format.
+		if (!isLocaleIdentifierValid(LocaleIdentifier))
 		{
-			m_LanguagesFileList.clear();
+			return false;
 		}
 
-		// If database is opened, close it now.
-		if (m_pDb)
+		// Ignore the request if the specified language is already active.
+		if (isLanguageLoaded() && m_CurrentLocaleIdentifier == LocaleIdentifier)
 		{
-			sqlite3_close(m_pDb);
-			m_pDb = nullptr;
+			return true;
 		}
-	}
 
-	/**
-	 * Loads a language file from the specified filename.
-	 */
-	bool CLanguageManager::LoadLanguageFile(const wxString& fileName)
-	{
-		if (m_LanguagesFileList.empty())
+		// Find the requested language file.
+		const auto Language = m_AvailableLanguages.find(LocaleIdentifier);
+
+		if (Language == m_AvailableLanguages.end())
 		{
-			// Languages file list is empty. Try to populate it using stored languages path.
-			int fileCount = ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
-			if (fileCount <= 0)
+			return false;
+		}
+
+		// Ensure that the default language translations are available.
+		if (!loadDefaultLanguage())
+		{
+			return false;
+		}
+
+		// Create a temporary translation map.
+		TTranslationMap Translations;
+
+		if (LocaleIdentifier == m_DefaultLocaleIdentifier)
+		{
+			// Reuse the cached default language translations.
+			Translations = m_DefaultTranslations;
+		}
+		else
+		{
+			// Load translations from the requested language database.
+			if (!readLanguageDatabase(Language->second.DatabasePath, LocaleIdentifier, Translations))
 			{
-				// No files found or an error occurred.
-				wxLogInfo("There is no language files!");
-
-				m_LanguageFileLoaded = false;
-
 				return false;
 			}
 		}
 
-		// Check if the specified file exists in the languages file list. If it does, proceed to load it.
-		for (const wxString& entry : m_LanguagesFileList)
+		// Activate the successfully loaded translations.
+		m_Translations.swap(Translations);
+
+		// Update the current locale identifier.
+		m_CurrentLocaleIdentifier = LocaleIdentifier;
+
+		return true;
+	}
+
+	wxString CLanguageManager::translate(const wxString& TranslateCode) const
+	{
+		// Search for the translation in the active language.
+		const auto Translation = m_Translations.find(TranslateCode);
+
+		if (Translation != m_Translations.end())
 		{
-			if (entry == fileName)
-			{
-				// File found, proceed to load it.
-				m_CurrentLanguageFilename = fileName;
-
-				// If database is already open, close it now.
-				if (m_pDb)
-				{
-					sqlite3_close(m_pDb);
-					m_pDb = nullptr;
-
-					wxLogInfo("Language database was not closed.");
-				}
-
-				// Prepare proper path to our language file.
-				wxString dbPath = m_LanguagesPath + fileName;
-
-				// Open language database.
-				if (sqlite3_open(dbPath.c_str(), &m_pDb) != SQLITE_OK)
-				{
-					wxLogError("Failed to open language database: %s", dbPath);
-
-					m_LanguageFileLoaded = false;
-
-					return false;
-				}
-				
-				// Prepare our statement.
-				const char* sql = "SELECT key, value FROM translations;";
-				sqlite3_stmt* stmt;
-
-				if (sqlite3_prepare_v2(m_pDb, sql, -1, &stmt, nullptr) != SQLITE_OK)
-				{
-					wxLogError("Failed to prepare statement for language database!");
-
-					m_LanguageFileLoaded = false;
-					
-					return false;
-				}
-
-				// Clear our translations unordered map.
-				m_Translations.clear();
-
-				// Iterate throu all entries and populate translations map.
-				while (sqlite3_step(stmt) == SQLITE_ROW)
-				{
-					// Read entry key.
-					std::string key = reinterpret_cast<const char*>(sqlite3_column_text(stmt, 0));
-
-					// Read entry value.
-					std::string value = reinterpret_cast<const char*>(sqlite3_column_text(stmt, 1));
-
-					// Store it in translations map.
-					m_Translations[key] = value;
-				}
-
-				// Finalize our statement.
-				sqlite3_finalize(stmt);
-
-				// Successfully loaded the language file.
-				m_LanguageFileLoaded = true;
-
-				return true;
-			}
+			return Translation->second;
 		}
 
-		// If we reach here, the specified file was not found in the languages file list, so we cannot load proper language file. Return false.
-		m_LanguageFileLoaded = false;
+		// Search for the translation in the default language.
+		const auto DefaultTranslation = m_DefaultTranslations.find(TranslateCode);
 
-		return false;
-	}
-
-	/**
-	 * Reloads a language from the specified filename. If no language was loaded before, it will load the language file as if it was the first
-	 * time (it calls LoadLanguageFile).
-	 */
-	bool CLanguageManager::ReloadLanguageFile(const wxString& fileName)
-	{
-		bool ret = LoadLanguageFile(fileName);
-		m_LanguageFileLoaded = ret;
-		
-		return ret;
-	}
-
-	/**
-	 * Gets translation string based on specified key.
-	 */
-	wxString CLanguageManager::GetTranslation(const wxString& key) const
-	{
-		// If language file is not loaded, return <missing> string.
-		if (!m_LanguageFileLoaded)
+		if (DefaultTranslation != m_DefaultTranslations.end())
 		{
-			return "<missing>";
-		}
-		
-		// Find specified key in translations map.
-		auto it = m_Translations.find(key);
-
-		// If specified key was found, return its value.
-		if (it != m_Translations.end())
-		{
-			return it->second;
+			return DefaultTranslation->second;
 		}
 
-		// If we reach here, return "<missing>".
-		return "<missing>";
+		// Return the original translation code if no translation is available.
+		return TranslateCode;
 	}
 
-	/**
-	 * Gets the currently loaded language name.
-	 */
-	wxString CLanguageManager::GetCurrentLanguageName() const
+	const wxString& CLanguageManager::getLanguageDirectory() const
 	{
-		return m_CurrentLanguageName;
+		return m_LanguageDirectory;
 	}
 
-	/**
-	 * Gets the currently loaded language code.
-	 */
-	wxString CLanguageManager::GetCurrentLanguageCode() const
+	const wxString& CLanguageManager::getCurrentLocaleIdentifier() const
 	{
-		return m_CurrentLanguageCode;
+		return m_CurrentLocaleIdentifier;
 	}
 
-	/**
-	 * Gets the currently loaded language filename.
-	 */
-	wxString CLanguageManager::GetCurrentLanguageFilename() const
+	const wxString& CLanguageManager::getDefaultLocaleIdentifier() const
 	{
-		return m_CurrentLanguageFilename;
+		return m_DefaultLocaleIdentifier;
 	}
 
-	/**
-	 * Gets the directory path where all language files are stored.
-	 */
-	wxString CLanguageManager::GetLanguagesPath() const
+	const CLanguageManager::TLanguageMap* CLanguageManager::getAvailableLanguages() const
 	{
-		return m_LanguagesPath;
+		return &m_AvailableLanguages;
 	}
 
-	/**
-	 * Sets new directory path where all language files are stored.
-	 */
-	void CLanguageManager::SetLanguagesPath(const wxString& NewPath)
+	const CLanguageManager::TTranslationMap* CLanguageManager::getTranslations() const
 	{
-		// Update the languages path with the new one provided.
-		m_LanguagesPath = NewPath;
-
-		// Populate the list of language files in the new directory.
-		ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
+		return &m_Translations;
 	}
 
-	/**
-	 * Lists all files in the specified directory and stores their names in the provided list.
-	 */
-	int CLanguageManager::ListFilesInDirectory(const wxString& path, std::list<wxString>& fileList)
+	const CLanguageManager::TTranslationMap* CLanguageManager::getDefaultTranslations() const
 	{
-		// Clear the file list before populating it.
-		fileList.clear();
+		return &m_DefaultTranslations;
+	}
 
-		try
+	bool CLanguageManager::isLanguageAvailable(const wxString& LocaleIdentifier) const
+	{
+		return m_AvailableLanguages.find(LocaleIdentifier) != m_AvailableLanguages.end();
+	}
+
+	bool CLanguageManager::isLanguageLoaded() const
+	{
+		return !m_CurrentLocaleIdentifier.IsEmpty();
+	}
+
+	void CLanguageManager::scanLanguageDirectory()
+	{
+		// Clear previously discovered language files.
+		m_AvailableLanguages.clear();
+
+		// Check whether the language directory exists.
+		if (!wxDir::Exists(m_LanguageDirectory))
 		{
-			std::filesystem::path dirPath(static_cast<std::string>(path));
+			wxLogWarning("[DLE] Language directory does not exist: %s", m_LanguageDirectory);
 
-			// Check if the directory exists and is indeed a directory.
-			if (!std::filesystem::exists(dirPath) || !std::filesystem::is_directory(dirPath))
-			{
-				// Specified path does not exist or is not a directory.
-				return -1;
-			}
+			return;
+		}
 
-			// Iterate through the directory and collect file names.
-			for (const auto& entry : std::filesystem::directory_iterator(dirPath))
+		// Open the language directory.
+		wxDir Directory(m_LanguageDirectory);
+
+		if (!Directory.IsOpened())
+		{
+			wxLogWarning("[DLE] Failed to open the language directory: %s", m_LanguageDirectory);
+			
+			return;
+		}
+
+		wxString FileName;
+
+		// Find the first SQLite language database.
+		bool Found = Directory.GetFirst(&FileName, "*.db", wxDIR_FILES);
+
+		while (Found)
+		{
+			// Construct the absolute language file path.
+			wxFileName LanguageFile(m_LanguageDirectory, FileName);
+
+			// Retrieve the locale identifier from the file name.
+			const wxString LocaleIdentifier = LanguageFile.GetName();
+
+			// Register files matching the supported naming convention.
+			if (LanguageFile.GetExt() == "db" && isLocaleIdentifierValid(LocaleIdentifier))
 			{
-				// Check if the entry is a regular file and add its name to the list.
-				if (std::filesystem::is_regular_file(entry.status()))
+				SLanguageInfo LanguageInfo;
+
+				// Read and validate language metadata.
+				if (readLanguageInfo(LanguageFile.GetFullPath(), LocaleIdentifier, LanguageInfo))
 				{
-					fileList.push_back(entry.path().filename().string());
+					m_AvailableLanguages.emplace(LocaleIdentifier, LanguageInfo);
 
-					wxLogInfo("Language file '%s' found.", entry.path().filename().string());
+					wxLogInfo("[DLE] Language file found: %s (%s)", LanguageInfo.DatabasePath, LanguageInfo.NativeLanguageName);
 				}
 			}
 
-			// Return the number of files found.
-			return static_cast<int>(fileList.size());
-		}
-		// In case of any filesystem error, catch it and return -1.
-		catch (const std::filesystem::filesystem_error& e)
-		{
-			wxLogError("There was filesystem error: %s", e.what());
-
-			return -1;
+			// Find the next language database.
+			Found = Directory.GetNext(&FileName);
 		}
 	}
 
-	/**
-	 * Gets the languages file list as std::list<wxString>.
-	 */
-	std::list<wxString>* CLanguageManager::GetLanguagesFileList()
+	bool CLanguageManager::isLocaleIdentifierValid(const wxString& LocaleIdentifier) const
 	{
-		if (m_LanguagesFileList.empty())
+		// Validate the locale identifier length.
+		if (LocaleIdentifier.Length() != 5)
 		{
-			// Languages file list is empty. Try to populate it using stored languages path.
-			int fileCount = ListFilesInDirectory(m_LanguagesPath, m_LanguagesFileList);
-			if (fileCount <= 0)
+			return false;
+		}
+
+		// Validate the language and country code separator.
+		if (LocaleIdentifier[2] != '_')
+		{
+			return false;
+		}
+
+		// Validate the lowercase language code.
+		for (size_t Index = 0; Index < 2; ++Index)
+		{
+			if (LocaleIdentifier[Index] < 'a' || LocaleIdentifier[Index] > 'z')
 			{
-				// No files found or an error occurred.
-				wxLogError("There is no language files!");
-
-				m_LanguageFileLoaded = false;
-
-				return nullptr;
+				return false;
 			}
 		}
-		else
+
+		// Validate the uppercase country code.
+		for (size_t Index = 3; Index < 5; ++Index)
 		{
-			std::list<wxString>* pLanguagesFileList = new std::list<wxString>();
-
-			for (const wxString& entry : m_LanguagesFileList)
+			if (LocaleIdentifier[Index] < 'A' || LocaleIdentifier[Index] > 'Z')
 			{
-				pLanguagesFileList->push_back(entry);
+				return false;
 			}
-
-			return pLanguagesFileList;
 		}
+
+		return true;
 	}
 
+	bool CLanguageManager::loadDefaultLanguage()
+	{
+		// Ignore the request if the default translations are already cached.
+		if (!m_DefaultTranslations.empty())
+		{
+			return true;
+		}
+
+		// Find the default language file.
+		const auto Language = m_AvailableLanguages.find(m_DefaultLocaleIdentifier);
+
+		if (Language == m_AvailableLanguages.end())
+		{
+			wxLogError("[DLE] Default language file not found: %s.db", m_DefaultLocaleIdentifier);
+
+			return false;
+		}
+
+		// Load the default translations into a temporary map.
+		TTranslationMap Translations;
+
+		if (!readLanguageDatabase(Language->second.DatabasePath, m_DefaultLocaleIdentifier, Translations))
+		{
+			return false;
+		}
+
+		// Cache the successfully loaded default translations.
+		m_DefaultTranslations.swap(Translations);
+
+		return true;
+	}
+
+	bool CLanguageManager::readLanguageInfo(const wxString& DatabasePath, const wxString& LocaleIdentifier, SLanguageInfo& LanguageInfo) const
+	{
+		sqlite3* pDatabase = nullptr;
+		sqlite3_stmt* pStatement = nullptr;
+
+		// Open the language database in read-only mode.
+		int Result = sqlite3_open_v2(DatabasePath.utf8_str(), &pDatabase, SQLITE_OPEN_READONLY, nullptr);
+
+		if (Result != SQLITE_OK)
+		{
+			wxLogWarning("[DLE] Failed to open the language database: %s", DatabasePath);
+
+			sqlite3_close(pDatabase);
+
+			return false;
+		}
+
+		// Prepare the language information query.
+		const char* pQuery = "SELECT locale_identifier, language_name, native_language_name, author, version FROM language_info;";
+
+		Result = sqlite3_prepare_v2(pDatabase, pQuery, -1, &pStatement, nullptr);
+
+		if (Result != SQLITE_OK)
+		{
+			wxLogWarning("[DLE] Invalid language information table: %s", DatabasePath);
+
+			sqlite3_finalize(pStatement);
+			sqlite3_close(pDatabase);
+
+			return false;
+		}
+
+		// Create temporary language information.
+		SLanguageInfo Info;
+
+		bool ValidLanguage = false;
+
+		// Retrieve the language information record.
+		Result = sqlite3_step(pStatement);
+
+		if (Result == SQLITE_ROW)
+		{
+			const unsigned char* pLocaleIdentifier = sqlite3_column_text(pStatement, 0);
+			const unsigned char* pLanguageName = sqlite3_column_text(pStatement, 1);
+			const unsigned char* pNativeLanguageName = sqlite3_column_text(pStatement, 2);
+			const unsigned char* pAuthor = sqlite3_column_text(pStatement, 3);
+
+			// Validate required language information fields.
+			if (pLocaleIdentifier != nullptr &&
+				pLanguageName != nullptr &&
+				pNativeLanguageName != nullptr &&
+				sqlite3_column_type(pStatement, 4) == SQLITE_INTEGER)
+			{
+				const wxString DatabaseLocaleIdentifier = wxString::FromUTF8(reinterpret_cast<const char*>(pLocaleIdentifier));
+
+				Info.DatabasePath = DatabasePath;
+				Info.LanguageName = wxString::FromUTF8(reinterpret_cast<const char*>(pLanguageName));
+				Info.NativeLanguageName = wxString::FromUTF8(reinterpret_cast<const char*>(pNativeLanguageName));
+				Info.Version = sqlite3_column_int(pStatement, 4);
+
+				// Retrieve the optional author field.
+				if (pAuthor != nullptr)
+				{
+					Info.Author = wxString::FromUTF8(reinterpret_cast<const char*>(pAuthor));
+				}
+
+				// Validate language metadata.
+				ValidLanguage =
+					DatabaseLocaleIdentifier == LocaleIdentifier &&
+					!Info.LanguageName.IsEmpty() &&
+					!Info.NativeLanguageName.IsEmpty() &&
+					Info.Version > 0;
+
+				// Ensure that the language information table contains exactly one record.
+				if (ValidLanguage)
+				{
+					ValidLanguage = sqlite3_step(pStatement) == SQLITE_DONE;
+				}
+			}
+		}
+
+		// Release SQLite resources.
+		sqlite3_finalize(pStatement);
+		sqlite3_close(pDatabase);
+
+		// Reject invalid language information.
+		if (!ValidLanguage)
+		{
+			wxLogWarning("[DLE] Invalid language information: %s", DatabasePath);
+
+			return false;
+		}
+
+		// Return the successfully loaded language information.
+		LanguageInfo = Info;
+
+		return true;
+	}
+
+	bool CLanguageManager::readLanguageDatabase(const wxString& DatabasePath, const wxString& LocaleIdentifier, TTranslationMap& Translations) const
+	{
+		sqlite3* pDatabase = nullptr;
+		sqlite3_stmt* pStatement = nullptr;
+
+		wxLogMessage("[DLE] Reading language database: %s", DatabasePath);
+
+		// Open the language database in read-only mode.
+		int Result = sqlite3_open_v2(DatabasePath.utf8_str(), &pDatabase, SQLITE_OPEN_READONLY, nullptr);
+
+		if (Result != SQLITE_OK)
+		{
+			wxLogError("[DLE] Failed to open the language database: %s", DatabasePath);
+
+			sqlite3_close(pDatabase);
+
+			return false;
+		}
+
+		// Validate the locale identifier stored in the language database.
+		const char* pLanguageInfoQuery = "SELECT locale_identifier FROM language_info;";
+
+		Result = sqlite3_prepare_v2(pDatabase, pLanguageInfoQuery, -1, &pStatement, nullptr);
+
+		if (Result != SQLITE_OK)
+		{
+			wxLogError("[DLE] Invalid language information table: %s", DatabasePath);
+
+			sqlite3_finalize(pStatement);
+			sqlite3_close(pDatabase);
+
+			return false;
+		}
+
+		Result = sqlite3_step(pStatement);
+
+		bool ValidLanguage = false;
+
+		if (Result == SQLITE_ROW)
+		{
+			const unsigned char* pLocaleIdentifier = sqlite3_column_text(pStatement, 0);
+
+			if (pLocaleIdentifier != nullptr)
+			{
+				const wxString DatabaseLocaleIdentifier = wxString::FromUTF8(reinterpret_cast<const char*>(pLocaleIdentifier));
+
+				// Check whether the database locale matches the file name.
+				ValidLanguage = DatabaseLocaleIdentifier == LocaleIdentifier;
+
+				// Ensure that the language information table contains exactly one record.
+				if (ValidLanguage)
+				{
+					ValidLanguage = sqlite3_step(pStatement) == SQLITE_DONE;
+				}
+			}
+		}
+
+		sqlite3_finalize(pStatement);
+		pStatement = nullptr;
+
+		if (!ValidLanguage)
+		{
+			wxLogError("[DLE] Invalid language locale identifier: %s", DatabasePath);
+
+			sqlite3_close(pDatabase);
+
+			return false;
+		}
+
+		// Prepare the translation query.
+		const char* pTranslationsQuery = "SELECT translate_code, translation FROM translations;";
+
+		Result = sqlite3_prepare_v2(pDatabase, pTranslationsQuery, -1, &pStatement, nullptr);
+
+		if (Result != SQLITE_OK)
+		{
+			wxLogError("[DLE] Invalid translations table: %s", DatabasePath);
+
+			sqlite3_finalize(pStatement);
+			sqlite3_close(pDatabase);
+
+			return false;
+		}
+
+		// Create a temporary translation map.
+		TTranslationMap LoadedTranslations;
+
+		bool ValidTranslations = true;
+
+		// Validate the number of columns returned by the query.
+		if (sqlite3_column_count(pStatement) != 2)
+		{
+			wxLogError("[DLE] Invalid translation query column count: %s", DatabasePath);
+
+			ValidTranslations = false;
+		}
+
+		// Read all translation records.
+		while (ValidTranslations)
+		{
+			// Retrieve the next database record.
+			Result = sqlite3_step(pStatement);
+
+			// Check whether the query has been completed.
+			if (Result == SQLITE_DONE)
+			{
+				break;
+			}
+
+			// Validate the SQLite execution result.
+			if (Result != SQLITE_ROW)
+			{
+				wxLogError("[DLE] Failed to read a translation record: %s", wxString::FromUTF8(sqlite3_errmsg(pDatabase)));
+
+				ValidTranslations = false;
+				break;
+			}
+
+			// Validate the number of available columns.
+			if (sqlite3_data_count(pStatement) != 2)
+			{
+				wxLogError("[DLE] Invalid translation record column count: %s", DatabasePath);
+
+				ValidTranslations = false;
+				break;
+			}
+
+			// Retrieve the translation code and its corresponding value.
+			const unsigned char* pTranslateCode = sqlite3_column_text(pStatement, 0);
+			const unsigned char* pTranslation = sqlite3_column_text(pStatement, 1);
+
+			// Validate the translation record.
+			if (pTranslateCode == nullptr || pTranslation == nullptr)
+			{
+				wxLogError("[DLE] Invalid translation record: %s", DatabasePath);
+
+				ValidTranslations = false;
+				break;
+			}
+
+			// Convert UTF-8 strings to wxString objects.
+			const wxString TranslateCode = wxString::FromUTF8(reinterpret_cast<const char*>(pTranslateCode));
+			const wxString Translation = wxString::FromUTF8(reinterpret_cast<const char*>(pTranslation));
+
+			// Reject empty translation codes.
+			if (TranslateCode.IsEmpty())
+			{
+				wxLogError("[DLE] Empty translation code: %s", DatabasePath);
+
+				ValidTranslations = false;
+				break;
+			}
+
+			// Insert the translation into the temporary map.
+			if (!LoadedTranslations.emplace(TranslateCode, Translation).second)
+			{
+				wxLogError("[DLE] Duplicate translation code: %s", TranslateCode);
+
+				ValidTranslations = false;
+				break;
+			}
+		}
+
+		// Verify that all translation records were successfully read.
+		if (Result != SQLITE_DONE)
+		{
+			ValidTranslations = false;
+		}
+
+		// Finalize the prepared statement.
+		sqlite3_finalize(pStatement);
+
+		// Close the language database connection.
+		sqlite3_close(pDatabase);
+
+		// Reject invalid or empty translation databases.
+		if (!ValidTranslations || LoadedTranslations.empty())
+		{
+			wxLogError("[DLE] Failed to load language translations: %s", DatabasePath);
+
+			return false;
+		}
+
+		// Return the successfully loaded translations.
+		Translations.swap(LoadedTranslations);
+
+		return true;
+	}
 } // end namespace WinRuler

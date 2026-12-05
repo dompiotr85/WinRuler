@@ -7,7 +7,7 @@
 
  // Include Windows headers only if platform is Windows.
 #if defined(WR_WINDOWS)
-# include <Windows.h>
+#include <Windows.h>
 #endif
 
 namespace WinRuler

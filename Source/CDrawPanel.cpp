@@ -1662,6 +1662,12 @@ namespace WinRuler
 #ifdef _DEBUG
             wxLogInfo(wxString("Dragging ended."));
 #endif
+
+            // Retrieve pointer to CMainFrame class.
+            CMainFrame* pMainFrame = static_cast<CMainFrame*>(this->GetParent());
+
+            // Save all settings of our application.
+            pMainFrame->SaveApplicationSettings();
         }
         else
         {

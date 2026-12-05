@@ -38,10 +38,54 @@ namespace WinRuler
 		bool bAppExecForTheFirstTime = ApplicationExecutedForTheFirstTime();
 
 		// Create dynamically (on heap) new CLanguageManager class.
-		m_pLanguageMgr = new CLanguageManager(wxGetCwd() + "../../../../Languages/");
+		m_pLanguageMgr = new CLanguageManager(wxGetCwd() + "/../../../../Languages");
 
-		// Create dynamically (on heap) new CMainFrame class and store it in mainFrame.
-		m_pMainFrame = new CMainFrame("WinRuler");
+		/*
+		// Load the default language before creating localized controls.
+		if (!m_pLanguageMgr->loadLanguage(m_pLanguageMgr->getDefaultLocaleIdentifier()))
+		{
+			wxLogError("[DLE] Failed to initialize the default language.");
+			wxDELETE(m_pLanguageMgr);
+			return false;
+		}
+		*/
+
+		////////////////////////////////////////////////////////////////////////
+		// Temporary test code.
+		////////////////////////////////////////////////////////////////////////
+
+
+		// Temporarily select the language for GUI integration testing.
+		const wxString TestLocaleIdentifier = "pl_PL";
+
+		// Load the selected language before creating localized controls.
+		if (!m_pLanguageMgr->loadLanguage(TestLocaleIdentifier))
+		{
+			wxLogError("[DLE] Failed to initialize the requested language: %s", TestLocaleIdentifier);
+			wxDELETE(m_pLanguageMgr);
+			return false;
+		}
+
+		// Log the currently active language.
+		wxLogInfo("[DLE] Active language: %s", m_pLanguageMgr->getCurrentLocaleIdentifier());
+
+
+		////////////////////////////////////////////////////////////////////////
+
+		// Load application icon before creating the main frame.
+		m_pIcon = new wxIcon();
+		if (!m_pIcon->LoadFile(wxString("../../../../Resources/WinRuler.ico"), wxBITMAP_TYPE_ICO))
+		{ // In case of error, log error message and release m_pIcon instance.
+			wxLogError("Can't load application icon!");
+
+			wxDELETE(m_pIcon);
+
+			wxDELETE(m_pLanguageMgr);
+			return false;
+		}
+
+		// Create the main frame using the shared language manager.
+		m_pMainFrame = new CMainFrame("WinRuler", *m_pLanguageMgr);
 
 		// Set MainFrame client size depending on ruler scale position and centre it on the screen.
 		switch (m_pMainFrame->m_eRulerPosition)
@@ -64,16 +108,6 @@ namespace WinRuler
 			m_pMainFrame->Centre();
 		}
 
-		// Load application icon and set it on m_pMainFrame.
-		m_pIcon = new wxIcon();
-		if (!m_pIcon->LoadFile(wxString("../../../../Resources/WinRuler.ico"), wxBITMAP_TYPE_ICO))
-		{ // In case of error, log error message and release m_pIcon instance.
-			wxLogError("Can't load application icon!");
-
-			wxDELETE(m_pIcon);
-
-			return false;
-		}
 		m_pMainFrame->SetIcon(*m_pIcon);
 
 		// Show mainFrame.
@@ -112,7 +146,7 @@ namespace WinRuler
 		g_vPixelPerInch.clear();
 
 		// Release m_pLanguageMgr instance.
-        wxDELETE(m_pLanguageMgr);
+		wxDELETE(m_pLanguageMgr);
 
 		// Execute and return inherited method OnExit() value.
 		return wxApp::OnExit();

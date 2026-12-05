@@ -6,135 +6,218 @@
 #ifndef _CLANGUAGEMANAGER_H_
 #define _CLANGUAGEMANAGER_H_
 
-#include <wx/wx.h>
-#include <sqlite3.h>
-#include <list>
-#include <unordered_map>
+#include <wx/string.h>
+
+#include <map>
 
 namespace WinRuler
 {
 	/**
-	 * Class responsible for loading and managing language files.
+	 * CLanguageManager class implementation.
+	 * 
+	 * Core component of the WinRuler Dynamic Localization Engine (DLE). Provides automatic language discovery, SQLite-based translation loading,
+	 * in-memory translation caching, runtime language switching and default language fallback.
+	 * 
 	 */
 	class CLanguageManager
 	{
 	public:
+        /**
+         * Contains metadata and the absolute database path of a discovered language.
+         */
+        struct SLanguageInfo
+        {
+            //! Absolute path to the language database.
+            wxString DatabasePath;
+
+            //! English name of the language.
+            wxString LanguageName;
+
+            //! Native name of the language.
+            wxString NativeLanguageName;
+
+            //! Author of the language translation.
+            wxString Author;
+
+            //! Version of the language translation.
+            int Version = 1;
+        };
+
+        //! Map containing locale identifiers and their corresponding language information.
+        using TLanguageMap = std::map<wxString, SLanguageInfo>;
+
+		//! Map containing translation codes and their corresponding translations.
+		using TTranslationMap = std::map<wxString, wxString>;
+
 		/**
 		 * Constructor.
 		 * 
-		 * \param LanguagesPath		The path to the directory where all language files are stored.
+		 * Scans the specified directory for available language files and validates their language metadata.
+		 * 
+		 * \param LanguageDirectory		Reference to the language directory path.
 		 */
-		CLanguageManager(const wxString& LanguagesPath);
+		explicit CLanguageManager(const wxString& LanguageDirectory);
 
 		/**
-		 * Destructor.
+		 * Default destructor.
+		 * 
+		 * Releases all resources allocated by the language manager.
 		 */
 		~CLanguageManager();
 
-		/**
-		 * Loads a language file from the specified filename.
-		 * 
-		 * \param fileName		The filename of the language file that will be loaded.
-		 * 
-		 * \return	Returns true if the language file was loaded successfully, false otherwise.
-		 */
-		bool LoadLanguageFile(const wxString& fileName);
+        /**
+         * Loads the specified language into memory.
+         *
+         * Language databases are opened in read-only mode. Previously loaded translations are replaced only after the requested language has been
+         * successfully loaded.
+         *
+         * If the requested language is already active, the loading operation is ignored and the method returns true.
+         *
+         * \param LocaleIdentifier  Reference to the locale identifier.
+         *
+         * \return  Returns true if the language was successfully loaded or is already active; otherwise, false.
+         */
+        bool loadLanguage(const wxString& LocaleIdentifier);
 
-		/**
-		 * Reloads a language from the specified filename. If no language was loaded before, it will load the language file as if it was the first
-		 * time (it calls LoadLanguageFile).
-		 *
-		 * \param fileName		The filename of the language file that will be loaded.
-		 *
-		 * \return	Returns true if the language file was reloaded successfully, false otherwise.
-		 */
-		bool ReloadLanguageFile(const wxString& fileName);
+        /**
+         * Returns the translation associated with the specified translation code.
+         *
+         * If the translation is not available in the active language, the method attempts to retrieve it from the default language.
+         *
+         * If the translation is unavailable in both languages, the original translation code is returned.
+         *
+         * \param TranslateCode     Reference to the translation code.
+         *
+         * \return  Returns translated string or the original translation code.
+         */
+        wxString translate(const wxString& TranslateCode) const;
 
-		/**
-		 * Gets translation string based on specified key.
-		 * 
-		 * \param key		The key for the translation string.
-		 * 
-		 * \return	Returns the translation string if found, or "<missing>" text if the key does not exist in the loaded language file.
-		 */
-		wxString GetTranslation(const wxString& key) const;
+        /**
+         * Returns the absolute path to the language directory.
+         *
+         * \return  Returns constant reference to the language directory path.
+         */
+        const wxString& getLanguageDirectory() const;
 
-		/**
-		 * Gets the currently loaded language name.
-		 * 
-		 * \return	Returns the name of the currently loaded language or an empty string if no language is loaded.
-		 */
-		wxString GetCurrentLanguageName() const;
+        /**
+         * Returns the locale identifier of the currently loaded language.
+         *
+         * \return  Returns constant reference to the current locale identifier.
+         */
+        const wxString& getCurrentLocaleIdentifier() const;
 
-		/**
-		 * Gets the currently loaded language code.
-		 * 
-		 * \return	Returns the language code of the currently loaded language or an empty string if no language is loaded.
-		 */
-		wxString GetCurrentLanguageCode() const;
+        /**
+         * Returns the locale identifier of the default language.
+         *
+         * \return  Returns constant reference to the default locale identifier.
+         */
+        const wxString& getDefaultLocaleIdentifier() const;
 
-		/**
-		 * Gets the currently loaded language filename.
-		 * 
-		 * \return	Returns the filename of the currently loaded language or an empty string if no language is loaded.
-		 */
-		wxString GetCurrentLanguageFilename() const;
+        /**
+         * Returns the map of discovered languages and their metadata.
+         *
+         * \return  Returns constant pointer to the available language map.
+         */
+        const TLanguageMap* getAvailableLanguages() const;
 
-		/**
-		 * Gets the directory path where all language files are stored.
-		 * 
-		 * \return	Returns the directory path of the language files.
-		 */
-		wxString GetLanguagesPath() const;
+        /**
+         * Returns the map of currently loaded translations.
+         *
+         * \return  Returns constant pointer to the active translation map.
+         */
+        const TTranslationMap* getTranslations() const;
 
-		/**
-		 * Sets new directory path where all language files are stored.
-		 *
-		 * \param NewDirectoryPath		The new directory path to set.
-		 */
-		void SetLanguagesPath(const wxString& NewPath);
+        /**
+         * Returns the map of default language translations.
+         *
+         * \return  Returns constant pointer to the default translation map.
+         */
+        const TTranslationMap* getDefaultTranslations() const;
 
-		/**
-		 * Gets the languages file list as std::list<wxString>.
-		 * 
-		 * /return	Returns the languages file list as std::list<wxString>.
-		 */
-		std::list<wxString>* GetLanguagesFileList();
-	private:
-		/**
-		 * Lists all files in the specified directory and stores their names
-		 * in the provided list.
-		 *
-		 * \param path		The directory path to list files from.
-		 * \param fileList	The list where the names of the files will be stored.
-		 *
-		 * \return	Returns number of files listed in the directory, 0 if no files were found or -1 if somehow an error occurred.
-		 */
-		int ListFilesInDirectory(const wxString& path, std::list<wxString>& fileList);
+        /**
+         * Checks whether the specified language has been discovered and its metadata has been validated.
+         *
+         * This method checks the available language map without opening or validating the corresponding SQLite database.
+         *
+         * \param LocaleIdentifier  Reference to the locale identifier.
+         *
+         * \return  Returns true if the language is available; otherwise, false.
+         */
+        bool isLanguageAvailable(const wxString& LocaleIdentifier) const;
 
-		//! The directory path where all language files are stored.
-		wxString m_LanguagesPath;
+        /**
+         * Checks whether a language has been successfully loaded.
+         *
+         * \return  Returns true if a language is currently loaded; otherwise, false.
+         */
+        bool isLanguageLoaded() const;
+    private:
+        /**
+         * Discovers language databases matching the ll_CC.db naming convention and validates their metadata before registration.
+         *
+         * Only files matching the ll_CC.db naming convention are registered. Database contents are not opened or validated during this operation.
+         */
+        void scanLanguageDirectory();
 
-		//! The currently loaded language filename.
-		wxString m_CurrentLanguageFilename;
+        /**
+         * Checks whether the specified locale identifier matches the supported ll_CC naming convention.
+         *
+         * \param LocaleIdentifier  Reference to the locale identifier.
+         *
+         * \return  Returns true if the locale identifier format is valid; otherwise, false.
+         */
+        bool isLocaleIdentifierValid(const wxString& LocaleIdentifier) const;
 
-		//! The currently loaded language name.
-		wxString m_CurrentLanguageName;
+        /**
+         * Loads the default language translations into memory.
+         *
+         * \return  Returns true if the default language was successfully loaded; otherwise, false.
+         */
+        bool loadDefaultLanguage();
 
-		//! The currently loaded language code.
-		wxString m_CurrentLanguageCode;
+        /**
+         * Reads and validates metadata from the specified language database.
+         *
+         * The database is opened in read-only mode and closed immediately after the language information has been retrieved.
+         *
+         * \param DatabasePath      Reference to the language database path.
+         * \param LocaleIdentifier  Reference to the expected locale identifier.
+         * \param LanguageInfo      Reference to the destination language information.
+         *
+         * \return  Returns true if the language information was successfully read and validated; otherwise, false.
+         */
+        bool readLanguageInfo(const wxString& DatabasePath, const wxString& LocaleIdentifier, SLanguageInfo& LanguageInfo) const;
 
-		//! The list of language files found in the specified directory.
-		std::list<wxString> m_LanguagesFileList;
+        /**
+         * Reads translations from the specified SQLite language database.
+         *
+         * The database is opened in read-only mode and closed immediately after the loading operation has been completed.
+         *
+         * \param DatabasePath      Reference to the language database path.
+         * \param LocaleIdentifier  Reference to the expected locale identifier.
+         * \param Translations      Reference to the destination translation map.
+         *
+         * \return  Returns true if the database was successfully read and validated; otherwise, false.
+         */
+        bool readLanguageDatabase(const wxString& DatabasePath, const wxString& LocaleIdentifier, TTranslationMap& Translations) const;
+    private:
+        //! Absolute path to the language directory.
+        wxString m_LanguageDirectory;
 
-		//! Indicates whether a language file has been loaded.
-		bool m_LanguageFileLoaded;
+        //! Locale identifier of the currently loaded language.
+        wxString m_CurrentLocaleIdentifier;
 
-		//! SQLite database pointer.
-		sqlite3* m_pDb = nullptr;
+        //! Locale identifier of the default language.
+        const wxString m_DefaultLocaleIdentifier = "en_US";
 
-		//! Translations unordered map.
-		std::unordered_map<wxString, wxString> m_Translations;
+        //! Map containing all discovered languages and their metadata.
+        TLanguageMap m_AvailableLanguages;
+
+        //! Map containing translations of the currently loaded language.
+        TTranslationMap m_Translations;
+
+        //! Map containing translations of the default language.
+        TTranslationMap m_DefaultTranslations;
 	};
 } // end namespace WinRuler
 

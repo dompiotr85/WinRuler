@@ -47,8 +47,10 @@ namespace WinRuler
 
 	END_EVENT_TABLE()
 
-	CMainFrame::CMainFrame(const wxString& Title) :
-		wxFrame(nullptr, wxID_ANY, Title, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE | wxCLIP_CHILDREN | wxSTAY_ON_TOP)
+	CMainFrame::CMainFrame(const wxString& Title, CLanguageManager& LanguageMgr) :
+		wxFrame(nullptr, wxID_ANY, Title, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE | wxCLIP_CHILDREN | wxSTAY_ON_TOP),
+		CLanguageWrapper(LanguageMgr),
+		m_LanguageMgr(LanguageMgr)
 	{
 		// Initialize CMainFrame.
 		Init();
@@ -245,62 +247,21 @@ namespace WinRuler
 	void CMainFrame::OnOptionsClicked(wxCommandEvent& WXUNUSED(Event))
 	{
 #ifdef _DEBUG
-	    wxLogInfo(wxString("Options frame requested."));
+	    wxLogInfo(wxString("Options dialog requested."));
 #endif
 
 		// Create new COptionsDialog instance.
-		m_pOptionsDialog = new COptionsDialog(static_cast<wxFrame*>(this));
+		m_pOptionsDialog = new COptionsDialog(static_cast<wxFrame*>(this), m_LanguageMgr);
 
 		// Call COptionsDialog::ShowModal() method. If wxID_OK is returned, then save new options.
 		if (m_pOptionsDialog->ShowModal() == wxID_OK)
 		{
-			// Set ruler background type.
-			m_eRulerBackgroundType = static_cast<ERulerBackgroundType>(m_pOptionsDialog->m_pBackgroundTypeChoice->GetSelection());
-
-			// Set ruler background colour.
-			m_cRulerBackgroundColour = static_cast<wxColour>(m_pOptionsDialog->m_pBackgroundColourPicker->GetColour());
-
-			// Set ruler background start colour and end colour.
-			m_cRulerBackgroundStartColour = static_cast<wxColour>(m_pOptionsDialog->m_pBackgroundStartColourPicker->GetColour());
-			m_cRulerBackgroundEndColour = static_cast<wxColour>(m_pOptionsDialog->m_pBackgroundEndColourPicker->GetColour());
-
-			// Set ruler background image.
-			m_sRulerBackgroundImagePath = static_cast<wxString>(m_pOptionsDialog->m_pBackgroundImagePicker->GetFileName().GetFullPath());
-
-			// Load and prepare ruler background images.
-			if ((m_eRulerBackgroundType == ERulerBackgroundType::btImage) && (!LoadAndPrepareRulerBackgroundImage()))
-			{
-				wxLogError("Can not load ruler background image!");
-			}
-
-			// Set ruler scale colour.
-			m_cRulerScaleColour = static_cast<wxColour>(m_pOptionsDialog->m_pRulerScaleColourPicker->GetColour());
-
-			// Set first and second marker colour.
-			m_cFirstMarkerColour = static_cast<wxColour>(m_pOptionsDialog->m_pFirstMarkerColourPicker->GetColour());
-			m_cSecondMarkerColour = static_cast<wxColour>(m_pOptionsDialog->m_pSecondMarkerColourPicker->GetColour());
-
-			// Set ruler transparency.
-			m_bRulerTransparency = static_cast<bool>(m_pOptionsDialog->m_pRulerTransparencyCheckBox->IsChecked());
-			m_iRulerTransparencyValue = static_cast<wxByte>(m_pOptionsDialog->m_pRulerTransparencySlider->GetValue());
-			if (m_bRulerTransparency)
-			{
-				if (CanSetTransparent())
-				{
-					SetTransparent(m_iRulerTransparencyValue);
-				}
-			}
-			else
-			{
-				SetTransparent(255);
-			}
-
-#ifdef WR_WINDOWS // If platform is Windows.
-			// Set snap to edges of the screen distance and snap to other
-			// windows distance.
-            m_iSnapToEdgesOfScreenDistance = m_pOptionsDialog->m_pSnapToEdgesOfScreenSpinCtrl->GetValue();
-            m_iSnapToOtherWindowsDistance = m_pOptionsDialog->m_pSnapToOtherWindowsSpinCtrl->GetValue();
+#ifdef _DEBUG
+			wxLogInfo(wxString("Options dialog closed."));
 #endif
+
+			// Apply settings that were set in COptionsDialog instance.
+			m_pOptionsDialog->applySettings(static_cast<CMainFrame*>(this));
 
 			// Save all settings of our application.
 			SaveApplicationSettings();
@@ -308,6 +269,12 @@ namespace WinRuler
 			// Refresh CMainFrame.
 			Refresh();
 		}
+#ifdef _DEBUG
+		else
+		{
+			wxLogInfo(wxString("Options dialog canceled."));
+		}
+#endif
 
 		// Release create COptionsDialog instance.
 		wxDELETE(m_pOptionsDialog);
@@ -316,15 +283,19 @@ namespace WinRuler
 	void CMainFrame::OnNewRulerLengthClicked(wxCommandEvent& WXUNUSED(Event))
 	{
 #ifdef _DEBUG
-	    wxLogInfo(wxString("NewRulerLength frame requested"));
+	    wxLogInfo(wxString("NewRulerLength dialog requested."));
 #endif
 
 		// Create new CNewRulerLengthDialog instance.
-		m_pNewRulerLengthDialog = new CNewRulerLengthDialog(static_cast<wxFrame*>(this));
+		m_pNewRulerLengthDialog = new CNewRulerLengthDialog(static_cast<wxFrame*>(this), getLanguageManager());
 
 		// Call CNewRulerLengthDialog::ShowModal() method.
 		if (m_pNewRulerLengthDialog->ShowModal() == wxID_OK)
 		{
+#ifdef _DEBUG
+			wxLogInfo(wxString("NewRulerLength dialog closed."));
+#endif
+
 			// Save all settings of our application.
 			SaveApplicationSettings();
 		}
@@ -457,10 +428,15 @@ namespace WinRuler
 #endif
 
 		// Create new CAboutDialog instance.
-		m_pAboutDialog = new CAboutDialog(static_cast<wxFrame*>(this));
+		m_pAboutDialog = new CAboutDialog(static_cast<wxFrame*>(this), getLanguageManager());
 
 		// Call CAboutDialog::ShowModal() method.
-		m_pAboutDialog->ShowModal();
+		if (m_pAboutDialog->ShowModal() == wxID_OK)
+		{
+#ifdef _DEBUG
+			wxLogInfo(wxString("About dialog closed."));
+#endif
+		}
 
 		// Release created CAboutDialog instance.
 		wxDELETE(m_pAboutDialog);
@@ -468,42 +444,44 @@ namespace WinRuler
 
 	void CMainFrame::OnCloseClicked(wxCommandEvent& Event)
 	{
-#ifdef _DEBUG
-	    wxLogInfo(wxString("Application close requested."));
-#endif
-
 		// Call OnExit event.
 		OnExit(Event);
 	}
 
-	void CMainFrame::OnExit(wxCommandEvent& Event)
+	void CMainFrame::OnExit(wxCommandEvent& WXUNUSED(Event))
 	{
-		// If user decided that WinRuler should be closed, then ...
-		if (wxMessageBox("Are you sure that you want to exit the WinRuler?", "WinRuler - Please confirm", wxICON_QUESTION | wxYES_NO) == wxYES)
-		{
-			// ... close CMainFrame.
-			this->Close(true);
-		}
+		// Request closing the main frame.
+		Close();
 	}
 
 	void CMainFrame::OnClose(wxCloseEvent& Event)
 	{
-		// Check, that ALT+F4 was pressed.
-		if (wxGetKeyState(WXK_ALT) && wxGetKeyState(WXK_F4))
-		{
-			// If user decided that WinRuler should be closed, then ...
-			if (wxMessageBox("Are you sure that you want to exit the WinRuler?", "WinRuler - Plase confirm", wxICON_QUESTION | wxYES_NO) == wxYES)
-			{
-				// .. close CMainFrame.
-				this->Close(true);
-			}
+#ifdef _DEBUG
+		wxLogInfo(wxString("Application close requested."));
+#endif
 
-			// Return.
-			return;
+		// Request confirmation if closing can be cancelled.
+		if (Event.CanVeto())
+		{
+			if (wxMessageBox(
+					"Are you sure that you want to exit WinRuler?", 
+					"WinRuler - Please confirm", 
+					wxICON_QUESTION | wxYES_NO, this) != wxYES)
+			{
+#ifdef _DEBUG
+				wxLogInfo(wxString("Application close request canceled."));
+#endif
+				Event.Veto();
+				return;
+			}
 		}
 
-		// If ALT+F4 not pressed, ship this Event.
-		Event.Skip();
+#ifdef _DEBUG
+		wxLogInfo(wxString("Application close request accepted. Performing close routine."));
+#endif
+
+		// Destroy the main frame.
+		Destroy();
 	}
 
 	void CMainFrame::ChangeRulerPosition(ERulerPosition NewPosition)
@@ -591,6 +569,7 @@ namespace WinRuler
 
 		// Prepare new size for the ruler.
 		wxSize NewSize;
+
 		switch (m_eRulerPosition)
 		{
 		case ERulerPosition::rpLeft:
@@ -666,7 +645,7 @@ namespace WinRuler
 			Settings[Key] = Value;
 
 #ifdef _DEBUG
-			wxLogDebug("Setting loaded: %s = %s", Key, Value);
+			wxLogInfo("Setting loaded: %s = %s", Key, Value);
 #endif
 		}
 
@@ -788,7 +767,7 @@ namespace WinRuler
 #ifdef _DEBUG
 			else
 			{
-				wxLogDebug("Setting saved: %s = %s", Key, Value);
+				wxLogInfo("Setting saved: %s = %s", Key, Value);
 			}
 #endif
 		}
@@ -925,21 +904,10 @@ namespace WinRuler
 			{
 				m_iSnapToOtherWindowsDistance = static_cast<int>(wxAtoi(Value));
 			}
-			else if (Key == "language_file")
-			{
-				if (Value != "")
-				{
-					m_sLanguageFile = Value;
-				}
-				else
-				{
-					m_sLanguageFile = "WinRuler_en-GB.db";
-				}
-			}
 
 #ifdef _DEBUG
 			// Log that specified setting was applied.
-			wxLogMessage("Setting %s = %s was applied.", Key, Value);
+			wxLogInfo("Setting %s was applied.", Key);
 #endif
 		}
 	}
@@ -986,8 +954,6 @@ namespace WinRuler
 
 		Settings["snap_to_other_windows"] = m_bSnapToOtherWindows ? wxString("true") : wxString("false");
 		Settings["snap_to_other_windows_distance"] = wxString::Format("%d", m_iSnapToOtherWindowsDistance);
-
-		Settings["language_file"] = m_sLanguageFile;
 
 		// If SaveSettingsToDatabase() failed, display error and return from
 		// this method.
@@ -1097,8 +1063,13 @@ namespace WinRuler
 		wxPoint Pos = Event.GetPosition();
 		wxWindow* pWindow = wxDynamicCast(Event.GetEventObject(), wxWindow);
 		Pos = pWindow->ClientToScreen(Pos);
+		
 		if (Event.LeftDown())
 		{
+#ifdef _DEBUG
+			wxLogInfo("Starting to resize the ruler.");
+#endif
+
 			m_eBorderDragMode = BorderHitTest(Pos);
 
 			if (m_eBorderDragMode != HT_client)	 // Start the drag now.
@@ -1115,12 +1086,38 @@ namespace WinRuler
 		}
 		else if (Event.LeftUp() && m_eBorderDragMode != HT_client)
 		{
+#ifdef _DEBUG
+			wxLogInfo("Finish changing the ruler size.");
+#endif
+
 			// Reset the drag mode.
 			m_eBorderDragMode = HT_client;
 
 			// Release mouse and unset the cursor.
 			ReleaseMouse();
 			SetCursor(*wxSTANDARD_CURSOR);
+
+#ifdef _DEBUG
+			pWindow = wxDynamicCast(Event.GetEventObject(), wxWindow);
+			wxSize size = pWindow->GetSize();
+
+			switch (m_eRulerPosition)
+			{
+			case rpLeft:
+			case rpRight:
+				wxLogInfo("New ruler length is %d", size.GetHeight());
+
+				break;
+			case rpTop:
+			case rpBottom:
+				wxLogInfo("New ruler length is %d", size.GetWidth());
+
+				break;
+			}
+#endif
+
+			// Save all settings of our application.
+			SaveApplicationSettings();
 		}  // Left up && dragging.
 		else if ((Event.Moving() || Event.Leaving() || Event.Entering()) && (m_eBorderDragMode == HT_client))
 		{
@@ -1334,5 +1331,4 @@ namespace WinRuler
 		// Refresh m_pDrawPanel.
 		m_pDrawPanel->Refresh();
 	}
-
 } // end namespace WinRuler

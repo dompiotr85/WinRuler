@@ -14,11 +14,19 @@ namespace WinRuler
     END_EVENT_TABLE()
 
     CNewRulerLengthDialog::CNewRulerLengthDialog(
-        wxWindow* Parent, wxWindowID Id, const wxString& Title, const wxPoint& Pos, const wxSize& Size, long Style) :
-        wxDialog(Parent, Id, Title, Pos, Size, Style)
+        wxWindow* Parent, const CLanguageManager& LanguageMgr, 
+        wxWindowID Id, const wxString& Title, const wxPoint& Pos, const wxSize& Size, long Style) :
+        wxDialog(Parent, Id, Title, Pos, Size, Style),
+        CLanguageWrapper(LanguageMgr)
     {
         // Initialize class.
         Init();
+
+        // Set the localized dialog title if no custom title was provided.
+        if (Title.IsEmpty())
+        {
+            SetTitle(translate("dialog.new_ruler_length.title"));
+        }
 
         // Create class controls.
         CreateControls();
@@ -40,31 +48,31 @@ namespace WinRuler
 
     void CNewRulerLengthDialog::Init()
     {
-        // Set all class instances as NULL.
-        m_pChooseStaticText = NULL;
-        m_pSpinCtrl = NULL;
-        m_pOKButton = NULL;
+        // Set default values for class variables.
+        m_pChooseStaticText = nullptr;
+        m_pSpinCtrl = nullptr;
+        m_pOKButton = nullptr;
     }
 
     void CNewRulerLengthDialog::CreateControls()
     {
-        // Retrieve our MainFrame.
+        // Retrieve CMainFrame instance.
         CMainFrame* pMainFrame = static_cast<CMainFrame*>(this->GetParent());
 
         // Set client size.
         SetClientSize(400, 200);
 
-        // Create Choose static text.
-        m_pChooseStaticText = new wxStaticText(this, wxID_ANY, wxString("Please enter the new length of the ruler (in pixels):"));
+        // Create localized Choose static text.
+        m_pChooseStaticText = new wxStaticText(this, wxID_ANY, translate("dialog.new_ruler_length.prompt"));
 
         // Create Spin control.
-        m_pSpinCtrl = 
+        m_pSpinCtrl =
             new wxSpinCtrl(
                 this, wxID_ANY, wxString::Format("%d", static_cast<int>(pMainFrame->m_iRulerLength)),
                 wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, pMainFrame->m_iRulerMinimumLengthLimit, 2000);
 
-        // Create OK button.
-        m_pOKButton = new wxButton(this, wxID_OK, "&OK");
+        // Create localized OK button.
+        m_pOKButton = new wxButton(this, wxID_OK, translate("common.button.ok"));
     }
 
     void CNewRulerLengthDialog::SetupSizers()
@@ -80,8 +88,7 @@ namespace WinRuler
         SetSizerAndFit(pBoxSizer);
     }
 
-    void CNewRulerLengthDialog::OnOKButtonClicked(
-        wxCommandEvent& WXUNUSED(Event))
+    void CNewRulerLengthDialog::OnOKButtonClicked(wxCommandEvent& WXUNUSED(Event))
     {
         // Retrieve CMainFrame instance.
         CMainFrame* pMainFrame = static_cast<CMainFrame*>(this->GetParent());
@@ -89,13 +96,17 @@ namespace WinRuler
         // Change ruler's length.
         pMainFrame->ChangeRulerLength(m_pSpinCtrl->GetValue());
 
-        // Close this dialog.
-        Close(true);
+        // End the modal dialog without destroying its instance.
+        EndModal(wxID_OK);
     }
 
-    void CNewRulerLengthDialog::OnClose(wxCloseEvent& Event)
+    void CNewRulerLengthDialog::OnClose(wxCloseEvent& WXUNUSED(Event))
     {
-        // Destroy class.
-        Destroy();
+        // End the modal dialog without destroying its instance.
+        EndModal(wxID_CANCEL);
+
+#ifdef _DEBUG
+        wxLogInfo(wxString("NewRulerLength dialog canceled."));
+#endif
     }
 } // end namespace WinRuler

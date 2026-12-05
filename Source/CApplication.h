@@ -52,16 +52,16 @@ namespace WinRuler
 		bool ApplicationExecutedForTheFirstTime();
 	public:
 		//! Pointer to CMainFrame instance.
-		CMainFrame* m_pMainFrame;
+		CMainFrame* m_pMainFrame = nullptr;
 
 		//! Pointer to wxIcon.
-		wxIcon* m_pIcon;
+		wxIcon* m_pIcon = nullptr;
 
 		//! Pointer to wxLog.
-		wxLog* m_pLogger;
+		wxLog* m_pLogger = nullptr;
 
 		//! Language manager.
-		CLanguageManager* m_pLanguageMgr;
+		CLanguageManager* m_pLanguageMgr = nullptr;
 	};
 } // end namespace WinRuler
 

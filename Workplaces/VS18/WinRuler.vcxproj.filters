@@ -60,6 +60,9 @@
     <ClCompile Include="..\..\Source\CLanguageManager.cpp">
       <Filter>Source files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\CLanguageWrapper.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\Source\CApplication.h">
@@ -73,9 +76,6 @@
     </ClInclude>
     <ClInclude Include="..\..\Source\WRUtilities.h">
       <Filter>Header files</Filter>
-    </ClInclude>
-    <ClInclude Include="resource.h">
-      <Filter>Resource files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\CAboutDialog.h">
       <Filter>Header files</Filter>
@@ -96,6 +96,15 @@
       <Filter>Header files\ThirdParty\sqlite</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\CLanguageManager.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\CLanguageWrapper.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Resource files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\WRVersion.h">
       <Filter>Header files</Filter>
     </ClInclude>
   </ItemGroup>
