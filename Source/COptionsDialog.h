@@ -7,6 +7,7 @@
 #define _COPTIONSDIALOG_H_
 
 #include "CLanguageWrapper.h"
+#include "CSettingsManager.h"
 #include "WRPlatform.h"
 
 #include <wx/wx.h>
@@ -51,14 +52,15 @@ namespace WinRuler
 		 *
 		 * \param Parent		Pointer to parent instance.
 		 * \param LanguageMgr   Reference to the shared language manager.
+		 * \param SettingsMgr   Reference to the shared settings manager.
 		 * \param Id			Window Id. (Default is wxID_ANY)
 		 * \param Title			Reference to dialog title string. (Default is the localized Options title)
 		 * \param Pos			Dialog position. (Default is wxDefaultPosition)
-		 * \param Size			Dialog size. (Default is wxSize(700, 560))
+		 * \param Size			Dialog size. (Default is wxDefaultSize)
 		 * \param Style			Dialog style. (Default is wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL)
 		 */
 		COptionsDialog(
-			wxWindow* Parent, CLanguageManager& LanguageMgr, wxWindowID Id = wxID_ANY,
+			wxWindow* Parent, CLanguageManager& LanguageMgr, CSettingsManager& SettingsMgr, wxWindowID Id = wxID_ANY,
 			const wxString& Title = wxEmptyString, const wxPoint& Pos = wxDefaultPosition, const wxSize& Size = wxDefaultSize,
 			long Style = wxCAPTION | wxSYSTEM_MENU | wxCLOSE_BOX | wxTAB_TRAVERSAL);
 
@@ -281,6 +283,9 @@ namespace WinRuler
 	private:
 		//! Non-owning mutable reference to the shared language manager.
 		CLanguageManager& m_LanguageMgr;
+
+		//! Non-owning reference to the shared settings manager.
+		CSettingsManager& m_SettingsMgr;
 
 		//! Indicates whether the localized dialog title should be used.
 		const bool m_bUseLocalizedTitle;

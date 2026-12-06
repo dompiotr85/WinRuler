@@ -63,6 +63,9 @@
     <ClCompile Include="..\..\Source\CLanguageWrapper.cpp">
       <Filter>Source files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\CSettingsManager.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\Source\CApplication.h">
@@ -105,6 +108,9 @@
       <Filter>Resource files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\WRVersion.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\CSettingsManager.h">
       <Filter>Header files</Filter>
     </ClInclude>
   </ItemGroup>

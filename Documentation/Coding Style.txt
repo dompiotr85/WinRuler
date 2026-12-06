@@ -306,4 +306,21 @@ Before submitting changes, verify that:
 When modifying legacy code, prefer focused changes. Do not combine unrelated formatting rewrites with functional fixes unless the change explicitly calls
 for a style cleanup.
 
+18. LOGGING AND DIAGNOSTIC MESSAGES
+-----------------------------------
+
+Diagnostic and informational messages intended exclusively for developers must be enclosed within the #ifdef _DEBUG and #endif preprocessor directives.
+This rule applies to diagnostic calls to wxLogDebug(), wxLogInfo(), wxLogMessage(), and wxLogVerbose().
+
+Release builds must not display diagnostic messages describing normal application execution, internal component initialization, configuration values,
+database operations, or other implementation details.
+
+Warnings must be evaluated individually to determine whether they are relevant to the end user.
+
+Error reporting and essential user-facing notifications must remain available in both Debug and Release builds. User-facing messages should be localized
+using the WinRuler Dynamic Localization Engine (DLE) whenever applicable. Logging must not introduce side effects or contain operations required for
+correct application execution.
+
+The application must maintain consistent functional behavior in both Debug and Release configurations, regardless of whether diagnostic logging is enabled.
+
 END OF DOCUMENT

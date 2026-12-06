@@ -251,6 +251,7 @@ echo -- All dynamic libraries (DLLs) deleted</Command>
     <ClCompile Include="..\..\Source\CLicenseDialog.cpp" />
     <ClCompile Include="..\..\Source\CNewRulerLengthDialog.cpp" />
     <ClCompile Include="..\..\Source\COptionsDialog.cpp" />
+    <ClCompile Include="..\..\Source\CSettingsManager.cpp" />
     <ClCompile Include="..\..\Source\main.cpp" />
     <ClCompile Include="..\..\Source\CMainFrame.cpp" />
     <ClCompile Include="..\..\Source\WRUtilities.cpp" />
@@ -266,6 +267,7 @@ echo -- All dynamic libraries (DLLs) deleted</Command>
     <ClInclude Include="..\..\Source\CMainFrame.h" />
     <ClInclude Include="..\..\Source\CNewRulerLengthDialog.h" />
     <ClInclude Include="..\..\Source\COptionsDialog.h" />
+    <ClInclude Include="..\..\Source\CSettingsManager.h" />
     <ClInclude Include="..\..\Source\WRPlatform.h" />
     <ClInclude Include="..\..\Source\WRUtilities.h" />
     <ClInclude Include="..\..\Source\WRVersion.h" />

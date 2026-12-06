@@ -21,7 +21,9 @@ namespace WinRuler
 		if (Directory.MakeAbsolute())
 		{
 			m_LanguageDirectory = Directory.GetPath();
+#ifdef _DEBUG
 			wxLogInfo("[DLE] Language directory is: %s", m_LanguageDirectory);
+#endif
 		}
 		
 		// Discover available language files.
@@ -192,7 +194,9 @@ namespace WinRuler
 				{
 					m_AvailableLanguages.emplace(LocaleIdentifier, LanguageInfo);
 
+#ifdef _DEBUG
 					wxLogInfo("[DLE] Language file found: %s (%s)", LanguageInfo.DatabasePath, LanguageInfo.NativeLanguageName);
+#endif
 				}
 			}
 
@@ -372,7 +376,9 @@ namespace WinRuler
 		sqlite3* pDatabase = nullptr;
 		sqlite3_stmt* pStatement = nullptr;
 
-		wxLogMessage("[DLE] Reading language database: %s", DatabasePath);
+#ifdef _DEBUG
+		wxLogInfo("[DLE] Reading language database: %s", DatabasePath);
+#endif
 
 		// Open the language database in read-only mode.
 		int Result = sqlite3_open_v2(DatabasePath.utf8_str(), &pDatabase, SQLITE_OPEN_READONLY, nullptr);

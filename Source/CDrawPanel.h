@@ -8,6 +8,7 @@
 
 #include <wx/wx.h>
 
+#include "CLanguageWrapper.h"
 #include "WRUtilities.h"
 
 namespace WinRuler
@@ -16,16 +17,18 @@ namespace WinRuler
      * Draw Panel class definition.
      **/
     class CDrawPanel :
-        public wxPanel
+        public wxPanel,
+        protected CLanguageWrapper
     {
         DECLARE_EVENT_TABLE()
     public:
         /**
          * Constructor.
          * 
-         * \param pParent   Pointer to parent wxFrame.
+         * \param pParent       Pointer to parent wxFrame.
+         * \param LanguageMgr   Reference to the shared language manager.
          */
-        CDrawPanel(wxFrame* pParent);
+        CDrawPanel(wxFrame* pParent, const CLanguageManager& LanguageMgr);
 
         /**
          * Called by the system of by wxWidgets when the panel needs to be redrawn. You can also trigger this call by calling Refresh() or Update().

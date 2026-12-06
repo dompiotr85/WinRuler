@@ -6,6 +6,7 @@
 #include "CMainFrame.h"
 
 #include <wx/display.h>
+#include <wx/msgdlg.h>
 
 namespace WinRuler
 {
@@ -47,10 +48,11 @@ namespace WinRuler
 
 	END_EVENT_TABLE()
 
-	CMainFrame::CMainFrame(const wxString& Title, CLanguageManager& LanguageMgr) :
+		CMainFrame::CMainFrame(const wxString& Title, CLanguageManager& LanguageMgr, CSettingsManager& SettingsMgr) :
 		wxFrame(nullptr, wxID_ANY, Title, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE | wxCLIP_CHILDREN | wxSTAY_ON_TOP),
 		CLanguageWrapper(LanguageMgr),
-		m_LanguageMgr(LanguageMgr)
+		m_LanguageMgr(LanguageMgr),
+		m_SettingsMgr(SettingsMgr)
 	{
 		// Initialize CMainFrame.
 		Init();
@@ -71,7 +73,7 @@ namespace WinRuler
 		StayOnTop(m_bAlwaysOnTop);
 		if ((m_eRulerBackgroundType == ERulerBackgroundType::btImage) && (!LoadAndPrepareRulerBackgroundImage()))
 		{
-			wxLogError("Can not load ruler background image!");
+			wxLogError("%s", translate("error.ruler.background_image.load"));
 		}
 
 		if (m_bRulerTransparency)
@@ -191,8 +193,8 @@ namespace WinRuler
 
 	void CMainFrame::CreateControls()
 	{
-		// Create new CDrawPanel and store it in m_pDrawPanel.
-		m_pDrawPanel = new CDrawPanel(static_cast<wxFrame*>(this));
+		// Create new CDrawPanel instance using the shared language manager.
+		m_pDrawPanel = new CDrawPanel(static_cast<wxFrame*>(this), getLanguageManager());
 
 		// Set double buffered flag for our CDrawPanel instance.
 		m_pDrawPanel->SetDoubleBuffered(true);
@@ -218,8 +220,8 @@ namespace WinRuler
 		// Verify that there is image file that can be loaded from location specified in m_sRulerBackgroundImagePath.
 		if (!wxFile::Exists(m_sRulerBackgroundImagePath))
 		{
-			// There is no file at specified localization, so log error and return false.
-			wxLogError("There is no file at specified localization!");
+			// The specified background image file does not exist.
+			wxLogError("%s", translate("error.ruler.background_image.not_found"));
 
 			return false;
 		}
@@ -250,8 +252,8 @@ namespace WinRuler
 	    wxLogInfo(wxString("Options dialog requested."));
 #endif
 
-		// Create new COptionsDialog instance.
-		m_pOptionsDialog = new COptionsDialog(static_cast<wxFrame*>(this), m_LanguageMgr);
+		// Create new COptionsDialog instance using the shared language and settings managers.
+		m_pOptionsDialog = new COptionsDialog(static_cast<wxFrame*>(this), m_LanguageMgr, m_SettingsMgr);
 
 		// Call COptionsDialog::ShowModal() method. If wxID_OK is returned, then save new options.
 		if (m_pOptionsDialog->ShowModal() == wxID_OK)
@@ -463,14 +465,23 @@ namespace WinRuler
 		// Request confirmation if closing can be cancelled.
 		if (Event.CanVeto())
 		{
-			if (wxMessageBox(
-					"Are you sure that you want to exit WinRuler?", 
-					"WinRuler - Please confirm", 
-					wxICON_QUESTION | wxYES_NO, this) != wxYES)
+			// Create the localized exit confirmation dialog.
+			wxMessageDialog ExitConfirmationDialog(
+				this,
+				translate("dialog.exit_confirmation.message"),
+				translate("dialog.exit_confirmation.title"),
+				wxICON_QUESTION | wxYES_NO);
+
+			// Set localized confirmation button labels.
+			ExitConfirmationDialog.SetYesNoLabels(translate("common.button.yes"), translate("common.button.no"));
+
+			// Display the exit confirmation dialog.
+			if (ExitConfirmationDialog.ShowModal() != wxID_YES)
 			{
 #ifdef _DEBUG
 				wxLogInfo(wxString("Application close request canceled."));
 #endif
+
 				Event.Veto();
 				return;
 			}
@@ -591,221 +602,15 @@ namespace WinRuler
 		Refresh();
 	}
 
-	bool CMainFrame::LoadSettingsFromDatabase(const wxString& dbPath, std::map<wxString, wxString>& Settings)
-	{
-		sqlite3* db = nullptr;
-		sqlite3_stmt* stmt = nullptr;
-		int rc;
-
-		// Open connection with database.
-		rc = sqlite3_open_v2(dbPath.mb_str(), &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr);
-		if (rc != SQLITE_OK)
-		{
-			wxLogError("Can not open database '%s': %s", dbPath, sqlite3_errmsg(db));
-
-			if (db)
-			{
-				sqlite3_close(db);
-			}
-
-			return false;
-		}
-
-		// Create table 'Settings' if not exists.
-		const char* CreateTableSQL = R"(CREATE TABLE IF NOT EXISTS Settings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL);)";
-
-		rc = sqlite3_exec(db, CreateTableSQL, nullptr, nullptr, nullptr);
-		if (rc != SQLITE_OK)
-		{
-			wxLogError("Can not create table 'Settings': %s", sqlite3_errmsg(db));
-
-			sqlite3_close(db);
-
-			return false;
-		}
-
-		// Prepare SELECT query to retrieve all settings.
-		const char* SelectSQL = "SELECT Key, Value FROM Settings;";
-		rc = sqlite3_prepare_v2(db, SelectSQL, -1, &stmt, nullptr);
-		if (rc != SQLITE_OK)
-		{
-			wxLogError("There was an error while SELECT query was prepared: %s", sqlite3_errmsg(db));
-
-			sqlite3_close(db);
-
-			return false;
-		}
-
-		// Execute query and load results into Settings map.
-		while ((rc = sqlite3_step(stmt)) == SQLITE_ROW)
-		{
-			wxString Key = wxString::FromUTF8(reinterpret_cast<const char*>(sqlite3_column_text(stmt, 0)));
-			wxString Value = wxString::FromUTF8(reinterpret_cast<const char*>(sqlite3_column_text(stmt, 1)));
-
-			Settings[Key] = Value;
-
-#ifdef _DEBUG
-			wxLogInfo("Setting loaded: %s = %s", Key, Value);
-#endif
-		}
-
-		if (rc != SQLITE_DONE)
-		{
-			wxLogError("There was an error while SELECT query was executed: %s", sqlite3_errmsg(db));
-
-			sqlite3_finalize(stmt);
-			sqlite3_close(db);
-
-			return false;
-		}
-
-		// Release resources.
-		sqlite3_finalize(stmt);
-		sqlite3_close(db);
-
-#ifdef _DEBUG
-		wxLogInfo("All database settings was loaded successful.");
-#endif
-
-		return true;
-	}
-
-	bool CMainFrame::SaveSettingsToDatabase(const wxString& dbPath, const std::map<wxString, wxString>& Settings)
-	{
-		// If there is no settings in Settings map, then display warning message and return true.
-		if (Settings.empty())
-		{
-#ifdef _DEBUG
-			wxLogWarning("There is no settings to save in database.");
-#endif
-
-			return true;
-		}
-
-		sqlite3* db = nullptr;
-		sqlite3_stmt* stmt = nullptr;
-		int rc;
-
-		// Open connection with SQLite database.
-		rc = sqlite3_open_v2(dbPath.mb_str(), &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr);
-		if (rc != SQLITE_OK)
-		{
-			wxLogError("Can not open database '%s': %s", dbPath, sqlite3_errmsg(db));
-
-			if (db)
-			{
-				sqlite3_close(db);
-			}
-
-			return false;
-		}
-
-		// Create table 'Settings' if not exists.
-		const char* CreateTableSQL = R"(CREATE TABLE IF NOT EXISTS Settings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL);)";
-
-		rc = sqlite3_exec(db, CreateTableSQL, nullptr, nullptr, nullptr);
-		if (rc != SQLITE_OK)
-		{
-			wxLogError("Can not create table 'Settings': %s", sqlite3_errmsg(db));
-
-			sqlite3_close(db);
-
-			return false;
-		}
-
-		// Prepare SQL query INSERT OR REPLACE.
-		const char* InsertSQL = "INSERT OR REPLACE INTO Settings (Key, Value) VALUES (?, ?);";
-		rc = sqlite3_prepare_v2(db, InsertSQL, -1, &stmt, nullptr);
-		if (rc != SQLITE_OK)
-		{
-			wxLogError("There was an error while preparing SQL query INSERT: %s", sqlite3_errmsg(db));
-
-			sqlite3_close(db);
-
-			return false;
-		}
-
-		// Starting transaction.
-		rc = sqlite3_exec(db, "BEGIN TRANSACTION;", nullptr, nullptr, nullptr);
-		if (rc != SQLITE_OK)
-		{
-			wxLogError("There was an error while beginning transaction: %s", sqlite3_errmsg(db));
-
-			sqlite3_finalize(stmt);
-			sqlite3_close(db);
-
-			return false;
-		}
-
-		// Inserting settings into database.
-		for (const auto& [Key, Value] : Settings)
-		{
-			sqlite3_reset(stmt);
-			sqlite3_clear_bindings(stmt);
-
-			rc = sqlite3_bind_text(stmt, 1, Key.mb_str(), -1, SQLITE_TRANSIENT);
-			if (rc != SQLITE_OK)
-			{
-				wxLogError("There was an error while binding Key '%s': %s", Key, sqlite3_errmsg(db));
-
-				continue;
-			}
-
-			rc = sqlite3_bind_text(stmt, 2, Value.mb_str(), -1, SQLITE_TRANSIENT);
-			if (rc != SQLITE_OK)
-			{
-				wxLogError("There was an error while binding Value for Key '%s': %s", Key, sqlite3_errmsg(db));
-
-				continue;
-			}
-
-			rc = sqlite3_step(stmt);
-			if (rc != SQLITE_DONE)
-			{
-				wxLogError("There was an error while inserting setting '%s': %s", Key, sqlite3_errmsg(db));
-			}
-#ifdef _DEBUG
-			else
-			{
-				wxLogInfo("Setting saved: %s = %s", Key, Value);
-			}
-#endif
-		}
-
-		// Ending transaction.
-		rc = sqlite3_exec(db, "END TRANSACTION;", nullptr, nullptr, nullptr);
-		if (rc != SQLITE_OK)
-		{
-			wxLogError("Can not end transaction: %s", sqlite3_errmsg(db));
-
-			sqlite3_finalize(stmt);
-			sqlite3_close(db);
-
-			return false;
-		}
-
-		// Release resources.
-		sqlite3_finalize(stmt);
-		sqlite3_close(db);
-
-#ifdef _DEBUG
-		wxLogInfo("Settings saved into database successful.");
-#endif
-
-		return true;
-	}
-
 	void CMainFrame::LoadApplicationSettings()
 	{
-		// SQLite database file is stored in "$(CURRENT_DIRECTORY)/WinRuler.db".
-		wxString dbPath = wxGetCwd() + "/WinRuler.db";
-		std::map<wxString, wxString> Settings;
+		// Create a map for the application settings.
+		CSettingsManager::TSettingsMap Settings;
 
-		// If LoadSettingsFromDatabase() failed, display error and return from
-		// this method.
-		if (!LoadSettingsFromDatabase(dbPath, Settings))
+		// Load application settings using the shared settings manager.
+		if (!m_SettingsMgr.loadSettings(Settings))
 		{
-			wxLogError("There was an error while application settings was loaded from database!");
+			wxLogError("%s", translate("error.settings.load"));
 
 			return;
 		}
@@ -912,11 +717,11 @@ namespace WinRuler
 		}
 	}
 
+
 	void CMainFrame::SaveApplicationSettings()
 	{
-		// SQLite database file is stored in "$(CURRENT_DIRECTORY)/WinRuler.db".
-		wxString dbPath = wxGetCwd() + "/WinRuler.db";
-		std::map<wxString, wxString> Settings;
+		// Create a map for the application settings.
+		CSettingsManager::TSettingsMap Settings;
 
 		// Add all application settings into our Settings map.
 		Settings["ruler_position"] = wxString::Format("%d", m_eRulerPosition);
@@ -955,18 +760,17 @@ namespace WinRuler
 		Settings["snap_to_other_windows"] = m_bSnapToOtherWindows ? wxString("true") : wxString("false");
 		Settings["snap_to_other_windows_distance"] = wxString::Format("%d", m_iSnapToOtherWindowsDistance);
 
-		// If SaveSettingsToDatabase() failed, display error and return from
-		// this method.
-		if (!SaveSettingsToDatabase(dbPath, Settings))
+		// Save application settings using the shared settings manager.
+		if (!m_SettingsMgr.saveSettings(Settings))
 		{
-			wxLogError("There was an error while saving application settings!");
+			wxLogError("%s", translate("error.settings.save"));
 
 			return;
 		}
 
 #ifdef _DEBUG
-		// Log that application settings was saved successful.
-		wxLogMessage("Application settings saved successful.");
+		// Log that application settings were saved successfully.
+		wxLogMessage("Application settings saved successfully.");
 #endif
 	}
 

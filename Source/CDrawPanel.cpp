@@ -27,8 +27,9 @@ namespace WinRuler
     /**
      * Constructor,
      */
-    CDrawPanel::CDrawPanel(wxFrame* pParent) :
+    CDrawPanel::CDrawPanel(wxFrame* pParent, const CLanguageManager& LanguageMgr) :
         wxPanel(pParent),
+        CLanguageWrapper(LanguageMgr),
         m_bDragging(false)
     {
         // No code.
@@ -54,53 +55,53 @@ namespace WinRuler
             // Build pRulerPositionMenu items.
             pRulerPositionMenu->AppendRadioItem(
                 ID_RULER_POSITION_SCALE_ON_LEFT,
-                wxString("Scale on &left side"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpLeft ? true : false);
+                translate("menu.context.ruler_position.left"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpLeft ? true : false);
             pRulerPositionMenu->AppendRadioItem(
                 ID_RULER_POSITION_SCALE_ON_RIGHT,
-                wxString("Scale on &right side"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpRight ? true : false);
+                translate("menu.context.ruler_position.right"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpRight ? true : false);
             pRulerPositionMenu->AppendRadioItem(
                 ID_RULER_POSITION_SCALE_ON_TOP,
-                wxString("Scale on &top"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpTop ? true : false);
+                translate("menu.context.ruler_position.top"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpTop ? true : false);
             pRulerPositionMenu->AppendRadioItem(
                 ID_RULER_POSITION_SCALE_ON_BOTTOM,
-                wxString("Scale on &bottom"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpBottom ? true : false);
+                translate("menu.context.ruler_position.bottom"))->Check(pMainFrame->m_eRulerPosition == ERulerPosition::rpBottom ? true : false);
 
             // Append pRulerPositionMenu as submenu of ID_RULER_POSITION item.
-            pMenu->Append(ID_RULER_POSITION, wxString("&Ruler position"), pRulerPositionMenu);
+            pMenu->Append(ID_RULER_POSITION, translate("menu.context.ruler_position"), pRulerPositionMenu);
             pMenu->AppendSeparator();
 
             // Append measuring units as radio items.
             pMenu->AppendRadioItem(
-                ID_PIXELS_AS_UNIT, 
-                wxString("&Pixels as unit"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruPixels ? true : false);
+                ID_PIXELS_AS_UNIT,
+                translate("menu.context.unit.pixels"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruPixels ? true : false);
             pMenu->AppendRadioItem(
-                ID_CENTIMETRES_AS_UNIT, 
-                wxString("&Centimetres as unit"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruCentimetres ? true : false);
+                ID_CENTIMETRES_AS_UNIT,
+                translate("menu.context.unit.centimeters"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruCentimetres ? true : false);
             pMenu->AppendRadioItem(
                 ID_INCHES_AS_UNIT,
-                wxString("&Inches as unit"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruInches ? true : false);
+                translate("menu.context.unit.inches"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruInches ? true : false);
             pMenu->AppendRadioItem(
                 ID_PICAS_AS_UNIT,
-                wxString("&Picas as unit"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruPicas ? true : false);
+                translate("menu.context.unit.picas"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruPicas ? true : false);
             pMenu->AppendSeparator();
 
             // Append AlwaysOnTop item separated.
-            wxMenuItem* pMenuItem = pMenu->AppendCheckItem(ID_ALWAYS_ON_TOP, wxString("&Always on top"));
+            wxMenuItem* pMenuItem = pMenu->AppendCheckItem(ID_ALWAYS_ON_TOP, translate("menu.context.always_on_top"));
             pMenuItem->Check(pMainFrame->m_bAlwaysOnTop);
             pMenu->AppendSeparator();
 
             // Append new ruler length MenuItem.
-            pMenu->Append(ID_NEW_RULER_LENGTH, wxString("Set new ruler &length..."));
+            pMenu->Append(ID_NEW_RULER_LENGTH, translate("menu.context.new_ruler_length"));
             pMenu->AppendSeparator();
 
             // Append option menu item.
-            pMenu->Append(ID_OPTIONS, wxString("&Options..."));
+            pMenu->Append(ID_OPTIONS, translate("menu.context.options"));
             pMenu->AppendSeparator();
 
             // Append About and Close items separated.
-            pMenu->Append(wxID_ABOUT, wxString("&About..."));
+            pMenu->Append(wxID_ABOUT, translate("menu.context.about"));
             pMenu->AppendSeparator();
-            pMenu->Append(wxID_CLOSE, wxString("&Close\tAlt+F4"));
+            pMenu->Append(wxID_CLOSE, translate("menu.context.close") + "\tAlt+F4");
 
             // Pop penu.
             PopupMenu(pMenu, Event.GetPosition());
@@ -176,6 +177,12 @@ namespace WinRuler
             return;
         }
 
+        // Retrieve localized measurement unit symbols.
+        const wxString CentimetersSymbol = translate("common.unit.centimeters.symbol");
+        const wxString InchesSymbol = translate("common.unit.inches.symbol");
+        const wxString PicasSymbol = translate("common.unit.picas.symbol");
+        const wxString PixelsSymbol = translate("common.unit.pixels.symbol");
+
 		// Prepare device context. We will draw ruler's markers on it.
         
         // Set device context brush to transparent.
@@ -205,19 +212,19 @@ namespace WinRuler
             switch (eRulerUnits)
             {
             case ERulerUnits::ruCentimetres:
-                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iFirstMarkerPosition), 2) + wxString(" cm");
+                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + wxString(" in");
+                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + wxString(" pica");
+                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
 
                 break;
             case ERulerUnits::ruPixels:
-                TmpS = wxString::Format(wxT("%d px"), iFirstMarkerPosition);
+                TmpS = wxString::Format(wxT("%d"), iFirstMarkerPosition) + " " + PixelsSymbol;
 
                 break;
             }
@@ -258,19 +265,19 @@ namespace WinRuler
                 switch (eRulerUnits)
                 {
                 case ERulerUnits::ruCentimetres:
-                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + wxString(" cm");
+                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
-                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + wxString(" in");
+                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + " " + InchesSymbol;
 
                     break;
                 case ERulerUnits::ruPicas:
-                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + wxString(" pica");
+                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + " " + PicasSymbol;
 
                     break;
                 case ERulerUnits::ruPixels:
-                    TmpS = wxString::Format(wxT("%d px"), iSecondMarkerPosition);
+                    TmpS = wxString::Format(wxT("%d"), iSecondMarkerPosition) + " " + PixelsSymbol;
 
                     break;
                 }
@@ -310,19 +317,19 @@ namespace WinRuler
             {
             case ERulerUnits::ruCentimetres:
                 TmpS =
-                    wxString::FromDouble(PixelsToCentimetresVertical(0, iFirstMarkerPosition), 2) + wxString(" cm");
+                    wxString::FromDouble(PixelsToCentimetresVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + wxString(" in");
+                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + wxString(" pica");
+                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
 
                 break;
             case ERulerUnits::ruPixels:
-                TmpS = wxString::Format(wxT("%d px"), iFirstMarkerPosition);
+                TmpS = wxString::Format(wxT("%d"), iFirstMarkerPosition) + " " + PixelsSymbol;
 
                 break;
             }
@@ -363,19 +370,19 @@ namespace WinRuler
                 switch (eRulerUnits)
                 {
                 case ERulerUnits::ruCentimetres:
-                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + wxString(" cm");
+                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
-                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + wxString(" in");
+                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + " " + InchesSymbol;
 
                     break;
                 case ERulerUnits::ruPicas:
-                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + wxString(" pica");
+                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + " " + PicasSymbol;
 
                     break;
                 case ERulerUnits::ruPixels:
-                    TmpS = wxString::Format(wxT("%d px"), iSecondMarkerPosition);
+                    TmpS = wxString::Format(wxT("%d"), iSecondMarkerPosition) + " " + PixelsSymbol;
 
                     break;
                 }
@@ -418,19 +425,19 @@ namespace WinRuler
             switch (eRulerUnits)
             {
             case ERulerUnits::ruCentimetres:
-                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iFirstMarkerPosition), 2) + wxString(" cm");
+                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + wxString(" in");
+                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + wxString(" pica");
+                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
 
                 break;
             case ERulerUnits::ruPixels:
-                TmpS = wxString::Format(wxT("%d px"), iFirstMarkerPosition);
+                TmpS = wxString::Format(wxT("%d"), iFirstMarkerPosition) + " " + PixelsSymbol;
 
                 break;
             }
@@ -471,19 +478,19 @@ namespace WinRuler
                 switch (eRulerUnits)
                 {
                 case ERulerUnits::ruCentimetres:
-                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + wxString(" cm");
+                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
-                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + wxString(" in");
+                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + " " + InchesSymbol;
 
                     break;
                 case ERulerUnits::ruPicas:
-                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + wxString(" pica");
+                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + " " + PicasSymbol;
 
                     break;
                 case ERulerUnits::ruPixels:
-                    TmpS = wxString::Format(wxT("%d px"), iSecondMarkerPosition);
+                    TmpS = wxString::Format(wxT("%d"), iSecondMarkerPosition) + " " + PixelsSymbol;
 
                     break;
                 }
@@ -521,19 +528,19 @@ namespace WinRuler
             switch (eRulerUnits)
             {
             case ERulerUnits::ruCentimetres:
-                TmpS = wxString::FromDouble(PixelsToCentimetresVertical(0, iFirstMarkerPosition), 2) + wxString(" cm");
+                TmpS = wxString::FromDouble(PixelsToCentimetresVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + wxString(" in");
+                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + wxString(" pica");
+                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
 
                 break;
             case ERulerUnits::ruPixels:
-                TmpS = wxString::Format(wxT("%d px"), iFirstMarkerPosition);
+                TmpS = wxString::Format(wxT("%d"), iFirstMarkerPosition) + " " + PixelsSymbol;
 
                 break;
             }
@@ -574,19 +581,19 @@ namespace WinRuler
                 switch (eRulerUnits)
                 {
                 case ERulerUnits::ruCentimetres:
-                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + wxString(" cm");
+                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
-                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + wxString(" in");
+                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + " " + InchesSymbol;
 
                     break;
                 case ERulerUnits::ruPicas:
-                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + wxString(" pica");
+                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + " " + PicasSymbol;
 
                     break;
                 case ERulerUnits::ruPixels:
-                    TmpS = wxString::Format(wxT("%d px"), iSecondMarkerPosition);
+                    TmpS = wxString::Format(wxT("%d"), iSecondMarkerPosition) + " " + PixelsSymbol;
 
                     break;
                 }

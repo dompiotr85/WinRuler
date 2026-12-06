@@ -10,6 +10,7 @@
 
 #include <CMainFrame.h>
 #include <CLanguageManager.h>
+#include <CSettingsManager.h>
 
 namespace WinRuler
 {
@@ -50,6 +51,15 @@ namespace WinRuler
 		 *			not. If database file don't exists, it means that our application is executed for the first time.
 		 */
 		bool ApplicationExecutedForTheFirstTime();
+	private:
+		/**
+		 * Initializes the application language using the saved locale identifier.
+		 *
+		 * If the saved language is unavailable or cannot be loaded, the default application language is used.
+		 *
+		 * \return Returns true if an application language was successfully initialized, otherwise false.
+		 */
+		bool InitializeApplicationLanguage();
 	public:
 		//! Pointer to CMainFrame instance.
 		CMainFrame* m_pMainFrame = nullptr;
@@ -62,6 +72,9 @@ namespace WinRuler
 
 		//! Language manager.
 		CLanguageManager* m_pLanguageMgr = nullptr;
+
+		//! Settings manager.
+		CSettingsManager* m_pSettingsMgr = nullptr;
 	};
 } // end namespace WinRuler
 

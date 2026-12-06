@@ -9,6 +9,7 @@
 
 #include <wx/clntdata.h>
 #include <wx/wupdlock.h>
+#include <wx/msgdlg.h>
 
 namespace WinRuler
 {
@@ -32,11 +33,12 @@ namespace WinRuler
 	END_EVENT_TABLE()
 
 	COptionsDialog::COptionsDialog(
-		wxWindow* Parent, CLanguageManager& LanguageMgr, wxWindowID Id, 
+		wxWindow* Parent, CLanguageManager& LanguageMgr, CSettingsManager& SettingsMgr, wxWindowID Id,
 		const wxString& Title, const wxPoint& Pos, const wxSize& Size, long Style) :
 		wxDialog(Parent, Id, Title, Pos, Size, Style),
 		CLanguageWrapper(LanguageMgr),
 		m_LanguageMgr(LanguageMgr),
+		m_SettingsMgr(SettingsMgr),
 		m_bUseLocalizedTitle(Title.IsEmpty())
 	{
 		// Initialize class.
@@ -270,8 +272,14 @@ namespace WinRuler
 		// Update the ruler background image static text.
 		m_pBackgroundImageText->SetLabel(translate("dialog.options.ruler.background.image"));
 
-		// Update the ruler background image picker dialog message.
-		m_pBackgroundImagePicker->SetLabel(translate("dialog.options.ruler.background.image_picker"));
+		// Update the ruler background image picker button label.
+		wxButton* pBrowseButton = wxDynamicCast(m_pBackgroundImagePicker->GetPickerCtrl(), wxButton);
+		
+		if (pBrowseButton)
+		{
+			pBrowseButton->SetLabel(translate("common.button.browse"));
+			pBrowseButton->InvalidateBestSize();
+		}
 
 		// Update the scale and markers static box label.
 		m_pScaleAndMarkersStaticBox->SetLabel(translate("dialog.options.ruler.scale_and_markers.title"));
@@ -314,7 +322,6 @@ namespace WinRuler
 
 		// Update the unit of measurement choices.
 		m_pCalibrateUnitOfMeasurementTypeChoice->SetString(0, translate("common.unit.centimeters"));
-
 		m_pCalibrateUnitOfMeasurementTypeChoice->SetString(1, translate("common.unit.inches"));
 
 		// Restore the selected unit of measurement.
@@ -671,7 +678,9 @@ namespace WinRuler
 
 		// Create ruler background image picker.
 		m_pBackgroundImageText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxEmptyString);
-		m_pBackgroundImagePicker = new wxFilePickerCtrl(m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_sRulerBackgroundImagePath);
+		m_pBackgroundImagePicker = 
+			new wxFilePickerCtrl(
+				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_sRulerBackgroundImagePath, translate("dialog.options.ruler.background.image_picker"));
 
 		m_pScaleAndMarkersStaticBox = new wxStaticBox(m_pRulerPanel, wxID_ANY, wxEmptyString);
 
@@ -1037,7 +1046,7 @@ namespace WinRuler
 		// Load and prepare ruler background images.
 		if ((pMF->m_eRulerBackgroundType == ERulerBackgroundType::btImage) && (!pMF->LoadAndPrepareRulerBackgroundImage()))
 		{
-			wxLogError("Can not load ruler background image!");
+			wxLogError("%s", translate("error.ruler.background_image.load"));
 		}
 
 		// Set ruler scale colour.
@@ -1152,14 +1161,23 @@ namespace WinRuler
 			// Restore the selection of the currently active language.
 			SynchronizeLanguageChoice();
 
+#ifdef _DEBUG
 			// Report the language loading error.
 			wxLogDebug("[DLE] Unable to activate language: %s", LocaleIdentifier);
+#endif
 
-			// Display the localized language activation error message.
-			wxMessageBox(
+			// Create the localized language activation error dialog.
+			wxMessageDialog LanguageActivationErrorDialog(
+				this,
 				translate("dialog.options.general.language.load_error.message"),
 				translate("dialog.options.general.language.load_error.title"),
-				wxOK | wxICON_ERROR, this);
+				wxOK | wxICON_ERROR);
+
+			// Set the localized OK button label.
+			LanguageActivationErrorDialog.SetOKLabel(translate("common.button.ok"));
+
+			// Display the language activation error dialog.
+			LanguageActivationErrorDialog.ShowModal();
 
 			return;
 		}
@@ -1167,8 +1185,34 @@ namespace WinRuler
 		// Update the localization of the entire dialog.
 		UpdateLocalization();
 
+#ifdef _DEBUG
 		// Report the successfully activated language.
 		wxLogDebug("[DLE] Language successfully activated: %s", LocaleIdentifier);
+#endif
+
+		// Save the currently active locale identifier.
+		if (!m_SettingsMgr.saveSetting("locale_identifier", m_LanguageMgr.getCurrentLocaleIdentifier()))
+		{
+			// Create the localized language settings error dialog.
+			wxMessageDialog LanguageSettingsErrorDialog(
+				this,
+				translate("dialog.options.general.language.save_error.message"),
+				translate("dialog.options.general.language.save_error.title"),
+				wxOK | wxICON_ERROR);
+
+			// Set the localized OK button label.
+			LanguageSettingsErrorDialog.SetOKLabel(translate("common.button.ok"));
+
+			// Display the language settings error dialog.
+			LanguageSettingsErrorDialog.ShowModal();
+
+			return;
+		}
+
+#ifdef _DEBUG
+		// Report the successfully saved language preference.
+		wxLogDebug("[DLE] Active locale identifier successfully saved: %s", m_LanguageMgr.getCurrentLocaleIdentifier());
+#endif
 	}
 
 	void COptionsDialog::OnRulerTransparencyCheckBoxClicked(wxCommandEvent& Event)

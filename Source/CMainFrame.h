@@ -11,11 +11,10 @@
 #include "CNewRulerLengthDialog.h"
 #include "COptionsDialog.h"
 #include "CLanguageWrapper.h"
+#include "CSettingsManager.h"
 #include "WRUtilities.h"
 
 #include <wx/wx.h>
-#include <sqlite3.h>
-#include <map>
 
 enum HT_Pos
 {
@@ -79,8 +78,9 @@ namespace WinRuler
 		 *
 		 * \param Title			Reference to MainFrame title string.
 		 * \param LanguageMgr	Reference to the shared language manager.
+		 * \param SettingsMgr   Reference to the shared settings manager.
 		 */
-		CMainFrame(const wxString& Title, CLanguageManager& LanguageMgr);
+		CMainFrame(const wxString& Title, CLanguageManager& LanguageMgr, CSettingsManager& SettingsMgr);
 
 		/**
 		 * Default destructor.
@@ -138,33 +138,12 @@ namespace WinRuler
 		bool LoadAndPrepareRulerBackgroundImage();
 
 		/**
-		 * This method loads all settings of the application from sqlite database. If application is executed for the first time, there are no
-		 * settings in sqlite database so new table and entries will be create.
-		 * 
-		 * \param dbPath	Database file path string.
-		 * \param Settings	Reference to std::map where loaded settings will be stored at.
-		 * 
-		 * \return	Returns true if load operation was successful, false otherwise.
-		 */
-		bool LoadSettingsFromDatabase(const wxString& dbPath, std::map<wxString, wxString>& Settings);
-
-		/**
-		 * This method save all settings of the application into sqlite database.
-		 * 
-		 * \param dbPath	Database file path string.
-		 * \param Settings	Reference to std::map from which settings will be retrieved and saved in database file.
-		 * 
-		 * \return	Returns true if save operation was successful, false otherwise.
-		 */
-		bool SaveSettingsToDatabase(const wxString& dbPath, const std::map<wxString, wxString>& Settings);
-
-		/**
-		 * Loads all settings of our application.
+		 * Loads application settings using the shared settings manager and applies them to the main frame.
 		 */
 		void LoadApplicationSettings();
 
 		/**
-		 * Saves all settings of our application.
+		 * Collects the current application settings and saves them using the shared settings manager.
 		 */
 		void SaveApplicationSettings();
 
@@ -248,6 +227,9 @@ namespace WinRuler
 	private:
 		//! Non-owning reference to the shared language manager.
 		CLanguageManager& m_LanguageMgr;
+
+		//! Non-owning reference to the shared settings manager.
+		CSettingsManager& m_SettingsMgr;
 	public:
 		//! Ruler's scale position.
 		ERulerPosition m_eRulerPosition = rpTop;
