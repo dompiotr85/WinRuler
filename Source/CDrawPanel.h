@@ -31,6 +31,12 @@ namespace WinRuler
         CDrawPanel(wxFrame* pParent, const CLanguageManager& LanguageMgr);
 
         /**
+         * Updates the localization of the ruler drawing panel using the active language.
+         * Requests a repaint of the panel without modifying its current state or ruler settings.
+         */
+        void UpdateLocalization();
+
+        /**
          * Called by the system of by wxWidgets when the panel needs to be redrawn. You can also trigger this call by calling Refresh() or Update().
          * 
 		 * \param Event     The event that triggered the call.

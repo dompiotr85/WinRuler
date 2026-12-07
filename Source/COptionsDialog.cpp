@@ -3,6 +3,8 @@
  * Licensed under the MIT license.
  **/
 
+#include <stdexcept>
+
 #include "COptionsDialog.h"
 #include "CMainFrame.h"
 #include "CLanguageManager.h"
@@ -272,14 +274,8 @@ namespace WinRuler
 		// Update the ruler background image static text.
 		m_pBackgroundImageText->SetLabel(translate("dialog.options.ruler.background.image"));
 
-		// Update the ruler background image picker button label.
-		wxButton* pBrowseButton = wxDynamicCast(m_pBackgroundImagePicker->GetPickerCtrl(), wxButton);
-		
-		if (pBrowseButton)
-		{
-			pBrowseButton->SetLabel(translate("common.button.browse"));
-			pBrowseButton->InvalidateBestSize();
-		}
+		// Update the ruler background image picker localization.
+		m_pBackgroundImagePicker->UpdateLocalization();
 
 		// Update the scale and markers static box label.
 		m_pScaleAndMarkersStaticBox->SetLabel(translate("dialog.options.ruler.scale_and_markers.title"));
@@ -678,9 +674,15 @@ namespace WinRuler
 
 		// Create ruler background image picker.
 		m_pBackgroundImageText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxEmptyString);
-		m_pBackgroundImagePicker = 
-			new wxFilePickerCtrl(
-				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_sRulerBackgroundImagePath, translate("dialog.options.ruler.background.image_picker"));
+
+		m_pBackgroundImagePicker = new CFilePickerCtrl(getLanguageManager(), "common.button.browse", "dialog.options.ruler.background.image_picker");
+
+		if (!m_pBackgroundImagePicker->Create(m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_sRulerBackgroundImagePath))
+		{
+			wxDELETE(m_pBackgroundImagePicker);
+
+			throw std::runtime_error("Failed to create the localized background image picker.");
+		}
 
 		m_pScaleAndMarkersStaticBox = new wxStaticBox(m_pRulerPanel, wxID_ANY, wxEmptyString);
 
@@ -1184,6 +1186,15 @@ namespace WinRuler
 
 		// Update the localization of the entire dialog.
 		UpdateLocalization();
+
+		// Retrieve pointer to CMainFrame class.
+		CMainFrame* pMainFrame = static_cast<CMainFrame*>(this->GetParent());
+
+		// Update the localization of the main application window.
+		if (pMainFrame != nullptr)
+		{
+			pMainFrame->UpdateLocalization();
+		}
 
 #ifdef _DEBUG
 		// Report the successfully activated language.

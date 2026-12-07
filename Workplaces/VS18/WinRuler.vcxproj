@@ -246,6 +246,8 @@ echo -- All dynamic libraries (DLLs) deleted</Command>
     <ClCompile Include="..\..\Source\CAboutDialog.cpp" />
     <ClCompile Include="..\..\Source\CApplication.cpp" />
     <ClCompile Include="..\..\Source\CDrawPanel.cpp" />
+    <ClCompile Include="..\..\Source\CFilePickerButton.cpp" />
+    <ClCompile Include="..\..\Source\CFilePickerCtrl.cpp" />
     <ClCompile Include="..\..\Source\CLanguageManager.cpp" />
     <ClCompile Include="..\..\Source\CLanguageWrapper.cpp" />
     <ClCompile Include="..\..\Source\CLicenseDialog.cpp" />
@@ -261,6 +263,8 @@ echo -- All dynamic libraries (DLLs) deleted</Command>
     <ClInclude Include="..\..\Source\CAboutDialog.h" />
     <ClInclude Include="..\..\Source\CApplication.h" />
     <ClInclude Include="..\..\Source\CDrawPanel.h" />
+    <ClInclude Include="..\..\Source\CFilePickerButton.h" />
+    <ClInclude Include="..\..\Source\CFilePickerCtrl.h" />
     <ClInclude Include="..\..\Source\CLanguageManager.h" />
     <ClInclude Include="..\..\Source\CLanguageWrapper.h" />
     <ClInclude Include="..\..\Source\CLicenseDialog.h" />

@@ -8,12 +8,12 @@
 
 #include "CLanguageWrapper.h"
 #include "CSettingsManager.h"
+#include "CFilePickerCtrl.h"
 #include "WRPlatform.h"
 
 #include <wx/wx.h>
 #include <wx/notebook.h>
 #include <wx/clrpicker.h>
-#include <wx/filepicker.h>
 #include <wx/spinctrl.h>
 
 /**
@@ -341,7 +341,7 @@ namespace WinRuler
 		wxColourPickerCtrl* m_pBackgroundEndColourPicker = nullptr;
 
 		//! Background image.
-		wxFilePickerCtrl* m_pBackgroundImagePicker = nullptr;
+		CFilePickerCtrl* m_pBackgroundImagePicker = nullptr;
 
 		//! Scale and markers static box.
 		wxStaticBox* m_pScaleAndMarkersStaticBox = nullptr;

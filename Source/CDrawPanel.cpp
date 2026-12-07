@@ -35,6 +35,12 @@ namespace WinRuler
         // No code.
     }
 
+    void CDrawPanel::UpdateLocalization()
+    {
+        // Request a repaint using the active language.
+        Refresh();
+    }
+
     /**
      * Handles mouse events within the ruler's drawing panel.
      */

@@ -103,6 +103,12 @@ namespace WinRuler
 		void SetupSizers();
 
 		/**
+		 * Updates the localization of the main application window and its associated components using the active language.
+		 * This method preserves the current application state and does not recreate any window or modify application settings.
+		 */
+		void UpdateLocalization();
+
+		/**
 		 * This method should be called for proper change of ruler's position.
 		 *
 		 * \param NewPosition		New ruler's position that will be set.

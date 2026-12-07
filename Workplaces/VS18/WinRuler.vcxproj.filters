@@ -66,6 +66,12 @@
     <ClCompile Include="..\..\Source\CSettingsManager.cpp">
       <Filter>Source files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source\CFilePickerButton.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\CFilePickerCtrl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\Source\CApplication.h">
@@ -111,6 +117,12 @@
       <Filter>Header files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\CSettingsManager.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\CFilePickerButton.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\CFilePickerCtrl.h">
       <Filter>Header files</Filter>
     </ClInclude>
   </ItemGroup>

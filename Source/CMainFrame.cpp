@@ -3,6 +3,8 @@
  * Licensed under the MIT license.
  **/
 
+#include <stdexcept>
+
 #include "CMainFrame.h"
 
 #include <wx/display.h>
@@ -215,6 +217,15 @@ namespace WinRuler
 		SetAutoLayout(true);
 	}
 
+	void CMainFrame::UpdateLocalization()
+	{
+		// Update the localization of the ruler drawing panel.
+		if (m_pDrawPanel != nullptr)
+		{
+			m_pDrawPanel->UpdateLocalization();
+		}
+	}
+
 	bool CMainFrame::LoadAndPrepareRulerBackgroundImage()
 	{
 		// Verify that there is image file that can be loaded from location specified in m_sRulerBackgroundImagePath.
@@ -252,8 +263,20 @@ namespace WinRuler
 	    wxLogInfo(wxString("Options dialog requested."));
 #endif
 
-		// Create new COptionsDialog instance using the shared language and settings managers.
-		m_pOptionsDialog = new COptionsDialog(static_cast<wxFrame*>(this), m_LanguageMgr, m_SettingsMgr);
+		// Create the options dialog using the shared language and settings managers.
+		try
+		{
+			m_pOptionsDialog = new COptionsDialog(static_cast<wxFrame*>(this), m_LanguageMgr, m_SettingsMgr);
+		}
+		catch (const std::runtime_error& Error)
+		{
+			m_pOptionsDialog = nullptr;
+
+			// Report the options dialog initialization failure.
+			wxLogError("[WinRuler] %s", wxString::FromUTF8(Error.what()));
+
+			return;
+		}
 
 		// Call COptionsDialog::ShowModal() method. If wxID_OK is returned, then save new options.
 		if (m_pOptionsDialog->ShowModal() == wxID_OK)
