@@ -3,7 +3,7 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-001 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
 | Status | Approved |
@@ -23,9 +23,10 @@ The description is based on static inspection of the source repository, not a pr
 - Repository: [dompiotr85/WinRuler](https://github.com/dompiotr85/WinRuler).
 - Branch inspected: remote `develop`.
 - Application version: 0.2.1 (`Version.txt`).
-- [Source commit](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75): `8c84a762d91326d30e94154f4c2101009f81ba75`.
-- Git tree: `2237b992d61b3acff5420252229cbabe5d0b74c3`.
+- [Source commit](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc): `1b1e8237050988230fdafde4358a3833a2c927fc`.
+- Git tree: `08e729711d41898e7087aa314f2f95382aea5056`.
 - Assessment date: 2026-12-20.
+- Consistency review: compared the previous source revision with the current source revision and assessed the terminology refactoring ([efb8bcf](https://github.com/dompiotr85/WinRuler/commit/efb8bcf5cf1b47e5669c9632e64c5ae359eee2b8)). The previously approved document revision was 0.1; this revision updates the affected description and source references.
 
 Local changes not represented by this commit are outside the verified source baseline. No new build, runtime, performance or platform verification was performed for this overview.
 
@@ -179,7 +180,7 @@ wxWidgets and SQLite are maintained as Git submodules under `ThirdParty/`. The G
 
 The source contains platform detection for Windows, Unix-like systems and macOS, with Visual Studio 18 and Code::Blocks projects present. Code::Blocks defines Windows and Linux targets. Windows-specific window enumeration is conditionally compiled. Configured targets and conditional compilation are not evidence of full platform support. Supported configurations must be established by WR-PRJ-002 and WR-QAS-002.
 
-DLE localization applies to application-controlled text. Native operating-system dialogs, including the native colour selection dialog used by wxWidgets, remain subject to framework and operating-system behavior. The Extended File Picker localizes its application-controlled label and dialog message; it does not replace all native dialog text with DLE translations.
+DLE localization applies to application-controlled text. Native operating-system dialogs, including the native color selection dialog used by wxWidgets, remain subject to framework and operating-system behavior. The Extended File Picker localizes its application-controlled label and dialog message; it does not replace all native dialog text with DLE translations.
 
 ## 9. Architectural characteristics and constraints
 
@@ -215,11 +216,11 @@ The following planned documents elaborate the architecture without duplicating t
 
 The source baseline is the authoritative reference for this approved document. Principal evidence is provided by:
 
-- [Application sources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Source): `main.cpp`, component headers and implementations listed in Section 4.
-- [Language packages](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Languages) and [resources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Resources).
-- [Dependency configuration](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/.gitmodules) and the pinned Git submodule entries.
-- [Build projects](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Workplaces): Visual Studio 18 and Code::Blocks.
-- [Application version](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Version.txt).
+- [Application sources](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc/Source): `main.cpp`, component headers and implementations listed in Section 4.
+- [Language packages](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc/Languages) and [resources](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc/Resources).
+- [Dependency configuration](https://github.com/dompiotr85/WinRuler/blob/1b1e8237050988230fdafde4358a3833a2c927fc/.gitmodules) and the pinned Git submodule entries.
+- [Build projects](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc/Workplaces): Visual Studio 18 and Code::Blocks.
+- [Application version](https://github.com/dompiotr85/WinRuler/blob/1b1e8237050988230fdafde4358a3833a2c927fc/Version.txt).
 
 This document addresses DGR-001 (Software Architecture Overview) and DGR-004 (Component Dependency Model). Documentary coverage is maintained separately in WR-MET-002 and is updated when repository coverage is verified.
 

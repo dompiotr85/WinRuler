@@ -33,11 +33,14 @@ This index follows the approved Documentation Classification Model. Each registe
 The availability column is a navigation snapshot derived from the document register, not an independent lifecycle record:
 
 - **Approved; publication pending:** content has been accepted. The relative link points to its approved target location and becomes usable once the corresponding file has been placed there. Repository publication has not yet been verified.
+- **Published; verified on develop:** the approved document revision was verified at its repository path on the remote development branch. This does not imply publication in a binary release.
 - **Approved; local commit reported:** the project owner confirms a local commit; remote publication has not been verified.
 - **Draft; review pending:** a substantive draft is being prepared for owner review and is not yet approved guidance.
 - **Planned target revision:** the target document is not ready to be presented as current guidance. The title is listed without an active link. A legacy file or policy may already exist.
 - **This document (approved; publication pending):** the accepted index awaiting verified placement in the repository.
 - **Existing policy; approved:** the retained policy exists in the repository and has been accepted by the project owner.
+
+The DCR on 2026-12-20 verified approved content at remote develop commit `1b1e8237050988230fdafde4358a3833a2c927fc`. For WR-ARC-001 through WR-ARC-004, revision 0.1 was verified in that commit, while the accepted 0.2 revisions await publication.
 
 Do not use a planned item as a source of instructions or assume that a configured feature, build, platform or release has been verified simply because its documentation is listed.
 
@@ -54,12 +57,12 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-ARC-001 | [Software Architecture Overview](Architecture/software-architecture-overview.md) | Approved; local commit reported |
-| WR-ARC-002 | [Application Core Architecture](Architecture/application-core-architecture.md) | Approved; local commit reported |
-| WR-ARC-003 | [DLE Architecture](Architecture/dle-architecture.md) | Approved; local commit reported |
-| WR-ARC-004 | [SPE Architecture](Architecture/spe-architecture.md) | Approved; local commit reported |
-| WR-ARC-005 | [DLE and SPE Integration Architecture](Architecture/dle-spe-integration.md) | Approved; local commit reported |
-| WR-ARC-006 | [GUI Architecture](Architecture/gui-architecture.md) | Approved; local commit reported |
+| WR-ARC-001 | [Software Architecture Overview](Architecture/software-architecture-overview.md) | Approved; publication pending |
+| WR-ARC-002 | [Application Core Architecture](Architecture/application-core-architecture.md) | Approved; publication pending |
+| WR-ARC-003 | [DLE Architecture](Architecture/dle-architecture.md) | Approved; publication pending |
+| WR-ARC-004 | [SPE Architecture](Architecture/spe-architecture.md) | Approved; publication pending |
+| WR-ARC-005 | [DLE and SPE Integration Architecture](Architecture/dle-spe-integration.md) | Published; verified on develop |
+| WR-ARC-006 | [GUI Architecture](Architecture/gui-architecture.md) | Published; verified on develop |
 
 ### Technical Documentation (TEC)
 
@@ -68,8 +71,8 @@ Do not use a planned item as a source of instructions or assume that a configure
 | WR-TEC-001 | Application Core Technical Specification | Planned target revision |
 | WR-TEC-002 | Application Resources Specification | Planned target revision |
 | WR-TEC-003 | DLE Technical Specification | Planned target revision |
-| WR-TEC-004 | [Language Database Specification](Technical/language-database-specification.md) | Approved; publication pending |
-| WR-TEC-005 | Translation Key Registry | Planned target revision |
+| WR-TEC-004 | [Language Database Specification](Technical/language-database-specification.md) | Published; verified on develop |
+| WR-TEC-005 | [Translation Key Registry](Technical/translation-key-registry.md) | Approved; publication pending |
 | WR-TEC-006 | SPE Technical Specification | Planned target revision |
 | WR-TEC-007 | Settings Database Specification and Key Registry | Planned target revision |
 | WR-TEC-008 | Ruler Technical Specification | Planned target revision |
@@ -113,7 +116,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 | Document ID | Document | Availability |
 |---|---|---|
 | WR-GOV-001 | Contribution and Branch Workflow | Planned target revision |
-| WR-GOV-002 | [Documentation Standards and Governance](Governance/documentation-standard.md) | Approved; publication pending |
+| WR-GOV-002 | [Documentation Standards and Governance](Governance/documentation-standard.md) | Published; verified on develop |
 | WR-GOV-003 | [Code of Conduct](../CODE_OF_CONDUCT.md) | Existing policy; approved |
 | WR-GOV-004 | [Security Reporting Policy](../SECURITY.md) | Existing policy; approved |
 | WR-GOV-005 | [Project License](../LICENSE) | Existing policy; approved |

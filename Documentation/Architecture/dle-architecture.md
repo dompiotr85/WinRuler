@@ -3,7 +3,7 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-003 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
 | Status | Approved |
@@ -23,9 +23,10 @@ Detailed SQLite schemas, translation keys, API contracts, validation rules and d
 ### Source baseline
 
 - Repository: [dompiotr85/WinRuler](https://github.com/dompiotr85/WinRuler).
-- Source revision: remote `develop` commit `8c84a762d91326d30e94154f4c2101009f81ba75`, Git tree `2237b992d61b3acff5420252229cbabe5d0b74c3`.
+- Source revision: remote `develop` commit `1b1e8237050988230fdafde4358a3833a2c927fc`, Git tree `08e729711d41898e7087aa314f2f95382aea5056`.
 - Application version: 0.2.1.
 - Assessment date: 2026-12-20.
+- Consistency review: compared the previous source revision with the current source revision and assessed the terminology refactoring ([efb8bcf](https://github.com/dompiotr85/WinRuler/commit/efb8bcf5cf1b47e5669c9632e64c5ae359eee2b8)). The previously approved document revision was 0.1; this revision updates the affected description and source references.
 - Method: static inspection of source at the pinned revision and previously established repository resource inventory. No local repository inspection, package database revalidation, build or runtime testing was performed for this document.
 
 ## 2. Architectural role and boundaries
@@ -205,7 +206,7 @@ DLE consumers obtain text through the shared manager but remain responsible for 
 
 Other modal dialogs are constructed with the currently active language rather than being maintained by a global refresh registry. The DLE does not guarantee that any arbitrary existing control is automatically updated.
 
-The extended file picker localizes application-controlled aspects of the picker. Native file dialog internals and the native wxWidgets colour picker dialog are not wholly controlled by DLE; their operating-system or framework-provided text follows the corresponding native behavior.
+The extended file picker localizes application-controlled aspects of the picker. Native file dialog internals and the native wxWidgets color picker dialog are not wholly controlled by DLE; their operating-system or framework-provided text follows the corresponding native behavior.
 
 The custom picker is a GUI consumer and extension, not a new localization engine. Additional GUI structure and refresh details belong to WR-ARC-006 and WR-TEC-009/010.
 
@@ -280,9 +281,9 @@ Pending documents are identified by their stable IDs. Their paths and lifecycle 
 
 Principal source evidence at the pinned revision:
 
-- [CLanguageManager](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CLanguageManager.cpp) and [CLanguageManager.h](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CLanguageManager.h).
-- [CLanguageWrapper](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CLanguageWrapper.cpp) and [CLanguageWrapper.h](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CLanguageWrapper.h).
-- [Application and GUI sources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Source): `CApplication.cpp`, `CMainFrame.cpp`, `CDrawPanel.cpp`, `COptionsDialog.cpp`, `CAboutDialog.cpp`, `CLicenseDialog.cpp`, `CNewRulerLengthDialog.cpp`, `CFilePickerCtrl.cpp`, `CFilePickerButton.cpp`.
-- [Language packages](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Languages).
+- [CLanguageManager](https://github.com/dompiotr85/WinRuler/blob/1b1e8237050988230fdafde4358a3833a2c927fc/Source/CLanguageManager.cpp) and [CLanguageManager.h](https://github.com/dompiotr85/WinRuler/blob/1b1e8237050988230fdafde4358a3833a2c927fc/Source/CLanguageManager.h).
+- [CLanguageWrapper](https://github.com/dompiotr85/WinRuler/blob/1b1e8237050988230fdafde4358a3833a2c927fc/Source/CLanguageWrapper.cpp) and [CLanguageWrapper.h](https://github.com/dompiotr85/WinRuler/blob/1b1e8237050988230fdafde4358a3833a2c927fc/Source/CLanguageWrapper.h).
+- [Application and GUI sources](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc/Source): `CApplication.cpp`, `CMainFrame.cpp`, `CDrawPanel.cpp`, `COptionsDialog.cpp`, `CAboutDialog.cpp`, `CLicenseDialog.cpp`, `CNewRulerLengthDialog.cpp`, `CFilePickerCtrl.cpp`, `CFilePickerButton.cpp`.
+- [Language packages](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc/Languages).
 
 This document addresses DGR-015 (DLE Architecture). The gap register records verified documentary coverage separately from the document lifecycle. Review this document when language package boundaries, manager responsibilities, ownership, activation or fallback architecture, or consumer refresh coordination changes.

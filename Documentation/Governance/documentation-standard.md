@@ -7,7 +7,7 @@
 | Category | GOV — Project Governance Documentation |
 | Target audiences | ARC, DEV, CON, MNT |
 | Priority | P1 — High |
-| Status | Approved |
+| Status | Published |
 | Distribution targets | source-code |
 | Primary documentation requirement | DGR-078 |
 | Last updated | 2026-12-20 |

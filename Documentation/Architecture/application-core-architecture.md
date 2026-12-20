@@ -3,7 +3,7 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-002 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT, QAE |
 | Status | Approved |
@@ -23,9 +23,10 @@ The document does not reproduce class API references, database contracts, conver
 ### Source baseline
 
 - Repository: [dompiotr85/WinRuler](https://github.com/dompiotr85/WinRuler).
-- Source revision: remote `develop` commit `8c84a762d91326d30e94154f4c2101009f81ba75`, Git tree `2237b992d61b3acff5420252229cbabe5d0b74c3`.
+- Source revision: remote `develop` commit `1b1e8237050988230fdafde4358a3833a2c927fc`, Git tree `08e729711d41898e7087aa314f2f95382aea5056`.
 - Application version: 0.2.1.
 - Assessment date: 2026-12-20.
+- Consistency review: compared the previous source revision with the current source revision and assessed the terminology refactoring ([efb8bcf](https://github.com/dompiotr85/WinRuler/commit/efb8bcf5cf1b47e5669c9632e64c5ae359eee2b8)). The previously approved document revision was 0.1; this revision updates the affected description and source references.
 - Method: static review of source files at the pinned revision. No local repository inspection, build or runtime testing was performed for this document.
 
 ## 2. Architectural responsibilities
@@ -99,7 +100,7 @@ The application lifecycle begins with wxWidgets invoking `CApplication::OnInit`.
 5. Attempt to activate the saved locale, or the default locale when appropriate.
 6. Load the application icon.
 7. Construct the main frame and its drawing panel; load and apply ruler settings.
-8. Set client dimensions for the restored ruler orientation and length; centre the frame when the initial database-presence check indicated first execution.
+8. Set client dimensions for the restored ruler orientation and length; center the frame when the initial database-presence check indicated first execution.
 9. Assign the icon and show the main frame; successful initialization returns control to the framework.
 
 ```mermaid
@@ -206,7 +207,7 @@ The sequence is an architectural example of a particular implemented command pat
 | Application-wide resources and manager references | `CApplication` | Application lifetime; allocated resources released at termination. |
 | Ruler configuration and appearance | `CMainFrame` | In-memory values initialized from defaults and selectively hydrated through the SPE; supported preferences are serialized at explicit save points. |
 | Window position and geometry | `CMainFrame` / framework window | Live GUI state; window position, ruler length and orientation are among stored settings. |
-| Marker positions, drag state and border interaction | Main frame and drawing panel | Runtime interaction state; marker positions are not included in the grouped settings save, although marker colours are. |
+| Marker positions, drag state and border interaction | Main frame and drawing panel | Runtime interaction state; marker positions are not included in the grouped settings save, although marker colors are. |
 | Prepared background bitmaps | `CMainFrame` | In-memory graphical resources derived from the selected background image; settings persist path and appearance configuration rather than the bitmaps. |
 | Display calibration | Global `g_vPixelPerInch` vector | Initialized from enumerated displays; loaded and saved calibration currently targets entry zero, which is also directly modified by the calibration dialog. |
 | Active locale and translation caches | DLE | Runtime language state; selected locale preference is stored through SPE, not the translation cache itself. |
@@ -274,7 +275,7 @@ Pending documents are identified by their stable IDs; their target locations and
 
 Principal source evidence at the pinned revision:
 
-- [Application sources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Source): `main.cpp`, `CApplication.h/.cpp`, `CMainFrame.h/.cpp`, `CDrawPanel.h/.cpp`, `COptionsDialog.h/.cpp`, `CNewRulerLengthDialog.cpp`, `WRUtilities.h/.cpp`, `WRPlatform.h`, `CSettingsManager.cpp` and `CLanguageManager.cpp`.
+- [Application sources](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc/Source): `main.cpp`, `CApplication.h/.cpp`, `CMainFrame.h/.cpp`, `CDrawPanel.h/.cpp`, `COptionsDialog.h/.cpp`, `CNewRulerLengthDialog.cpp`, `WRUtilities.h/.cpp`, `WRPlatform.h`, `CSettingsManager.cpp` and `CLanguageManager.cpp`.
 
 ### Primary gap traceability
 

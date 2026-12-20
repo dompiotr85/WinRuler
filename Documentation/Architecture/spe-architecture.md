@@ -3,7 +3,7 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-004 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
 | Status | Approved |
@@ -23,9 +23,10 @@ The normative settings schema, key registry, serialization details, public API c
 ### Source baseline
 
 - Repository: [dompiotr85/WinRuler](https://github.com/dompiotr85/WinRuler).
-- Source revision: remote `develop` commit `8c84a762d91326d30e94154f4c2101009f81ba75`, Git tree `2237b992d61b3acff5420252229cbabe5d0b74c3`.
+- Source revision: remote `develop` commit `1b1e8237050988230fdafde4358a3833a2c927fc`, Git tree `08e729711d41898e7087aa314f2f95382aea5056`.
 - Application version: 0.2.1.
 - Assessment date: 2026-12-20.
+- Consistency review: compared the previous source revision with the current source revision and assessed the terminology refactoring ([efb8bcf](https://github.com/dompiotr85/WinRuler/commit/efb8bcf5cf1b47e5669c9632e64c5ae359eee2b8)). The previously approved document revision was 0.1; this revision updates the affected description and source references.
 - Method: static inspection of source at the pinned revision. No local repository inspection, live settings database access, build or runtime testing was performed for this document.
 
 ## 2. Architectural role and responsibilities
@@ -93,12 +94,22 @@ The database is an application-local key/value store. The implemented settings t
 
 No general schema migration engine, typed settings registry inside the manager, encryption layer, remote synchronization, per-user configuration directory selection or independent backup/recovery service is shown in this implementation. The current working-directory location is an architectural constraint rather than an approved release package contract.
 
+### Settings data contract compatibility
+
+The American English terminology refactoring changes six color-related settings identifiers owned by the main frame. It does not change the SQLite table structure, the settings manager's operations, the stored value representation, or the separately persisted locale identifier. This is a breaking change to the logical settings data contract, not a physical database schema migration.
+
+The current main frame recognizes the new identifiers only. No alias resolution or automatic migration of the six legacy identifiers is implemented. When loading an older settings database, those legacy entries do not populate the corresponding live color settings; their initialized default values remain unless the new identifiers are present. Other recognized settings can still be applied. Grouped saves insert or replace the current keys and do not remove omitted legacy entries, so retaining an older database can result in both old and new identifiers coexisting.
+
+The refactoring commit declares existing settings databases incompatible with the revised key naming and specifies a supported reset approach: close WinRuler, back up the existing database, remove the original from the active settings path and restart with a newly generated database. This reset discards the active saved preferences, including preferences whose identifiers did not change. It is an owner-directed compatibility procedure, not an automatic reset or migration performed by SPE.
+
+The complete current key registry and legacy-to-current mappings belong to WR-TEC-007; the detailed backup, reset and recovery procedure belongs to WR-OPS-002. Compatibility implications should also be reflected in the release notes. The above behavior is established by static source inspection, not by executing a migration or testing an existing live settings database.
+
 ### Durable and transient state
 
 | State group | Architectural boundary |
 |---|---|
 | Ruler geometry and orientation | Main frame maps selected live configuration to persistent settings. |
-| Measurement units, appearance, transparency, marker colours and background path | Main frame serializes supported values for grouped persistence. |
+| Measurement units, appearance, transparency, marker colors and background path | Main frame serializes supported values for grouped persistence. |
 | Display calibration | Shared PPI state is initialized from display information; persisted calibration in the inspected implementation targets vector entry zero. |
 | Window position and snapping preferences | Main frame collects selected live window and interaction-related settings. |
 | Selected locale preference | Individual SPE setting; initially read by Application Core and updated by the Options language-selection path. |
@@ -286,7 +297,7 @@ Pending references are identified by stable IDs; their paths and lifecycle state
 
 Principal source evidence at the pinned revision:
 
-- [CSettingsManager.h](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CSettingsManager.h) and [CSettingsManager.cpp](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CSettingsManager.cpp).
-- [Application and GUI sources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Source): `CApplication.cpp`, `CMainFrame.cpp/.h`, `COptionsDialog.cpp`, `CDrawPanel.cpp`, `CNewRulerLengthDialog.cpp`, `WRUtilities.cpp`.
+- [CSettingsManager.h](https://github.com/dompiotr85/WinRuler/blob/1b1e8237050988230fdafde4358a3833a2c927fc/Source/CSettingsManager.h) and [CSettingsManager.cpp](https://github.com/dompiotr85/WinRuler/blob/1b1e8237050988230fdafde4358a3833a2c927fc/Source/CSettingsManager.cpp).
+- [Application and GUI sources](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc/Source): `CApplication.cpp`, `CMainFrame.cpp/.h`, `COptionsDialog.cpp`, `CDrawPanel.cpp`, `CNewRulerLengthDialog.cpp`, `WRUtilities.cpp`.
 
 This document addresses DGR-027 (SPE Architecture). Coverage is maintained in WR-MET-002 independently of this document's lifecycle. Review this document when the settings manager's responsibilities, storage or transaction boundaries, resource ownership, operation contracts or application persistence coordination changes.

@@ -10,7 +10,16 @@
 # Planned includes retained or migrated files awaiting review of the target
 # revision; it does not assert that existing repository content is absent.
 # Approved reflects explicit project owner acceptance, not publication.
-# Newly authored target revisions are not yet verified as published.
+# Published indicates that the approved content was verified at its authorized
+# repository path. The lifecycle metadata itself may be committed afterward.
+# DCR-07 (2026-12-20): publication verified at remote develop commit
+# 1b1e8237050988230fdafde4358a3833a2c927fc for WR-GOV-002 (0.3),
+# WR-ARC-005 and WR-ARC-006 (0.1), and WR-TEC-004 (0.1).
+# The preceding 0.1 revisions of WR-ARC-001 through WR-ARC-004 were also
+# verified there; their newly approved 0.2 revisions are not yet published.
+# WR-TEC-005 (0.1) is approved after correction but not yet published.
+# Unchanged source baselines record the actual earlier assessment revision;
+# DCR confirmed their continued consistency with the later remote revision.
 # Existing retained policies may already be present in the repository.
 # The already approved WR-MET-002 is assigned initial document revision 0.1.
 # Project owner identifies the approving role, not a separate reviewer.
@@ -29,7 +38,7 @@ documents:
       - DEV
       - CON
       - MNT
-    status: Approved
+    status: Published
     priority: P1
     document_version: '0.3'
     owner: Project owner
@@ -57,7 +66,7 @@ documents:
     reviewer: Project owner
     last_updated: '2026-12-20'
     last_reviewed: '2026-12-20'
-    source_baseline: Git commit 8c84a762d91326d30e94154f4c2101009f81ba75 (remote develop); tree 2237b992d61b3acff5420252229cbabe5d0b74c3
+    source_baseline: Initial Git commit 8c84a762d91326d30e94154f4c2101009f81ba75; DCR coverage verification at 1b1e8237050988230fdafde4358a3833a2c927fc (remote develop)
     distribution_targets:
       - source-code
     primary_gap_ids: []
@@ -166,12 +175,12 @@ documents:
       - MNT
     status: Approved
     priority: P1
-    document_version: '0.1'
+    document_version: '0.2'
     owner: Project owner
     reviewer: Project owner
     last_updated: '2026-12-20'
     last_reviewed: '2026-12-20'
-    source_baseline: Git commit 8c84a762d91326d30e94154f4c2101009f81ba75 (remote develop); tree 2237b992d61b3acff5420252229cbabe5d0b74c3
+    source_baseline: Git commit 1b1e8237050988230fdafde4358a3833a2c927fc (remote develop); tree 08e729711d41898e7087aa314f2f95382aea5056
     distribution_targets:
       - source-code
     primary_gap_ids:
@@ -189,12 +198,12 @@ documents:
       - QAE
     status: Approved
     priority: P1
-    document_version: '0.1'
+    document_version: '0.2'
     owner: Project owner
     reviewer: Project owner
     last_updated: '2026-12-20'
     last_reviewed: '2026-12-20'
-    source_baseline: Git commit 8c84a762d91326d30e94154f4c2101009f81ba75 (remote develop); tree 2237b992d61b3acff5420252229cbabe5d0b74c3
+    source_baseline: Git commit 1b1e8237050988230fdafde4358a3833a2c927fc (remote develop); tree 08e729711d41898e7087aa314f2f95382aea5056
     distribution_targets:
       - source-code
     primary_gap_ids:
@@ -214,12 +223,12 @@ documents:
       - MNT
     status: Approved
     priority: P1
-    document_version: '0.1'
+    document_version: '0.2'
     owner: Project owner
     reviewer: Project owner
     last_updated: '2026-12-20'
     last_reviewed: '2026-12-20'
-    source_baseline: Git commit 8c84a762d91326d30e94154f4c2101009f81ba75 (remote develop); tree 2237b992d61b3acff5420252229cbabe5d0b74c3
+    source_baseline: Git commit 1b1e8237050988230fdafde4358a3833a2c927fc (remote develop); tree 08e729711d41898e7087aa314f2f95382aea5056
     distribution_targets:
       - source-code
     primary_gap_ids:
@@ -235,12 +244,12 @@ documents:
       - MNT
     status: Approved
     priority: P1
-    document_version: '0.1'
+    document_version: '0.2'
     owner: Project owner
     reviewer: Project owner
     last_updated: '2026-12-20'
     last_reviewed: '2026-12-20'
-    source_baseline: Git commit 8c84a762d91326d30e94154f4c2101009f81ba75 (remote develop); tree 2237b992d61b3acff5420252229cbabe5d0b74c3
+    source_baseline: Git commit 1b1e8237050988230fdafde4358a3833a2c927fc (remote develop); tree 08e729711d41898e7087aa314f2f95382aea5056
     distribution_targets:
       - source-code
     primary_gap_ids:
@@ -254,7 +263,7 @@ documents:
       - ARC
       - DEV
       - MNT
-    status: Approved
+    status: Published
     priority: P1
     document_version: '0.1'
     owner: Project owner
@@ -276,7 +285,7 @@ documents:
       - DEV
       - MNT
       - QAE
-    status: Approved
+    status: Published
     priority: P1
     document_version: '0.1'
     owner: Project owner
@@ -303,7 +312,7 @@ documents:
       - QAE
       - CON
       - MNT
-    status: Approved
+    status: Published
     priority: P1
     document_version: '0.1'
     owner: Project owner
@@ -324,14 +333,14 @@ documents:
       - DEV
       - CON
       - QAE
-    status: Planned
+    status: Approved
     priority: P1
-    document_version: null
-    owner: null
-    reviewer: null
-    last_updated: null
-    last_reviewed: null
-    source_baseline: null
+    document_version: '0.1'
+    owner: Project owner
+    reviewer: Project owner
+    last_updated: '2026-12-20'
+    last_reviewed: '2026-12-20'
+    source_baseline: Git commit 1b1e8237050988230fdafde4358a3833a2c927fc (remote develop); tree 08e729711d41898e7087aa314f2f95382aea5056
     distribution_targets:
       - source-code
     primary_gap_ids:

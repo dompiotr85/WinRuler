@@ -6,7 +6,7 @@
 | Document version | 0.1 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT, QAE |
-| Status | Approved |
+| Status | Published |
 | Priority | P1 |
 | Distribution targets | source-code |
 | Last updated | 2026-12-20 |
