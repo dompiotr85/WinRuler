@@ -6,10 +6,11 @@
 | Document version | 0.1 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
-| Status | Draft |
+| Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
 | Last updated | 2026-12-20 |
+| Last reviewed | 2026-12-20 |
 
 ## 1. Purpose and scope
 
@@ -288,4 +289,4 @@ Principal source evidence at the pinned revision:
 - [CSettingsManager.h](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CSettingsManager.h) and [CSettingsManager.cpp](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CSettingsManager.cpp).
 - [Application and GUI sources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Source): `CApplication.cpp`, `CMainFrame.cpp/.h`, `COptionsDialog.cpp`, `CDrawPanel.cpp`, `CNewRulerLengthDialog.cpp`, `WRUtilities.cpp`.
 
-This document addresses DGR-027 (SPE Architecture). Coverage is maintained in WR-MET-002 independently of this draft's lifecycle. Review this document when the settings manager's responsibilities, storage or transaction boundaries, resource ownership, operation contracts or application persistence coordination changes.
+This document addresses DGR-027 (SPE Architecture). Coverage is maintained in WR-MET-002 independently of this document's lifecycle. Review this document when the settings manager's responsibilities, storage or transaction boundaries, resource ownership, operation contracts or application persistence coordination changes.
