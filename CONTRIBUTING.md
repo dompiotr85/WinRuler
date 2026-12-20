@@ -1,166 +1,127 @@
-<!-- omit in toc -->
-
 # Contributing to WinRuler
 
-First off, thanks for taking the time to contribute! ❤️
+| Property | Value |
+|---|---|
+| Document ID | WR-GOV-001 |
+| Document title | Contribution and Branch Workflow |
+| Document version | 0.1 |
+| Category | GOV — Project Governance Documentation |
+| Target audiences | DEV, CON, MNT |
+| Status | Approved |
+| Priority | P1 — High |
+| Distribution targets | source-code |
+| Last updated | 2026-12-20 |
+| Last reviewed | 2026-12-20 |
 
-All types of contributions are encouraged and valued. See the [Table of Contents](#table-of-contents) for different ways to help and details about how this project handles them.
+## 1. Purpose and Scope
 
-Please make sure to read the relevant section before making your contribution. It will make it a lot easier for us maintainers and smooth out the experience
+WinRuler welcomes bug reports, enhancement suggestions, code changes and documentation improvements. This guide describes how to prepare contributions and how the project manages development and release changes. Contributions are subject to maintainer review; submission does not guarantee acceptance or a delivery date.
 
-for all involved. The community looks forward to your contributions. 🎉
+## 2. Conduct, Licensing, and Security
 
-And if you like the project, but just don't have time to contribute, that's fine. There are other easy ways to suport the project and show your appreciation,
+Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report unacceptable conduct using the contact specified there.
 
-which we would also be very happy about:
+Contribute content you have authored and for which you hold the necessary rights, and agree that it may be distributed under the [project license](LICENSE). Discuss third-party material with the maintainer before incorporating it; preserve applicable notices and do not assume that public availability grants redistribution rights.
 
-* Star the project
-* Tweet about it
-* Refer this project in your project's readme
-* Mention the project at local meetups and tell your friends/colleagues
+Report vulnerabilities privately according to the [Security Reporting Policy](SECURITY.md). Do not publish sensitive information in issues, pull requests, screenshots or logs. The security policy is authoritative for reporting channels.
 
-<!-- omit in toc -->
+## 3. Questions and Issue Reporting
 
-## Table of Contents
+Consult the [documentation index](Documentation/README.md) and search [existing issues](https://github.com/dompiotr85/WinRuler/issues) before opening a new issue. If a relevant issue exists, add useful context there. Otherwise, use the appropriate available [issue template](https://github.com/dompiotr85/WinRuler/issues/new/choose).
 
-* [Code of Conduct](#code-of-conduct)
-* [I Have a Question](#i-have-a-question)
-* [I Want To Contribute](#i-want-to-contribute)
-* [Reporting Bugs](#reporting-bugs)
-* [Suggesting Enhancements](#suggesting-enhancements)
-* [Your First Code Contribution](#your-first-code-contribution)
-* [Improving The Documentation](#improving-the-documentation)
-* [Styleguides](#styleguides)
-* [Commit Messages](#commit-messages)
-* [Join The Project Team](#join-the-project-team)
+For bug reports, provide:
 
-## Code of Conduct
+- WinRuler version or source revision, operating system version and architecture.
+- Expected and actual behavior, reproducible steps and relevant settings.
+- Relevant compiler, SDK, wxWidgets or SQLite versions for build-related issues.
+- Sanitized diagnostic output, screenshots or a minimal reproduction when useful.
+- Whether the issue also occurs in other tested versions; distinguish tested results from assumptions.
 
-This project and everyone participating in it is governed by the [WinRuler Code of Conduct](https://github.com/dompiotr85/WinRuler/blob/main/CODE_OF_CONDUCT.md).
-By participating, you are expected to uphold this code. Please report unacceptable behawior to [piotr.domanski@podlode.pl](mailto:piotr.domanski@podlode.pl).
+Check the latest applicable release or development revision where practical. Do not assign severity or claim a confirmed defect without evidence. Maintainers determine issue classification and may request additional reproduction details. The guide does not establish mandatory labels or response-time guarantees.
 
-## I Have a Question
+## 4. Enhancement Suggestions
 
-If you want to ask a question, we assume that you have read the available [Documentation](https://github.com/dompiotr85/WinRuler/tree/main/Documentation).
+Search for existing proposals and check whether the feature already exists. Describe the current behavior, the proposed behavior, its intended users and practical benefit. Include alternatives and relevant constraints where known. Screenshots or mockups may help explain GUI proposals. Discuss substantial changes before investing in implementation. Acceptance remains a maintainer decision.
 
-Before you ask a question, it is best to search for existing [Issues](https://github.com/dompiotr85/WinRuler/issues) that might help you. In case you have
-found a suitable issue and still need clarification, you can write your question in this issue. It is also advisable to search the internet for answers first.
+## 5. Repository Organization and Branch Policy
 
-If you then still feel the need to ask a question and need clarification, we recommend the following:
+The repository is [dompiotr85/WinRuler](https://github.com/dompiotr85/WinRuler).
 
-* Open an [Issue](https://github.com/dompiotr85/WinRuler/issues/new).
-* Provide as much context as you can about what you're running into.
-* Provide project and platform versions (nodejs, npm, etc), depending on what seems relevant.
+| Branch | Role |
+|---|---|
+| `main` | Release branch; contains the source and documentation appropriate to releases. |
+| `develop` | Active development branch; integration target for ongoing implementation and documentation work. |
 
-We will then take care of the issue as soon as possible.
+Do not treat `main` as the routine target for development contributions. Both branches retain complete documentation appropriate to their revisions; binary distribution selection is a separate concern governed by the documentation standard.
 
-## I Want To Contribute
+Temporary topic branches or forks may be useful for isolated contributions. This is a suggested technique, not a mandatory branch taxonomy. No feature, hotfix or release branch naming convention is established by this guide.
 
-### Legal Notice <!-- omit in toc -->
+## 6. Preparing a Code Contribution
 
-When contributing to this project, you must agree that you have authored 100% of the content, that you have the necessary rights to the content and that the
-content you contribute may be provided under the project license.
+For external contributions, a typical workflow is to fork the repository, clone the fork and base the work on `develop`. Contributors with authorized repository access may work according to the maintainer's instructions. Review the current source, build instructions and applicable documentation before editing.
 
-### Reporting Bugs
+Keep changes focused. Follow the [Coding Style Guide](Documentation/Development/coding-style.md), including context-based method naming, American English and the established formatting rules. Preserve external API names and locale-specific translations. Avoid unrelated refactoring, generated build outputs, credentials and machine-specific configuration.
 
-<!-- omit in toc -->
+Build and test the affected configurations where practical. Report what was tested and what remains unverified. Consult the current dependency build instructions and development documentation through the index as they become available. Respect the repository's existing submodule configuration; do not silently replace dependency revisions.
 
-#### Before Submitting a Bug Report
+## 7. Commit Message Guidelines
 
-A good bug report shouldn't leave others needing to chase you up for more information. Therefore, we ask you to investigate carefully, collect information
-and describe the issue in detail in your report. Please complete the following steps in advance to help us fix any potential bug as fast as possible.
+WinRuler follows **One Logical Change — One Commit**. Group related changes into a coherent commit; separate unrelated changes. Review selected files before committing and inspect the resulting local commit.
 
-* Make sure that you are using the latest version.
-* Determine if your bug is really a bug and not an error on your side e.g. using incompatible environment components/versions (Make sure that you have read
-the [documentation](https://github.com/dompiotr85/WinRuler/tree/main/Documentation). If you are looking for support, you might want to check
-[this section](#i-have-a-question)).
-* To see if other users have experienced (and potentially already solved) the same issue you are having, check if there is not already a bug report existing
-for your bug or error in the [bug tracker](https://github.com/dompiotr85/WinRuler/issues?q=label:bug).
-* Also make sure to search the internet (including Stack Overflow) to see if users outside of the GitHub community have discussed the issue.
-* Collect information about the bug:
-* Stack trace (Traceback)
-* OS, Platform and Version (Windows, Linux, macOS, x86, x64, ARM)
-* Version of the interpreter, compiler, SDK, runtime environment, package manager, depending on what seems relevant.
-* Possibly your input and the output
-* Can you reliably reproduce the issue? And can you also reproduce it with older versions?
+Write clear English commit messages. Use a concise descriptive subject and add a body when it helps explain scope, rationale or verification. Do not use internal documentation, architecture decision or test-suite identifiers as the subject or rely on them to explain the change. Examples:
 
-<!-- omit in toc -->
+```text
+Fix centimeter-to-pixel conversion precision
 
-#### How Do I Submit a Good Bug Report?
+Update coding style guide and naming conventions
+```
 
-You must never report security related issues, vulnerabilities or bugs including sensitive information to the issue tracker, or elsewhere in public.
-Instead sensitive bugs must be sent by email to [piotr.domanski@podlode.pl](mailto:piotr.domanski@podlode.pl).
+These are examples, not a mandatory prefix or Conventional Commits scheme. Sign-off has been used in the project owner's documented workflow; this guide does not establish a new mandatory DCO or cryptographic signing policy.
 
-We use GitHub issues to track bugs and errors. If you run into an issue with the project:
+## 8. Documentation Contributions
 
-* Open an [Issue](https://github.com/dompiotr85/WinRuler/issues/new). (Since we can't be sure at this point whether it is a bug or not, we ask you
-not to talk about a bug yet and not to label the issue.)
-* Explain the behavior you would expect and the actual behavior.
-* Please provide as much context as possible and describe the *reproduction steps* that someone else can follow to recreate the issue on their own.
-This usually includes your code. For good bug reports you should isolate the problem and create a reduced test case.
-* Provide the information you collected in the previous section.
+Follow [Documentation Standards and Governance](Documentation/Governance/documentation-standard.md) for classification, identification, lifecycle, metadata, coverage and distribution. The documentation standard is authoritative for detailed documentation rules.
 
-Once it's filed:
+Work on `develop`. Prepare a draft, obtain project-owner approval, and commit the approved logical change with affected document register, gap register and documentation index updates. Do not mark coverage Full without supporting evidence or mark a document Published before verifying publication. Do not modify retained policies solely to create a commit.
 
-* The project team will label the issue accordingly.
-* A team member will try to reproduce the issue with your provided steps. If there are no reproduction steps or no obvious way to reproduce the issue,
-the team will ask you for those steps and mark the issue as `needs-repro`. Bugs with the `needs-repro` tag will not be addressed until they are reproduced.
-* If the team is able to reproduce the issue, it will be marked `needs-fix`, as well as possibly other tags (such as `critical`), and the issue will be
-left to be [implemented by someone](#your-first-code-contribution).
+A local commit is separate from publication. Push only when the project owner chooses to synchronize. Verify expected paths and content after publication and record lifecycle changes in the next appropriate metadata commit. Do not force-push during routine documentation work or merge to `main` solely because a document was approved.
 
-### Suggesting Enhancements
+## 9. Pull Requests and Review
 
-This section guides you through submitting an enhancement suggestion for WinRuler, **including completely new features and minor improvements to
-existing functionality**. Following these guidelines will help maintainers and the community to understand your suggestion and find related suggestions.
+For external changes, submit a pull request targeting `develop` unless the maintainer explicitly directs a different target for a particular operation. Explain the problem, proposed solution, relevant issue references, verification results and known limitations. Include screenshots for relevant GUI changes when useful. Keep unrelated work out of the pull request.
 
-<!-- omit in toc -->
+Reviewers should assess correctness, scope, maintainability, compatibility, coding style, resource ownership, localization, settings persistence and documentation impact as applicable. Resolve review feedback or explain remaining disagreements. Do not represent unexecuted tests as passed.
 
-#### Before Submitting an Enhancement
+The project owner determines acceptance and integration. This guide does not assert that GitHub branch protection, required CI checks, a fixed number of reviewers or mandatory pull requests for owner commits are configured.
 
-* Make sure that you are using the latest version.
-* Read the [documentation](https://github.com/dompiotr85/WinRuler/tree/main/Documentation) carefully and find out if the functionality is already covered,
-maybe by an individual configuration.
-* Perform a [search](https://github.com/dompiotr85/WinRuler/issues) to see if the enhancement has already been suggested. If it has, add a comment to the
-existing issue instead of opening a new one.
-* Find out whether your idea fits with the scope and aims of the project. It's up to you to make a strong case to convince the project's developers of the
-merits of this feature. Keep in mind that we want features that will be useful to the majority of our users and not just
-a small subset. If you're just targeting a minority of users, consider writing an add-on/plugin library.
+## 10. Release Integration
 
-<!-- omit in toc -->
+Integrate completed development work from `develop` into `main` as part of the release workflow, at the project owner's direction. Review the intended changes, resolve conflicts, build and test relevant configurations, and verify the resulting revision before publishing. Push and merge are separate decisions from a local commit.
 
-#### How Do I Submit a Good Enhancement Suggestion?
+The previously used owner workflow included a non-fast-forward merge prepared without an automatic commit (`git merge --no-ff --no-commit develop`), review, commit, build and test, push and remote verification. This records an established example, not a mandatory merge strategy for every contribution. Return to `develop` for active development after release integration. Release packaging and distribution details belong to the release guide, not this contribution policy.
 
-Enhancement suggestions are tracked as [GitHub issues](https://github.com/dompiotr85/WinRuler/issues).
+## 11. Contribution Review Checklist
 
-* Use a **clear and descriptive title** for the issue to identify the suggestion.
-* Provide a **step-by-step description of the suggested enhancement** in as many details as possible.
-* **Describe the current behavior** and **explain which behavior you expected to see instead** and why. At this point you can also tell which alternatives do
-not work for you.
-* You may want to **include screenshots and animated GIFs** which help you demonstrate the steps or point out the part which the suggestion is related to.
-You can use [this tool](https://www.cockos.com/licecap/) to record GIFs on macOS and Windows, and
-[this tool](https://github.com/colinkeenan/silentcast) or [this tool](https://github.com/GNOME/byzanz) on Linux.
-* **Explain why this enhancement would be useful** to most WinRuler users. You may also want to point out the other projects that solved it better and which
-could serve as inspiration.
+- [ ] The change addresses a clear problem or agreed objective.
+- [ ] The target branch is appropriate.
+- [ ] The change is focused and follows the applicable coding and documentation standards.
+- [ ] Relevant build and test results, including limitations, are reported.
+- [ ] Localization, settings persistence and GUI effects have been considered where applicable.
+- [ ] Affected documentation and metadata are updated where required.
+- [ ] Commit messages explain the logical changes in English.
+- [ ] No secrets, unrelated generated files or unauthorized third-party material are included.
 
-### Your First Code Contribution
+This checklist supports review; it does not introduce new automated merge gates.
 
-<!-- TODO
-include Setup of env, IDE and typical getting started instructions?
+## 12. Source References and Maintenance
 
-### Improving The Documentation
+- Existing `CONTRIBUTING.md`, remote `develop`, Git blob `8321f08436af4019417a39d2ac7457de0cc31d80`.
+- Documentation Standards and Governance, remote `develop`, Git blob `21f98f9e5206b4d4962b69f4194983000567776e`, especially sections 10.3 and 14.4.
+- Project-owner decisions on branch roles, local documentation commits and owner-directed publication.
+- Owner-confirmed Coding Style Guide approval and local commit.
 
-<!-- TODO
-Updating, improving and correcting the documentation
-
-## Styleguides
-
-### Commit Messages
-
-<!-- TODO
-
-
-## Join The Project Team
+The inspected blobs identify the source documents, not a newly verified branch-head commit. This revision is a draft policy update; repository settings and local Git state were not inspected. Review this guide when approved branch, contribution or release policies change.
 
 ## Attribution
 
-This guide is based on the **contributing-gen**. [Make your own](https://github.com/bttger/contributing-gen)!
+The previous contribution guide was based on [contributing-gen](https://github.com/bttger/contributing-gen). This revision retains that attribution.

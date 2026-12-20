@@ -1204,6 +1204,8 @@ gaps:
       - Documentation/Installation.txt
       - release package and installation workflow
 
+# DGR-074: Full based on WR-GOV-001 revision 0.1, approved by the project
+# owner on 2026-12-20. Local commit and remote publication pending.
   - gap_id: DGR-074
     documentation_item: Contribution and Branch Workflow
     category: GOV
@@ -1211,7 +1213,7 @@ gaps:
       - DEV
       - CON
       - MNT
-    coverage: Partial
+    coverage: Full
     priority: P1
     recommended_action: Update
     related_components:
