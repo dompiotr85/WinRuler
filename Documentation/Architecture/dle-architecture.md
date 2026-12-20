@@ -6,10 +6,11 @@
 | Document version | 0.1 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
-| Status | Draft |
+| Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
 | Last updated | 2026-12-20 |
+| Last reviewed | 2026-12-20 |
 
 ## 1. Purpose and scope
 
@@ -284,4 +285,4 @@ Principal source evidence at the pinned revision:
 - [Application and GUI sources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Source): `CApplication.cpp`, `CMainFrame.cpp`, `CDrawPanel.cpp`, `COptionsDialog.cpp`, `CAboutDialog.cpp`, `CLicenseDialog.cpp`, `CNewRulerLengthDialog.cpp`, `CFilePickerCtrl.cpp`, `CFilePickerButton.cpp`.
 - [Language packages](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Languages).
 
-This document addresses DGR-015 (DLE Architecture). The gap register records verified documentary coverage separately from the draft lifecycle. Review this document when language package boundaries, manager responsibilities, ownership, activation or fallback architecture, or consumer refresh coordination changes.
+This document addresses DGR-015 (DLE Architecture). The gap register records verified documentary coverage separately from the document lifecycle. Review this document when language package boundaries, manager responsibilities, ownership, activation or fallback architecture, or consumer refresh coordination changes.
