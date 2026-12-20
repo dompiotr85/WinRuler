@@ -20,6 +20,9 @@
 # DGR-027: Full on 2026-12-20, based on approved WR-ARC-004 and
 # the owner-confirmed local commit; local repository inspection and
 # remote publication were not verified.
+# DGR-037: Full on 2026-12-20, based on approved WR-ARC-005 and
+# the owner-confirmed local commit; local repository inspection and
+# remote publication were not verified.
 # DGR-078 retains the assessed Missing coverage until the approved
 # documentation standard is verified in the repository.
 # DGR-075 describes a future capability, not implemented automation.
@@ -577,7 +580,7 @@ gaps:
       - ARC
       - DEV
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:

@@ -58,8 +58,8 @@ Do not use a planned item as a source of instructions or assume that a configure
 | WR-ARC-002 | [Application Core Architecture](Architecture/application-core-architecture.md) | Approved; local commit reported |
 | WR-ARC-003 | [DLE Architecture](Architecture/dle-architecture.md) | Approved; local commit reported |
 | WR-ARC-004 | [SPE Architecture](Architecture/spe-architecture.md) | Approved; local commit reported |
-| WR-ARC-005 | [DLE and SPE Integration Architecture](Architecture/dle-spe-integration.md) | Approved; publication pending |
-| WR-ARC-006 | GUI Architecture | Planned target revision |
+| WR-ARC-005 | [DLE and SPE Integration Architecture](Architecture/dle-spe-integration.md) | Approved; local commit reported |
+| WR-ARC-006 | [GUI Architecture](Architecture/gui-architecture.md) | Approved; publication pending |
 
 ### Technical Documentation (TEC)
 
