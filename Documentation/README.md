@@ -68,7 +68,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 | WR-TEC-001 | Application Core Technical Specification | Planned target revision |
 | WR-TEC-002 | Application Resources Specification | Planned target revision |
 | WR-TEC-003 | DLE Technical Specification | Planned target revision |
-| WR-TEC-004 | Language Database Specification | Planned target revision |
+| WR-TEC-004 | [Language Database Specification](Technical/language-database-specification.md) | Approved; publication pending |
 | WR-TEC-005 | Translation Key Registry | Planned target revision |
 | WR-TEC-006 | SPE Technical Specification | Planned target revision |
 | WR-TEC-007 | Settings Database Specification and Key Registry | Planned target revision |
