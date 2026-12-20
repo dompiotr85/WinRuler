@@ -61,13 +61,13 @@ namespace WinRuler
 	int CentimetersToPixelsHorizontal(unsigned int DisplayNo, double ACentimeterDistance)
 	{
 		// Calculate how many pixels are in specified distance (in centimeters) and return result.
-		return static_cast<int>(std::trunc(GetPixelPerInch(DisplayNo).GetX() / 2.54) * ACentimeterDistance);
+		return static_cast<int>(std::trunc((GetPixelPerInch(DisplayNo).GetX() / 2.54) * ACentimeterDistance));
 	}
 
 	int CentimetersToPixelsVertical(unsigned int DisplayNo, double ACentimeterDistance)
 	{
 		// Calculate how many pixels are in specified distance (in centimeters) and return result.
-		return static_cast<int>(std::trunc(GetPixelPerInch(DisplayNo).GetY() / 2.54) * ACentimeterDistance);
+		return static_cast<int>(std::trunc((GetPixelPerInch(DisplayNo).GetY() / 2.54) * ACentimeterDistance));
 	}
 
 	double PixelsToCentimetersHorizontal(unsigned int DisplayNo, int APixelDistance)
