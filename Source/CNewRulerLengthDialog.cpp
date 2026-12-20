@@ -35,7 +35,7 @@ namespace WinRuler
         SetupSizers();
 
         // Centre dialog.
-        Centre();
+        Center();
     }
 
     CNewRulerLengthDialog::~CNewRulerLengthDialog()

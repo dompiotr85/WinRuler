@@ -37,7 +37,7 @@ namespace WinRuler
 	EVT_MENU(ID_OPTIONS, CMainFrame::OnOptionsClicked)
 	EVT_MENU(ID_NEW_RULER_LENGTH, CMainFrame::OnNewRulerLengthClicked)
 	EVT_MENU(ID_PIXELS_AS_UNIT, CMainFrame::OnPixelsAsUnitClicked)
-	EVT_MENU(ID_CENTIMETRES_AS_UNIT, CMainFrame::OnCentimetresAsUnitClicked)
+	EVT_MENU(ID_CENTIMETERS_AS_UNIT, CMainFrame::OnCentimetersAsUnitClicked)
 	EVT_MENU(ID_INCHES_AS_UNIT, CMainFrame::OnInchesAsUnitClicked)
 	EVT_MENU(ID_PICAS_AS_UNIT, CMainFrame::OnPicasAsUnitClicked)
 	EVT_MENU(ID_ALWAYS_ON_TOP, CMainFrame::OnAlwaysOnTopClicked)
@@ -144,24 +144,22 @@ namespace WinRuler
 		m_eRulerPosition = ERulerPosition::rpTop;
 
 		// Ruler's unit of measurement.
-		m_eRulerUnits = ERulerUnits::ruCentimetres;
+		m_eRulerUnits = ERulerUnits::ruCentimeters;
 
 		// Ruler's background type.
 		m_eRulerBackgroundType = ERulerBackgroundType::btGradient;
 
-		// Ruler's scale colour.
-		m_cRulerScaleColour = wxColour(0, 0, 0);
+		// Ruler's scale color.
+		m_cRulerScaleColor = wxColor(0, 0, 0);
 
-		// Ruler's background colour (used when btSolid is background type).
-		m_cRulerBackgroundColour = wxColour(255, 164, 119);
+		// Ruler's background color (used when btSolid is background type).
+		m_cRulerBackgroundColor = wxColor(255, 164, 119);
 
-		// Ruler's background start colour (used when btGradient is background
-		// type).
-		m_cRulerBackgroundStartColour = wxColour(255, 196, 119);
+		// Ruler's background start color (used when btGradient is background type).
+		m_cRulerBackgroundStartColor = wxColor(255, 196, 119);
 
-		// Ruler's background end colour (used when btGradient is background
-		// type).
-		m_cRulerBackgroundEndColour = wxColour(255, 142, 61);
+		// Ruler's background end color (used when btGradient is background type).
+		m_cRulerBackgroundEndColor = wxColor(255, 142, 61);
 
 		// Ruler's length.
 		m_iRulerLength = 800;
@@ -184,11 +182,11 @@ namespace WinRuler
 		// Second marker position.
 		m_iSecondMarkerPosition = -1;
 
-		// First marker colour.
-		m_cFirstMarkerColour = wxColour(0, 0, 255);
+		// First marker color.
+		m_cFirstMarkerColor = wxColor(0, 0, 255);
 
-		// Second marker colour.
-		m_cSecondMarkerColour = wxColour(255, 0, 0);
+		// Second marker color.
+		m_cSecondMarkerColor = wxColor(255, 0, 0);
 
 		m_sRulerBackgroundImagePath = wxString("");
 	}
@@ -238,8 +236,7 @@ namespace WinRuler
 		}
 
 		// Load image from m_sRulerBackgroundImagePath location to Bitmap instance.
-		wxBitmap* Bitmap = 
-			new wxBitmap(m_sRulerBackgroundImagePath, wxBITMAP_TYPE_PNG);
+		wxBitmap* Bitmap = new wxBitmap(m_sRulerBackgroundImagePath, wxBITMAP_TYPE_PNG);
 
 		// Extract parts of loaded Bitmap into separate bitmaps.
 		m_RulerBackgroundBitmapLeftH = Bitmap->GetSubBitmap(wxRect(0, 0, 4, 60));
@@ -342,14 +339,14 @@ namespace WinRuler
 		SaveApplicationSettings();
 	}
 
-	void CMainFrame::OnCentimetresAsUnitClicked(wxCommandEvent& WXUNUSED(Event))
+	void CMainFrame::OnCentimetersAsUnitClicked(wxCommandEvent& WXUNUSED(Event))
 	{
 #ifdef _DEBUG
-	    wxLogInfo(wxString("Centimetres as unit of measurement selected."));
+	    wxLogInfo(wxString("Centimeters as unit of measurement selected."));
 #endif
 
-		// Change ruler's unit of measurement to centimetres.
-		ChangeRulerUnitOfMeasurement(ERulerUnits::ruCentimetres);
+		// Change ruler's unit of measurement to centimeters.
+		ChangeRulerUnitOfMeasurement(ERulerUnits::ruCentimeters);
 
 		// Save all settings of our application.
 		SaveApplicationSettings();
@@ -490,10 +487,7 @@ namespace WinRuler
 		{
 			// Create the localized exit confirmation dialog.
 			wxMessageDialog ExitConfirmationDialog(
-				this,
-				translate("dialog.exit_confirmation.message"),
-				translate("dialog.exit_confirmation.title"),
-				wxICON_QUESTION | wxYES_NO);
+				this, translate("dialog.exit_confirmation.message"), translate("dialog.exit_confirmation.title"), wxICON_QUESTION | wxYES_NO);
 
 			// Set localized confirmation button labels.
 			ExitConfirmationDialog.SetYesNoLabels(translate("common.button.yes"), translate("common.button.no"));
@@ -653,21 +647,21 @@ namespace WinRuler
 			{
 				m_eRulerBackgroundType = static_cast<ERulerBackgroundType>(wxAtoi(Value));
 			}
-			else if (Key == "ruler_scale_colour")
+			else if (Key == "ruler_scale_color")
 			{
-				m_cRulerScaleColour = static_cast<wxColour>(Value);
+				m_cRulerScaleColor = static_cast<wxColor>(Value);
 			}
-			else if (Key == "ruler_background_colour")
+			else if (Key == "ruler_background_color")
 			{
-				m_cRulerBackgroundColour = static_cast<wxColour>(Value);
+				m_cRulerBackgroundColor = static_cast<wxColor>(Value);
 			}
-			else if (Key == "ruler_background_start_colour")
+			else if (Key == "ruler_background_start_color")
 			{
-				m_cRulerBackgroundStartColour = static_cast<wxColour>(Value);
+				m_cRulerBackgroundStartColor = static_cast<wxColor>(Value);
 			}
-			else if (Key == "ruler_background_end_colour")
+			else if (Key == "ruler_background_end_color")
 			{
-				m_cRulerBackgroundEndColour = static_cast<wxColour>(Value);
+				m_cRulerBackgroundEndColor = static_cast<wxColor>(Value);
 			}
 			else if (Key == "ruler_length")
 			{
@@ -689,13 +683,13 @@ namespace WinRuler
 			{
 				m_iRulerTransparencyValue = static_cast<int>(wxAtoi(Value));
 			}
-			else if (Key == "ruler_first_marker_colour")
+			else if (Key == "ruler_first_marker_color")
 			{
-				m_cFirstMarkerColour = static_cast<wxColour>(Value);
+				m_cFirstMarkerColor = static_cast<wxColor>(Value);
 			}
-			else if (Key == "ruler_second_marker_colour")
+			else if (Key == "ruler_second_marker_color")
 			{
-				m_cSecondMarkerColour = static_cast<wxColour>(Value);
+				m_cSecondMarkerColor = static_cast<wxColor>(Value);
 			}
 			else if (Key == "ruler_background_image_path")
 			{
@@ -740,7 +734,6 @@ namespace WinRuler
 		}
 	}
 
-
 	void CMainFrame::SaveApplicationSettings()
 	{
 		// Create a map for the application settings.
@@ -753,10 +746,10 @@ namespace WinRuler
 
 		Settings["ruler_background_type"] = wxString::Format("%d", m_eRulerBackgroundType);
 
-		Settings["ruler_scale_colour"] = m_cRulerScaleColour.GetAsString(wxC2S_HTML_SYNTAX);
-		Settings["ruler_background_colour"] = m_cRulerBackgroundColour.GetAsString(wxC2S_HTML_SYNTAX);
-		Settings["ruler_background_start_colour"] = m_cRulerBackgroundStartColour.GetAsString(wxC2S_HTML_SYNTAX);
-		Settings["ruler_background_end_colour"] = m_cRulerBackgroundEndColour.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_scale_color"] = m_cRulerScaleColor.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_background_color"] = m_cRulerBackgroundColor.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_background_start_color"] = m_cRulerBackgroundStartColor.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_background_end_color"] = m_cRulerBackgroundEndColor.GetAsString(wxC2S_HTML_SYNTAX);
 
 		Settings["ruler_length"] = wxString::Format("%d", m_iRulerLength);
 		Settings["ruler_minimum_length_limit"] = wxString::Format("%d", m_iRulerMinimumLengthLimit);
@@ -766,8 +759,8 @@ namespace WinRuler
 		Settings["ruler_transparency"] = m_bRulerTransparency ? wxString("true") : wxString("false");
 		Settings["ruler_transparency_value"] = wxString::Format("%d", m_iRulerTransparencyValue);
 
-		Settings["ruler_first_marker_colour"] = m_cFirstMarkerColour.GetAsString(wxC2S_HTML_SYNTAX);
-		Settings["ruler_second_marker_colour"] = m_cSecondMarkerColour.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_first_marker_color"] = m_cFirstMarkerColor.GetAsString(wxC2S_HTML_SYNTAX);
+		Settings["ruler_second_marker_color"] = m_cSecondMarkerColor.GetAsString(wxC2S_HTML_SYNTAX);
 
 		Settings["ruler_background_image_path"] = m_sRulerBackgroundImagePath;
 

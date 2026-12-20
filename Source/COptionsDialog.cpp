@@ -62,7 +62,7 @@ namespace WinRuler
 		UpdateLocalization();
 
 		// Centre dialog.
-		Centre();
+		Center();
 	}
 
 	COptionsDialog::~COptionsDialog()
@@ -84,22 +84,22 @@ namespace WinRuler
 		wxDELETE(m_pRulerTransparencySlider);
 		wxDELETE(m_pSpecialOptionsStaticBox);
 
-		wxDELETE(m_pRulerScaleColourText);
-		wxDELETE(m_pRulerScaleColourPicker);
-		wxDELETE(m_pRulerFirstMarkerColourText);
-		wxDELETE(m_pRulerSecondMarkerColourText);
-		wxDELETE(m_pFirstMarkerColourPicker);
-		wxDELETE(m_pSecondMarkerColourPicker);
+		wxDELETE(m_pRulerScaleColorText);
+		wxDELETE(m_pRulerScaleColorPicker);
+		wxDELETE(m_pRulerFirstMarkerColorText);
+		wxDELETE(m_pRulerSecondMarkerColorText);
+		wxDELETE(m_pFirstMarkerColorPicker);
+		wxDELETE(m_pSecondMarkerColorPicker);
 		wxDELETE(m_pScaleAndMarkersStaticBox);
 
 		wxDELETE(m_pBackgroundTypeText);
 		wxDELETE(m_pBackgroundTypeChoice);
-		wxDELETE(m_pBackgroundColourText);
-		wxDELETE(m_pBackgroundStartEndColourText);
+		wxDELETE(m_pBackgroundColorText);
+		wxDELETE(m_pBackgroundStartEndColorText);
 		wxDELETE(m_pBackgroundImageText);
-		wxDELETE(m_pBackgroundColourPicker);
-		wxDELETE(m_pBackgroundStartColourPicker);
-		wxDELETE(m_pBackgroundEndColourPicker);
+		wxDELETE(m_pBackgroundColorPicker);
+		wxDELETE(m_pBackgroundStartColorPicker);
+		wxDELETE(m_pBackgroundEndColorPicker);
 		wxDELETE(m_pBackgroundImagePicker);
 		wxDELETE(m_pBackgroundStaticBox);
 
@@ -129,20 +129,20 @@ namespace WinRuler
 		m_pBackgroundStaticBox = nullptr;
 		m_pBackgroundTypeText = nullptr;
 		m_pBackgroundTypeChoice = nullptr;
-		m_pBackgroundColourText = nullptr;
-		m_pBackgroundStartEndColourText = nullptr;
+		m_pBackgroundColorText = nullptr;
+		m_pBackgroundStartEndColorText = nullptr;
 		m_pBackgroundImageText = nullptr;
-		m_pBackgroundColourPicker = nullptr;
-		m_pBackgroundStartColourPicker = nullptr;
-		m_pBackgroundEndColourPicker = nullptr;
+		m_pBackgroundColorPicker = nullptr;
+		m_pBackgroundStartColorPicker = nullptr;
+		m_pBackgroundEndColorPicker = nullptr;
 		m_pBackgroundImagePicker = nullptr;
 		m_pScaleAndMarkersStaticBox = nullptr;
-		m_pRulerScaleColourText = nullptr;
-		m_pRulerScaleColourPicker = nullptr;
-		m_pRulerFirstMarkerColourText = nullptr;
-		m_pRulerSecondMarkerColourText = nullptr;
-		m_pFirstMarkerColourPicker = nullptr;
-		m_pSecondMarkerColourPicker = nullptr;
+		m_pRulerScaleColorText = nullptr;
+		m_pRulerScaleColorPicker = nullptr;
+		m_pRulerFirstMarkerColorText = nullptr;
+		m_pRulerSecondMarkerColorText = nullptr;
+		m_pFirstMarkerColorPicker = nullptr;
+		m_pSecondMarkerColorPicker = nullptr;
 		m_pSpecialOptionsStaticBox = nullptr;
 		m_pRulerTransparencyCheckBox = nullptr;
 		m_pRulerTransparencyText = nullptr;
@@ -265,11 +265,11 @@ namespace WinRuler
 		// Restore the selected ruler background type.
 		m_pBackgroundTypeChoice->SetSelection(SelectedBackgroundType);
 
-		// Update the ruler background colour static text.
-		m_pBackgroundColourText->SetLabel(translate("dialog.options.ruler.background.color"));
+		// Update the ruler background color static text.
+		m_pBackgroundColorText->SetLabel(translate("dialog.options.ruler.background.color"));
 
-		// Update the ruler background start and end colour static text.
-		m_pBackgroundStartEndColourText->SetLabel(translate("dialog.options.ruler.background.gradient_colors"));
+		// Update the ruler background start and end color static text.
+		m_pBackgroundStartEndColorText->SetLabel(translate("dialog.options.ruler.background.gradient_colors"));
 
 		// Update the ruler background image static text.
 		m_pBackgroundImageText->SetLabel(translate("dialog.options.ruler.background.image"));
@@ -280,14 +280,14 @@ namespace WinRuler
 		// Update the scale and markers static box label.
 		m_pScaleAndMarkersStaticBox->SetLabel(translate("dialog.options.ruler.scale_and_markers.title"));
 
-		// Update the ruler scale colour static text.
-		m_pRulerScaleColourText->SetLabel(translate("dialog.options.ruler.scale_and_markers.scale_color"));
+		// Update the ruler scale color static text.
+		m_pRulerScaleColorText->SetLabel(translate("dialog.options.ruler.scale_and_markers.scale_color"));
 
-		// Update the ruler first marker colour static text.
-		m_pRulerFirstMarkerColourText->SetLabel(translate("dialog.options.ruler.scale_and_markers.first_marker_color"));
+		// Update the ruler first marker color static text.
+		m_pRulerFirstMarkerColorText->SetLabel(translate("dialog.options.ruler.scale_and_markers.first_marker_color"));
 
-		// Update the ruler second marker colour static text.
-		m_pRulerSecondMarkerColourText->SetLabel(translate("dialog.options.ruler.scale_and_markers.second_marker_color"));
+		// Update the ruler second marker color static text.
+		m_pRulerSecondMarkerColorText->SetLabel(translate("dialog.options.ruler.scale_and_markers.second_marker_color"));
 
 		// Update the special options static box label.
 		m_pSpecialOptionsStaticBox->SetLabel(translate("dialog.options.ruler.special_options.title"));
@@ -517,9 +517,9 @@ namespace WinRuler
 		pMainFrame->m_pDrawPanel->DrawRulerSurface(
 			dc, surfaceRect, ERulerPosition::rpLeft, 
 			pMainFrame->m_eRulerBackgroundType, 
-			pMainFrame->m_cRulerBackgroundColour,
-			pMainFrame->m_cRulerBackgroundStartColour,
-			pMainFrame->m_cRulerBackgroundEndColour,
+			pMainFrame->m_cRulerBackgroundColor,
+			pMainFrame->m_cRulerBackgroundStartColor,
+			pMainFrame->m_cRulerBackgroundEndColor,
 			pMainFrame->m_RulerBackgroundBitmapLeftH,
 			pMainFrame->m_RulerBackgroundBitmapMiddleH,
 			pMainFrame->m_RulerBackgroundBitmapRightH,
@@ -529,15 +529,15 @@ namespace WinRuler
 
 		// Draw ruler's scale.
 		int nSelection = m_pCalibrateUnitOfMeasurementTypeChoice->GetSelection();
-		ERulerUnits rulerUnits = ERulerUnits::ruCentimetres;
+		ERulerUnits rulerUnits = ERulerUnits::ruCentimeters;
 
 		// If selection is valid, set ruler units to selected one.
 		if (nSelection != wxNOT_FOUND)
 		{
 			switch (nSelection)
 			{
-			case 0:	// Centimetres.
-				rulerUnits = ERulerUnits::ruCentimetres;
+			case 0:	// Centimeters.
+				rulerUnits = ERulerUnits::ruCentimeters;
 
 				break;
 			case 1:	// Inches.
@@ -548,17 +548,17 @@ namespace WinRuler
 		}
 		else // If selection is invalid, set ruler units to default one.
 		{
-			rulerUnits = ERulerUnits::ruCentimetres;
+			rulerUnits = ERulerUnits::ruCentimeters;
 		}
 
-		pMainFrame->m_pDrawPanel->DrawRulerScale(dc, surfaceRect, pMainFrame->m_cRulerScaleColour, ERulerPosition::rpLeft, rulerUnits);
+		pMainFrame->m_pDrawPanel->DrawRulerScale(dc, surfaceRect, pMainFrame->m_cRulerScaleColor, ERulerPosition::rpLeft, rulerUnits);
 
 		// Draw ruler's markers.
 		pMainFrame->m_pDrawPanel->DrawRulerMarkers(
 			dc, surfaceRect, ERulerPosition::rpLeft,
 			pMainFrame->m_eRulerUnits,
-			pMainFrame->m_cRulerScaleColour,
-			pMainFrame->m_cFirstMarkerColour, pMainFrame->m_cSecondMarkerColour,
+			pMainFrame->m_cRulerScaleColor,
+			pMainFrame->m_cFirstMarkerColor, pMainFrame->m_cSecondMarkerColor,
 			-1, -1);
 	}
 
@@ -575,22 +575,22 @@ namespace WinRuler
 		pMainFrame->m_pDrawPanel->DrawRulerSurface(
 			dc, surfaceRect, ERulerPosition::rpTop,
 			pMainFrame->m_eRulerBackgroundType,
-			pMainFrame->m_cRulerBackgroundColour,
-			pMainFrame->m_cRulerBackgroundStartColour, pMainFrame->m_cRulerBackgroundEndColour,
+			pMainFrame->m_cRulerBackgroundColor,
+			pMainFrame->m_cRulerBackgroundStartColor, pMainFrame->m_cRulerBackgroundEndColor,
 			pMainFrame->m_RulerBackgroundBitmapLeftH, pMainFrame->m_RulerBackgroundBitmapMiddleH, pMainFrame->m_RulerBackgroundBitmapRightH, 
 			pMainFrame->m_RulerBackgroundBitmapTopV, pMainFrame->m_RulerBackgroundBitmapMiddleV, pMainFrame->m_RulerBackgroundBitmapBottomV);
 
 		// Draw ruler's scale.
 		int nSelection = m_pCalibrateUnitOfMeasurementTypeChoice->GetSelection();
-		ERulerUnits rulerUnits = ERulerUnits::ruCentimetres;
+		ERulerUnits rulerUnits = ERulerUnits::ruCentimeters;
 
 		// If selection is valid, set ruler units to selected one.
 		if (nSelection != wxNOT_FOUND)
 		{
 			switch (nSelection)
 			{
-			case 0:	// Centimetres.
-				rulerUnits = ERulerUnits::ruCentimetres;
+			case 0:	// Centimeters.
+				rulerUnits = ERulerUnits::ruCentimeters;
 
 				break;
 			case 1:	// Inches.
@@ -601,17 +601,15 @@ namespace WinRuler
 		}
 		else // If selection is invalid, set ruler units to default one.
 		{
-			rulerUnits = ERulerUnits::ruCentimetres;
+			rulerUnits = ERulerUnits::ruCentimeters;
 		}
 
-		pMainFrame->m_pDrawPanel->DrawRulerScale(dc, surfaceRect, pMainFrame->m_cRulerScaleColour, ERulerPosition::rpTop, rulerUnits);
+		pMainFrame->m_pDrawPanel->DrawRulerScale(dc, surfaceRect, pMainFrame->m_cRulerScaleColor, ERulerPosition::rpTop, rulerUnits);
 
 		// Draw ruler's markers.
 		pMainFrame->m_pDrawPanel->DrawRulerMarkers(
-			dc, surfaceRect, ERulerPosition::rpTop,
-			pMainFrame->m_eRulerUnits,
-			pMainFrame->m_cRulerScaleColour,
-			pMainFrame->m_cFirstMarkerColour, pMainFrame->m_cSecondMarkerColour,
+			dc, surfaceRect, ERulerPosition::rpTop, pMainFrame->m_eRulerUnits,
+			pMainFrame->m_cRulerScaleColor, pMainFrame->m_cFirstMarkerColor, pMainFrame->m_cSecondMarkerColor,
 			-1, -1);
 	}
 
@@ -656,21 +654,21 @@ namespace WinRuler
 		// Select current ruler background type.
 		m_pBackgroundTypeChoice->Select(pMainFrame->m_eRulerBackgroundType);
 
-		// Create ruler background colours picker.
-		m_pBackgroundColourText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxEmptyString);
-		m_pBackgroundColourPicker = 
+		// Create ruler background colors picker.
+		m_pBackgroundColorText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxEmptyString);
+		m_pBackgroundColorPicker = 
 			new wxColourPickerCtrl(
-				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_cRulerBackgroundColour,
+				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_cRulerBackgroundColor,
 				wxDefaultPosition, wxDefaultSize, wxCLRP_SHOW_LABEL);
 
-		// Create ruler background start and end colour picker.
-		m_pBackgroundStartEndColourText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxEmptyString);
-		m_pBackgroundStartColourPicker =
+		// Create ruler background start and end color picker.
+		m_pBackgroundStartEndColorText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxEmptyString);
+		m_pBackgroundStartColorPicker =
 			new wxColourPickerCtrl(
-				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_cRulerBackgroundStartColour, wxDefaultPosition, wxDefaultSize, wxCLRP_SHOW_LABEL);
-		m_pBackgroundEndColourPicker =
+				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_cRulerBackgroundStartColor, wxDefaultPosition, wxDefaultSize, wxCLRP_SHOW_LABEL);
+		m_pBackgroundEndColorPicker =
 			new wxColourPickerCtrl(
-				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_cRulerBackgroundEndColour, wxDefaultPosition, wxDefaultSize, wxCLRP_SHOW_LABEL);
+				m_pBackgroundStaticBox, wxID_ANY, pMainFrame->m_cRulerBackgroundEndColor, wxDefaultPosition, wxDefaultSize, wxCLRP_SHOW_LABEL);
 
 		// Create ruler background image picker.
 		m_pBackgroundImageText = new wxStaticText(m_pBackgroundStaticBox, wxID_ANY, wxEmptyString);
@@ -686,16 +684,16 @@ namespace WinRuler
 
 		m_pScaleAndMarkersStaticBox = new wxStaticBox(m_pRulerPanel, wxID_ANY, wxEmptyString);
 
-		// Create ruler scale colour picker.
-		m_pRulerScaleColourText = new wxStaticText(m_pScaleAndMarkersStaticBox, wxID_ANY, wxEmptyString);
-		m_pRulerScaleColourPicker = new wxColourPickerCtrl(m_pScaleAndMarkersStaticBox, wxID_ANY, pMainFrame->m_cRulerScaleColour);
+		// Create ruler scale color picker.
+		m_pRulerScaleColorText = new wxStaticText(m_pScaleAndMarkersStaticBox, wxID_ANY, wxEmptyString);
+		m_pRulerScaleColorPicker = new wxColourPickerCtrl(m_pScaleAndMarkersStaticBox, wxID_ANY, pMainFrame->m_cRulerScaleColor);
 
-		// Create ruler first and second marker colour.
-		m_pRulerFirstMarkerColourText = new wxStaticText(m_pScaleAndMarkersStaticBox, wxID_ANY, wxEmptyString);
-		m_pFirstMarkerColourPicker = new wxColourPickerCtrl(m_pScaleAndMarkersStaticBox, wxID_ANY, pMainFrame->m_cFirstMarkerColour);
+		// Create ruler first and second marker color.
+		m_pRulerFirstMarkerColorText = new wxStaticText(m_pScaleAndMarkersStaticBox, wxID_ANY, wxEmptyString);
+		m_pFirstMarkerColorPicker = new wxColourPickerCtrl(m_pScaleAndMarkersStaticBox, wxID_ANY, pMainFrame->m_cFirstMarkerColor);
 
-		m_pRulerSecondMarkerColourText = new wxStaticText(m_pScaleAndMarkersStaticBox, wxID_ANY, wxEmptyString);
-		m_pSecondMarkerColourPicker = new wxColourPickerCtrl(m_pScaleAndMarkersStaticBox, wxID_ANY, pMainFrame->m_cSecondMarkerColour);
+		m_pRulerSecondMarkerColorText = new wxStaticText(m_pScaleAndMarkersStaticBox, wxID_ANY, wxEmptyString);
+		m_pSecondMarkerColorPicker = new wxColourPickerCtrl(m_pScaleAndMarkersStaticBox, wxID_ANY, pMainFrame->m_cSecondMarkerColor);
 
 		// Create wxStaticBox for Special options.
 		m_pSpecialOptionsStaticBox = new wxStaticBox(m_pRulerPanel, wxID_ANY, wxEmptyString);
@@ -716,31 +714,31 @@ namespace WinRuler
 		switch (pMainFrame->m_eRulerBackgroundType)
 		{
 		case btSolid:
-			m_pBackgroundColourText->Enable(true);
-			m_pBackgroundColourPicker->Enable(true);
-			m_pBackgroundStartEndColourText->Enable(false);
-			m_pBackgroundStartColourPicker->Enable(false);
-			m_pBackgroundEndColourPicker->Enable(false);
+			m_pBackgroundColorText->Enable(true);
+			m_pBackgroundColorPicker->Enable(true);
+			m_pBackgroundStartEndColorText->Enable(false);
+			m_pBackgroundStartColorPicker->Enable(false);
+			m_pBackgroundEndColorPicker->Enable(false);
 			m_pBackgroundImageText->Enable(false);
 			m_pBackgroundImagePicker->Enable(false);
 
 			break;
 		case btGradient:
-			m_pBackgroundColourText->Enable(false);
-			m_pBackgroundColourPicker->Enable(false);
-			m_pBackgroundStartEndColourText->Enable(true);
-			m_pBackgroundStartColourPicker->Enable(true);
-			m_pBackgroundEndColourPicker->Enable(true);
+			m_pBackgroundColorText->Enable(false);
+			m_pBackgroundColorPicker->Enable(false);
+			m_pBackgroundStartEndColorText->Enable(true);
+			m_pBackgroundStartColorPicker->Enable(true);
+			m_pBackgroundEndColorPicker->Enable(true);
 			m_pBackgroundImageText->Enable(false);
 			m_pBackgroundImagePicker->Enable(false);
 
 			break;
 		case btImage:
-			m_pBackgroundColourText->Enable(false);
-			m_pBackgroundColourPicker->Enable(false);
-			m_pBackgroundStartEndColourText->Enable(true);
-			m_pBackgroundStartColourPicker->Enable(false);
-			m_pBackgroundEndColourPicker->Enable(false);
+			m_pBackgroundColorText->Enable(false);
+			m_pBackgroundColorPicker->Enable(false);
+			m_pBackgroundStartEndColorText->Enable(true);
+			m_pBackgroundStartColorPicker->Enable(false);
+			m_pBackgroundEndColorPicker->Enable(false);
 			m_pBackgroundImageText->Enable(true);
 			m_pBackgroundImagePicker->Enable(true);
 
@@ -893,12 +891,12 @@ namespace WinRuler
 		pBackgroundBoxSizer->Add(m_pBackgroundTypeText, flags1);
 		pBackgroundBoxSizer->Add(m_pBackgroundTypeChoice, flags2);
 		pBackgroundBoxSizer->AddSpacer(5);
-		pBackgroundBoxSizer->Add(m_pBackgroundColourText, flags1);
-		pBackgroundBoxSizer->Add(m_pBackgroundColourPicker, flags2);
+		pBackgroundBoxSizer->Add(m_pBackgroundColorText, flags1);
+		pBackgroundBoxSizer->Add(m_pBackgroundColorPicker, flags2);
 		pBackgroundBoxSizer->AddSpacer(5);
-		pBackgroundBoxSizer->Add(m_pBackgroundStartEndColourText, flags1);
-		pBackgroundBoxSizer->Add(m_pBackgroundStartColourPicker, flags2);
-		pBackgroundBoxSizer->Add(m_pBackgroundEndColourPicker, flags2);
+		pBackgroundBoxSizer->Add(m_pBackgroundStartEndColorText, flags1);
+		pBackgroundBoxSizer->Add(m_pBackgroundStartColorPicker, flags2);
+		pBackgroundBoxSizer->Add(m_pBackgroundEndColorPicker, flags2);
 		pBackgroundBoxSizer->AddSpacer(5);
 		pBackgroundBoxSizer->Add(m_pBackgroundImageText, flags1);
 		pBackgroundBoxSizer->Add(m_pBackgroundImagePicker, flags2);
@@ -910,13 +908,13 @@ namespace WinRuler
 		wxBoxSizer* pScaleAndMarkersBoxSizer = new wxBoxSizer(wxVERTICAL);
 
 		pScaleAndMarkersBoxSizer->AddSpacer(20);
-		pScaleAndMarkersBoxSizer->Add(m_pRulerScaleColourText, flags1);
-		pScaleAndMarkersBoxSizer->Add(m_pRulerScaleColourPicker, flags2);
+		pScaleAndMarkersBoxSizer->Add(m_pRulerScaleColorText, flags1);
+		pScaleAndMarkersBoxSizer->Add(m_pRulerScaleColorPicker, flags2);
 		pScaleAndMarkersBoxSizer->AddSpacer(5);
-		pScaleAndMarkersBoxSizer->Add(m_pRulerFirstMarkerColourText, flags1);
-		pScaleAndMarkersBoxSizer->Add(m_pFirstMarkerColourPicker, flags2);
-		pScaleAndMarkersBoxSizer->Add(m_pRulerSecondMarkerColourText, flags1);
-		pScaleAndMarkersBoxSizer->Add(m_pSecondMarkerColourPicker, flags2);
+		pScaleAndMarkersBoxSizer->Add(m_pRulerFirstMarkerColorText, flags1);
+		pScaleAndMarkersBoxSizer->Add(m_pFirstMarkerColorPicker, flags2);
+		pScaleAndMarkersBoxSizer->Add(m_pRulerSecondMarkerColorText, flags1);
+		pScaleAndMarkersBoxSizer->Add(m_pSecondMarkerColorPicker, flags2);
 		pScaleAndMarkersBoxSizer->AddSpacer(20);
 
 		m_pScaleAndMarkersStaticBox->SetSizerAndFit(pScaleAndMarkersBoxSizer);
@@ -1035,12 +1033,12 @@ namespace WinRuler
 		// Set ruler background type.
 		pMF->m_eRulerBackgroundType = static_cast<ERulerBackgroundType>(m_pBackgroundTypeChoice->GetSelection());
 
-		// Set ruler background colour.
-		pMF->m_cRulerBackgroundColour = static_cast<wxColour>(m_pBackgroundColourPicker->GetColour());
+		// Set ruler background color.
+		pMF->m_cRulerBackgroundColor = static_cast<wxColor>(m_pBackgroundColorPicker->GetColour());
 
-		// Set ruler background start colour and end colour.
-		pMF->m_cRulerBackgroundStartColour = static_cast<wxColour>(m_pBackgroundStartColourPicker->GetColour());
-		pMF->m_cRulerBackgroundEndColour = static_cast<wxColour>(m_pBackgroundEndColourPicker->GetColour());
+		// Set ruler background start color and end color.
+		pMF->m_cRulerBackgroundStartColor = static_cast<wxColor>(m_pBackgroundStartColorPicker->GetColour());
+		pMF->m_cRulerBackgroundEndColor = static_cast<wxColor>(m_pBackgroundEndColorPicker->GetColour());
 
 		// Set ruler background image.
 		pMF->m_sRulerBackgroundImagePath = static_cast<wxString>(m_pBackgroundImagePicker->GetFileName().GetFullPath());
@@ -1051,12 +1049,12 @@ namespace WinRuler
 			wxLogError("%s", translate("error.ruler.background_image.load"));
 		}
 
-		// Set ruler scale colour.
-		pMF->m_cRulerScaleColour = static_cast<wxColour>(m_pRulerScaleColourPicker->GetColour());
+		// Set ruler scale color.
+		pMF->m_cRulerScaleColor = static_cast<wxColor>(m_pRulerScaleColorPicker->GetColour());
 
-		// Set first and second marker colour.
-		pMF->m_cFirstMarkerColour = static_cast<wxColour>(m_pFirstMarkerColourPicker->GetColour());
-		pMF->m_cSecondMarkerColour = static_cast<wxColour>(m_pSecondMarkerColourPicker->GetColour());
+		// Set first and second marker color.
+		pMF->m_cFirstMarkerColor = static_cast<wxColor>(m_pFirstMarkerColorPicker->GetColour());
+		pMF->m_cSecondMarkerColor = static_cast<wxColor>(m_pSecondMarkerColorPicker->GetColour());
 
 		// Set ruler transparency.
 		pMF->m_bRulerTransparency = static_cast<bool>(m_pRulerTransparencyCheckBox->IsChecked());
@@ -1324,31 +1322,31 @@ namespace WinRuler
 		switch (Event.GetSelection())
 		{
 		case btSolid:
-			m_pBackgroundColourText->Enable(true);
-			m_pBackgroundColourPicker->Enable(true);
-			m_pBackgroundStartEndColourText->Enable(false);
-			m_pBackgroundStartColourPicker->Enable(false);
-			m_pBackgroundEndColourPicker->Enable(false);
+			m_pBackgroundColorText->Enable(true);
+			m_pBackgroundColorPicker->Enable(true);
+			m_pBackgroundStartEndColorText->Enable(false);
+			m_pBackgroundStartColorPicker->Enable(false);
+			m_pBackgroundEndColorPicker->Enable(false);
 			m_pBackgroundImageText->Enable(false);
 			m_pBackgroundImagePicker->Enable(false);
 
 			break;
 		case btGradient:
-			m_pBackgroundColourText->Enable(false);
-			m_pBackgroundColourPicker->Enable(false);
-			m_pBackgroundStartEndColourText->Enable(true);
-			m_pBackgroundStartColourPicker->Enable(true);
-			m_pBackgroundEndColourPicker->Enable(true);
+			m_pBackgroundColorText->Enable(false);
+			m_pBackgroundColorPicker->Enable(false);
+			m_pBackgroundStartEndColorText->Enable(true);
+			m_pBackgroundStartColorPicker->Enable(true);
+			m_pBackgroundEndColorPicker->Enable(true);
 			m_pBackgroundImageText->Enable(false);
 			m_pBackgroundImagePicker->Enable(false);
 
 			break;
 		case btImage:
-			m_pBackgroundColourText->Enable(false);
-			m_pBackgroundColourPicker->Enable(false);
-			m_pBackgroundStartEndColourText->Enable(false);
-			m_pBackgroundStartColourPicker->Enable(false);
-			m_pBackgroundEndColourPicker->Enable(false);
+			m_pBackgroundColorText->Enable(false);
+			m_pBackgroundColorPicker->Enable(false);
+			m_pBackgroundStartEndColorText->Enable(false);
+			m_pBackgroundStartColorPicker->Enable(false);
+			m_pBackgroundEndColorPicker->Enable(false);
 			m_pBackgroundImageText->Enable(true);
 			m_pBackgroundImagePicker->Enable(true);
 

@@ -38,7 +38,7 @@ namespace WinRuler
         SetupSizers();
 
 		// Centre the CAboutDialog class on the screen.
-        Centre();
+        Center();
     }
 
     CAboutDialog::~CAboutDialog()

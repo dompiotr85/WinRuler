@@ -330,15 +330,15 @@ namespace WinRuler
 		//! Background type choice.
 		wxChoice* m_pBackgroundTypeChoice = nullptr;
 
-		//! Background colours static texts.
-		wxStaticText* m_pBackgroundColourText = nullptr;
-		wxStaticText* m_pBackgroundStartEndColourText = nullptr;
+		//! Background colors static texts.
+		wxStaticText* m_pBackgroundColorText = nullptr;
+		wxStaticText* m_pBackgroundStartEndColorText = nullptr;
 		wxStaticText* m_pBackgroundImageText = nullptr;
 
-		//! Background colours.
-		wxColourPickerCtrl* m_pBackgroundColourPicker = nullptr;
-		wxColourPickerCtrl* m_pBackgroundStartColourPicker = nullptr;
-		wxColourPickerCtrl* m_pBackgroundEndColourPicker = nullptr;
+		//! Background colors.
+		wxColourPickerCtrl* m_pBackgroundColorPicker = nullptr;
+		wxColourPickerCtrl* m_pBackgroundStartColorPicker = nullptr;
+		wxColourPickerCtrl* m_pBackgroundEndColorPicker = nullptr;
 
 		//! Background image.
 		CFilePickerCtrl* m_pBackgroundImagePicker = nullptr;
@@ -346,19 +346,19 @@ namespace WinRuler
 		//! Scale and markers static box.
 		wxStaticBox* m_pScaleAndMarkersStaticBox = nullptr;
 
-		//! Ruler scale colour text.
-		wxStaticText* m_pRulerScaleColourText = nullptr;
+		//! Ruler scale color text.
+		wxStaticText* m_pRulerScaleColorText = nullptr;
 
-		//! Ruler scale colour.
-		wxColourPickerCtrl* m_pRulerScaleColourPicker = nullptr;
+		//! Ruler scale color.
+		wxColourPickerCtrl* m_pRulerScaleColorPicker = nullptr;
 
-		//! First and second marker colour text.
-		wxStaticText* m_pRulerFirstMarkerColourText = nullptr;
-		wxStaticText* m_pRulerSecondMarkerColourText = nullptr;
+		//! First and second marker color text.
+		wxStaticText* m_pRulerFirstMarkerColorText = nullptr;
+		wxStaticText* m_pRulerSecondMarkerColorText = nullptr;
 
-		//! First and second marker colour.
-		wxColourPickerCtrl* m_pFirstMarkerColourPicker = nullptr;
-		wxColourPickerCtrl* m_pSecondMarkerColourPicker = nullptr;
+		//! First and second marker color.
+		wxColourPickerCtrl* m_pFirstMarkerColorPicker = nullptr;
+		wxColourPickerCtrl* m_pSecondMarkerColorPicker = nullptr;
 
 		//! Special options static box.
 		wxStaticBox* m_pSpecialOptionsStaticBox = nullptr;

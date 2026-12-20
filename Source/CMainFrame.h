@@ -37,7 +37,7 @@ enum EMenuIDs
 	ID_RULER_POSITION_SCALE_ON_TOP = 13,
 	ID_RULER_POSITION_SCALE_ON_BOTTOM = 14,
 	ID_PIXELS_AS_UNIT = 15,
-	ID_CENTIMETRES_AS_UNIT = 16,
+	ID_CENTIMETERS_AS_UNIT = 16,
 	ID_INCHES_AS_UNIT = 17,
 	ID_PICAS_AS_UNIT = 18,
 	ID_ALWAYS_ON_TOP = 19,
@@ -62,7 +62,7 @@ namespace WinRuler
 		void OnOptionsClicked(wxCommandEvent& Event);
 		void OnNewRulerLengthClicked(wxCommandEvent& Event);
 		void OnPixelsAsUnitClicked(wxCommandEvent& Event);
-		void OnCentimetresAsUnitClicked(wxCommandEvent& Event);
+		void OnCentimetersAsUnitClicked(wxCommandEvent& Event);
 		void OnInchesAsUnitClicked(wxCommandEvent& Event);
 		void OnPicasAsUnitClicked(wxCommandEvent& Event);
 		void OnAlwaysOnTopClicked(wxCommandEvent& Event);
@@ -241,23 +241,22 @@ namespace WinRuler
 		ERulerPosition m_eRulerPosition = rpTop;
 
 		//! Ruler's unit of measurement.
-		ERulerUnits m_eRulerUnits = ruCentimetres;
+		ERulerUnits m_eRulerUnits = ruCentimeters;
 
 		//! Ruler's background type.
 		ERulerBackgroundType m_eRulerBackgroundType = btSolid;
 
-		//! Ruler's scale colour.
-		wxColour m_cRulerScaleColour = wxColour(0, 0, 0);
+		//! Ruler's scale color.
+		wxColor m_cRulerScaleColor = wxColor(0, 0, 0);
 
-		//! Ruler's background colour (used in btSolid background type).
-		wxColour m_cRulerBackgroundColour = wxColour(255, 164, 119);
+		//! Ruler's background color (used in btSolid background type).
+		wxColor m_cRulerBackgroundColor = wxColor(255, 164, 119);
 
-		//! Ruler's background start colour (used in btGradient background
-		//! type).
-		wxColour m_cRulerBackgroundStartColour = wxColour(255, 196, 119);
+		//! Ruler's background start color (used in btGradient background type).
+		wxColor m_cRulerBackgroundStartColor = wxColor(255, 196, 119);
 
-		//! Ruler's background end colour (used in btGradient background type).
-		wxColour m_cRulerBackgroundEndColour = wxColour(255, 142, 61);
+		//! Ruler's background end color (used in btGradient background type).
+		wxColor m_cRulerBackgroundEndColor = wxColor(255, 142, 61);
 
 		//! Ruler's background image that act as skin.
 		wxString m_sRulerBackgroundImagePath = wxString("");
@@ -291,11 +290,11 @@ namespace WinRuler
 		//! Second marker position.
 		int m_iSecondMarkerPosition = -1;
 
-		//! First marker colour.
-		wxColour m_cFirstMarkerColour = wxColour(0, 0, 255);
+		//! First marker color.
+		wxColor m_cFirstMarkerColor = wxColor(0, 0, 255);
 
-		//! Second marker colour.
-		wxColour m_cSecondMarkerColour = wxColour(255, 0, 0);
+		//! Second marker color.
+		wxColor m_cSecondMarkerColor = wxColor(255, 0, 0);
 
 		//! Snap to edges of the screen state.
 		bool m_bSnapToEdgesOfScreen = true;

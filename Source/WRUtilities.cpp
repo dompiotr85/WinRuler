@@ -58,29 +58,28 @@ namespace WinRuler
 		return static_cast<double>(static_cast<double>(APixelDistance) / static_cast<double>(GetPixelPerInch(DisplayNo).GetY()));
 	}
 
-	int CentimetresToPixelsHorizontal(unsigned int DisplayNo, double ACentimetreDistance)
+	int CentimetersToPixelsHorizontal(unsigned int DisplayNo, double ACentimeterDistance)
 	{
-		// Calculate how many pixels are in specified distance (in centimetres) and return result.
-		return static_cast<int>(std::trunc(GetPixelPerInch(DisplayNo).GetX() / 2.54) * ACentimetreDistance);
+		// Calculate how many pixels are in specified distance (in centimeters) and return result.
+		return static_cast<int>(std::trunc(GetPixelPerInch(DisplayNo).GetX() / 2.54) * ACentimeterDistance);
 	}
 
-	int CentimetresToPixelsVertical(unsigned int DisplayNo, double ACentimetreDistance)
+	int CentimetersToPixelsVertical(unsigned int DisplayNo, double ACentimeterDistance)
 	{
-		// Calculate how many pixels are in specified distance (in centimetres) and return result.
-		return static_cast<int>(std::trunc(GetPixelPerInch(DisplayNo).GetY() / 2.54) * ACentimetreDistance);
+		// Calculate how many pixels are in specified distance (in centimeters) and return result.
+		return static_cast<int>(std::trunc(GetPixelPerInch(DisplayNo).GetY() / 2.54) * ACentimeterDistance);
 	}
 
-	double PixelsToCentimetresHorizontal(unsigned int DisplayNo, int APixelDistance)
+	double PixelsToCentimetersHorizontal(unsigned int DisplayNo, int APixelDistance)
 	{
-		// Calculates how many centimetres are in specified pixel distance and return result.
+		// Calculates how many centimeters are in specified pixel distance and return result.
 		return static_cast<double>(
 			static_cast<double>(APixelDistance) / static_cast<double>(static_cast<double>(GetPixelPerInch(DisplayNo).GetX() / 2.54)));
 	}
 
-	double PixelsToCentimetresVertical(
-		unsigned int DisplayNo, int APixelDistance)
+	double PixelsToCentimetersVertical(unsigned int DisplayNo, int APixelDistance)
 	{
-		// Calculates how many centimetres are in specified pixel distance and return result.
+		// Calculates how many centimeters are in specified pixel distance and return result.
 		return static_cast<double>(
 			static_cast<double>(APixelDistance) / static_cast<double>(static_cast<double>(GetPixelPerInch(DisplayNo).GetY() / 2.54)));
 	}

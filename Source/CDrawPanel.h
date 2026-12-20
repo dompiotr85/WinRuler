@@ -74,16 +74,16 @@ namespace WinRuler
 		 * \param SurfaceRect           The rectangle that defines the area to draw in.
 		 * \param eRulerPosition        The position of the ruler (horizontal or vertical).
 		 * \param eRulerUnits           The units of the ruler (pixels, mm, inches, etc.).
-		 * \param cRulerScaleColour     The colour of the ruler scale.
-		 * \param cFirstMarkerColour    The colour of the first marker.
-		 * \param cSecondMarkerColour   The colour of the second marker.
+		 * \param cRulerScaleColor      The color of the ruler scale.
+		 * \param cFirstMarkerColor     The color of the first marker.
+		 * \param cSecondMarkerColor    The color of the second marker.
 		 * \param iFirstMarkerPosition  The position of the first marker.
 		 * \param iSecondMarkerPosition The position of the second marker.
          */
         void DrawRulerMarkers(
             wxDC& dc, wxRect& SurfaceRect,
             ERulerPosition eRulerPosition, ERulerUnits eRulerUnits,
-            wxColour& cRulerScaleColour, wxColour& cFirstMarkerColour, wxColour& cSecondMarkerColour,
+            wxColor& cRulerScaleColor, wxColor& cFirstMarkerColor, wxColor& cSecondMarkerColor,
             int iFirstMarkerPosition, int iSecondMarkerPosition);
 
         /**
@@ -91,11 +91,11 @@ namespace WinRuler
          * 
 		 * \param dc                    The device context to use for rendering.
 		 * \param SurfaceRect           The rectangle that defines the area to render in.
-		 * \param cRulerScaleColour     The colour of the ruler scale.
+		 * \param cRulerScaleColor      The color of the ruler scale.
 		 * \param eRulerPosition        The position of the ruler (horizontal or vertical).
 		 * \param eRulerUnits           The units of the ruler (pixels, mm, inches, etc.).
          */
-        void DrawRulerScale(wxDC& dc, wxRect& SurfaceRect, wxColour& cRulerScaleColour, ERulerPosition eRulerPosition, ERulerUnits eRulerUnits);
+        void DrawRulerScale(wxDC& dc, wxRect& SurfaceRect, wxColor& cRulerScaleColor, ERulerPosition eRulerPosition, ERulerUnits eRulerUnits);
         
         /**
 		 * This method draws the ruler surface on the specified device context takeing all specified parameters into account.
@@ -104,9 +104,9 @@ namespace WinRuler
 		 * \param SurfaceRect                   The rectangle that defines the area to render in.
 		 * \param eRulerPosition                The position of the ruler (horizontal or vertical).
 		 * \param eRulerBackgroundType          The type of the ruler background (solid color, gradient or bitmap).
-		 * \param cRulerBackgroundColour        The colour of the ruler background.
-		 * \param cRulerBackgroundStartColour   The start colour of the gradient if gradient background type is used, otherwise ignored.
-		 * \param cRulerBackgroundEndColour     The end colour of the gradient if gradient background type is used, otherwise ignored.
+		 * \param cRulerBackgroundColor         The color of the ruler background.
+		 * \param cRulerBackgroundStartColor    The start color of the gradient if gradient background type is used, otherwise ignored.
+		 * \param cRulerBackgroundEndColor      The end color of the gradient if gradient background type is used, otherwise ignored.
 		 * \param RulerBackgroundBitmapLeftH    The bitmap to use for the horizontal left background if bitmap background type is used, otherwise
          *                                      ignored.
 		 * \param RulerBackgroundBitmapMiddleH  The bitmap to use for the horizontal middle background if bitmap background type is used, otherwise
@@ -123,9 +123,9 @@ namespace WinRuler
             wxDC& dc, wxRect& SurfaceRect,
             ERulerPosition eRulerPosition,
             ERulerBackgroundType eRulerBackgroundType,
-            wxColour& cRulerBackgroundColour,
-            wxColour& cRulerBackgroundStartColour,
-            wxColour& cRulerBackgroundEndColour,
+            wxColor& cRulerBackgroundColor,
+            wxColor& cRulerBackgroundStartColor,
+            wxColor& cRulerBackgroundEndColor,
             wxBitmap RulerBackgroundBitmapLeftH,
             wxBitmap RulerBackgroundBitmapMiddleH,
             wxBitmap RulerBackgroundBitmapRightH,

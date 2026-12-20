@@ -41,8 +41,8 @@ namespace WinRuler
 	 */
 	typedef enum ERulerUnits
 	{
-		//! Centimetres as unit of measurement.
-		ruCentimetres,
+		//! Centimeters as unit of measurement.
+		ruCentimeters,
 		
 		//! Inches as unit of measurement.
 		ruInches,
@@ -59,10 +59,10 @@ namespace WinRuler
 	 */
 	typedef enum ERulerBackgroundType
 	{
-		//! Solid colour as ruler's background.
+		//! Solid color as ruler's background.
 		btSolid,
 		
-		//! Gradient colour as ruler's background.
+		//! Gradient color as ruler's background.
 		btGradient,
 		
 		//! Image as ruler's background.
@@ -141,40 +141,40 @@ namespace WinRuler
 	double PixelsToInchesVertical(unsigned int DisplayNo, int APixelDistance);
 
 	/**
-	 * Calculates conversion form centimetres to pixels (horizontal version).
+	 * Calculates conversion form centimeters to pixels (horizontal version).
 	 *
-	 * \param ACentimetreDistance	Centimetre distans that will be calculated to pixels.
+	 * \param ACentimeterDistance	Centimeter distans that will be calculated to pixels.
 	 *
-	 * \return	Returns result of centimetres to pixels calculation.
+	 * \return	Returns result of centimeters to pixels calculation.
 	 */
-	int CentimetresToPixelsHorizontal(unsigned int DisplayNo, double ACentimetreDistance);
+	int CentimetersToPixelsHorizontal(unsigned int DisplayNo, double ACentimeterDistance);
 
 	/**
-	 * Calculates conversion form centimetres to pixels (vertical version).
+	 * Calculates conversion form centimeters to pixels (vertical version).
 	 *
-	 * \param ACentimetreDistance	Centimetre distance that will be calculated to pixels.
+	 * \param ACentimeterDistance	Centimeter distance that will be calculated to pixels.
 	 *
-	 * \return	Returns result of centimetres to pixels calculation.
+	 * \return	Returns result of centimeters to pixels calculation.
 	 */
-	int CentimetresToPixelsVertical(unsigned int DisplayNo, double ACentimetreDistance);
+	int CentimetersToPixelsVertical(unsigned int DisplayNo, double ACentimeterDistance);
 
 	/**
-	 * Calculates conversion from pixels to centimetres (horizontal version).
+	 * Calculates conversion from pixels to centimeters (horizontal version).
 	 *
-	 * \param APixelDistance	Pixel distance that will be calculated to centimetres.
+	 * \param APixelDistance	Pixel distance that will be calculated to centimeters.
 	 * 
-	 * \return	Returns result of pixels to centimetres calculation.
+	 * \return	Returns result of pixels to centimeters calculation.
 	 */
-	double PixelsToCentimetresHorizontal(unsigned int DisplayNo, int APixelDistance);
+	double PixelsToCentimetersHorizontal(unsigned int DisplayNo, int APixelDistance);
 
 	/**
-	 * Calculates conversion from pixels to centimetres (vertical version).
+	 * Calculates conversion from pixels to centimeters (vertical version).
 	 *
-	 * \param APixelDistance	Pixel distance that will be calculated to centimetres.
+	 * \param APixelDistance	Pixel distance that will be calculated to centimeters.
 	 * 
-	 * \return	Returns result of pixels to centimetres calculation.
+	 * \return	Returns result of pixels to centimeters calculation.
 	 */
-	double PixelsToCentimetresVertical(unsigned int DisplayNo, int APixelDistance);
+	double PixelsToCentimetersVertical(unsigned int DisplayNo, int APixelDistance);
 
 	/**
 	 * Calculates conversion from picas to pixels (horizontal version).

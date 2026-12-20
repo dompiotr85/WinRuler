@@ -81,8 +81,8 @@ namespace WinRuler
                 ID_PIXELS_AS_UNIT,
                 translate("menu.context.unit.pixels"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruPixels ? true : false);
             pMenu->AppendRadioItem(
-                ID_CENTIMETRES_AS_UNIT,
-                translate("menu.context.unit.centimeters"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruCentimetres ? true : false);
+                ID_CENTIMETERS_AS_UNIT,
+                translate("menu.context.unit.centimeters"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruCentimeters ? true : false);
             pMenu->AppendRadioItem(
                 ID_INCHES_AS_UNIT,
                 translate("menu.context.unit.inches"))->Check(pMainFrame->m_eRulerUnits == ERulerUnits::ruInches ? true : false);
@@ -152,26 +152,25 @@ namespace WinRuler
         DrawRulerSurface(
             dc, surfaceRect, pMainFrame->m_eRulerPosition,
             pMainFrame->m_eRulerBackgroundType,
-            pMainFrame->m_cRulerBackgroundColour,
-            pMainFrame->m_cRulerBackgroundStartColour, pMainFrame->m_cRulerBackgroundEndColour,
+            pMainFrame->m_cRulerBackgroundColor,
+            pMainFrame->m_cRulerBackgroundStartColor, pMainFrame->m_cRulerBackgroundEndColor,
             pMainFrame->m_RulerBackgroundBitmapLeftH, pMainFrame->m_RulerBackgroundBitmapMiddleH, pMainFrame->m_RulerBackgroundBitmapRightH,
             pMainFrame->m_RulerBackgroundBitmapTopV, pMainFrame->m_RulerBackgroundBitmapMiddleV, pMainFrame->m_RulerBackgroundBitmapBottomV);
 
         // Draw ruler's scale.
-        DrawRulerScale(dc, surfaceRect, pMainFrame->m_cRulerScaleColour, pMainFrame->m_eRulerPosition, pMainFrame->m_eRulerUnits);
+        DrawRulerScale(dc, surfaceRect, pMainFrame->m_cRulerScaleColor, pMainFrame->m_eRulerPosition, pMainFrame->m_eRulerUnits);
 
         // Draw ruler's markers.
         DrawRulerMarkers(
             dc, surfaceRect, pMainFrame->m_eRulerPosition, pMainFrame->m_eRulerUnits,
-            pMainFrame->m_cRulerScaleColour,
-            pMainFrame->m_cFirstMarkerColour, pMainFrame->m_cSecondMarkerColour,
+            pMainFrame->m_cRulerScaleColor,
+            pMainFrame->m_cFirstMarkerColor, pMainFrame->m_cSecondMarkerColor,
             pMainFrame->m_iFirstMarkerPosition, pMainFrame->m_iSecondMarkerPosition);
     }
 
     void CDrawPanel::DrawRulerMarkers(
         wxDC& dc, wxRect& SurfaceRect, ERulerPosition eRulerPosition, ERulerUnits eRulerUnits,
-        wxColour& cRulerScaleColour,
-        wxColour& cFirstMarkerColour, wxColour& cSecondMarkerColour,
+        wxColor& cRulerScaleColor, wxColor& cFirstMarkerColor, wxColor& cSecondMarkerColor,
         int iFirstMarkerPosition, int iSecondMarkerPosition)
     {
         wxString TmpS;
@@ -192,20 +191,19 @@ namespace WinRuler
 		// Prepare device context. We will draw ruler's markers on it.
         
         // Set device context brush to transparent.
-        dc.SetBrush(wxBrush(wxTransparentColour, wxBRUSHSTYLE_TRANSPARENT));
+        dc.SetBrush(wxBrush(wxTransparentColor, wxBRUSHSTYLE_TRANSPARENT));
 
-		// Set device context pen colour to first marker colour and style to solid.
-        dc.SetPen(wxPen(cFirstMarkerColour, 1, wxPENSTYLE_SOLID));
+		// Set device context pen color to first marker color and style to solid.
+        dc.SetPen(wxPen(cFirstMarkerColor, 1, wxPENSTYLE_SOLID));
 
-		// Set device context font size to 6 and font colour to m_RulerScaleColour. Additionally, set font style to normal and weight to normal and
+		// Set device context font size to 6 and font color to m_RulerScaleColor. Additionally, set font style to normal and weight to normal and
         // family to default.
         wxFont font(6, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
         dc.SetFont(font);
-		// Set device context text foreground colour to m_RulerScaleColour.
-        dc.SetTextForeground(cRulerScaleColour);
+		// Set device context text foreground color to m_RulerScaleColor.
+        dc.SetTextForeground(cRulerScaleColor);
 
-		// Draw ruler's marker and its information depending on ruler's unit of
-		// measurement and ruler's position.
+		// Draw ruler's marker and its information depending on ruler's unit of measurement and ruler's position.
         switch (eRulerPosition)
         {
         case ERulerPosition::rpLeft:
@@ -217,8 +215,8 @@ namespace WinRuler
 			// Prepare temporary string TmpS for first marker.
             switch (eRulerUnits)
             {
-            case ERulerUnits::ruCentimetres:
-                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
+            case ERulerUnits::ruCentimeters:
+                TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
@@ -260,8 +258,8 @@ namespace WinRuler
             // If second marker's position is other than -1, we can draw it.
             if (iSecondMarkerPosition != -1)
             {
-                // Set pen colour to second marker's colour.
-                dc.SetPen(wxPen(cSecondMarkerColour, 1, wxPENSTYLE_SOLID));
+                // Set pen color to second marker's color.
+                dc.SetPen(wxPen(cSecondMarkerColor, 1, wxPENSTYLE_SOLID));
 
                 dc.DrawLine(
                     wxPoint(SurfaceRect.GetLeft(), SurfaceRect.GetTop() + 4 + iSecondMarkerPosition),
@@ -270,8 +268,8 @@ namespace WinRuler
                 // Prepare temporary string TmpS for second marker.
                 switch (eRulerUnits)
                 {
-                case ERulerUnits::ruCentimetres:
-                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
+                case ERulerUnits::ruCentimeters:
+                    TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
@@ -321,9 +319,9 @@ namespace WinRuler
 			// Prepare temporary string TmpS for first marker.
             switch (eRulerUnits)
             {
-            case ERulerUnits::ruCentimetres:
+            case ERulerUnits::ruCentimeters:
                 TmpS =
-                    wxString::FromDouble(PixelsToCentimetresVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
+                    wxString::FromDouble(PixelsToCentimetersVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
@@ -365,8 +363,8 @@ namespace WinRuler
             // If second marker's position is other than -1, we can draw it.
             if (iSecondMarkerPosition != -1)
             {
-                // Set pen colour to second marker's colour.
-                dc.SetPen(wxPen(cSecondMarkerColour, 1, wxPENSTYLE_SOLID));
+                // Set pen color to second marker's color.
+                dc.SetPen(wxPen(cSecondMarkerColor, 1, wxPENSTYLE_SOLID));
 
                 dc.DrawLine(
                     wxPoint(SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition, SurfaceRect.GetTop()),
@@ -375,8 +373,8 @@ namespace WinRuler
 				// Prepare temporary string TmpS for second marker.
                 switch (eRulerUnits)
                 {
-                case ERulerUnits::ruCentimetres:
-                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
+                case ERulerUnits::ruCentimeters:
+                    TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
@@ -430,8 +428,8 @@ namespace WinRuler
 			// Prepare temporary string TmpS for first marker.
             switch (eRulerUnits)
             {
-            case ERulerUnits::ruCentimetres:
-                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
+            case ERulerUnits::ruCentimeters:
+                TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
@@ -473,8 +471,8 @@ namespace WinRuler
 			// If second marker's position is other than -1, we can draw it.
             if (iSecondMarkerPosition != -1)
             {
-                // Set pen colour to second marker's colour.
-                dc.SetPen(wxPen(cSecondMarkerColour, 1, wxPENSTYLE_SOLID));
+                // Set pen color to second marker's color.
+                dc.SetPen(wxPen(cSecondMarkerColor, 1, wxPENSTYLE_SOLID));
 
                 dc.DrawLine(
                     wxPoint(SurfaceRect.GetLeft(), SurfaceRect.GetTop() + 4 + iSecondMarkerPosition),
@@ -483,8 +481,8 @@ namespace WinRuler
 				// Prepare temporary string TmpS for second marker.
                 switch (eRulerUnits)
                 {
-                case ERulerUnits::ruCentimetres:
-                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
+                case ERulerUnits::ruCentimeters:
+                    TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
@@ -533,8 +531,8 @@ namespace WinRuler
 			// Prepare temporary string TmpS for first marker.
             switch (eRulerUnits)
             {
-            case ERulerUnits::ruCentimetres:
-                TmpS = wxString::FromDouble(PixelsToCentimetresVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
+            case ERulerUnits::ruCentimeters:
+                TmpS = wxString::FromDouble(PixelsToCentimetersVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
@@ -576,8 +574,8 @@ namespace WinRuler
 			// If second marker's position is other than -1, we can draw it.
             if (iSecondMarkerPosition != -1)
             {
-                // Set pen colour to second marker's colour.
-                dc.SetPen(wxPen(cSecondMarkerColour, 1, wxPENSTYLE_SOLID));
+                // Set pen color to second marker's color.
+                dc.SetPen(wxPen(cSecondMarkerColor, 1, wxPENSTYLE_SOLID));
 
                 dc.DrawLine(
                     wxPoint(SurfaceRect.GetLeft() + 4 + iSecondMarkerPosition, SurfaceRect.GetTop()),
@@ -586,8 +584,8 @@ namespace WinRuler
 				// Prepare temporary string TmpS for second marker.
                 switch (eRulerUnits)
                 {
-                case ERulerUnits::ruCentimetres:
-                    TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
+                case ERulerUnits::ruCentimeters:
+                    TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
@@ -631,7 +629,7 @@ namespace WinRuler
     }
 
     void CDrawPanel::DrawRulerScale(
-        wxDC& dc, wxRect& SurfaceRect, wxColour& cRulerScaleColour, ERulerPosition eRulerPosition, ERulerUnits eRulerUnits)
+        wxDC& dc, wxRect& SurfaceRect, wxColor& cRulerScaleColor, ERulerPosition eRulerPosition, ERulerUnits eRulerUnits)
     {
 		// Prepare device context. We will draw ruler's scale on it.
         unsigned int I, sT, pT;
@@ -640,19 +638,18 @@ namespace WinRuler
         wxCoord TextWidth, TextHeight;
 
 		// Set device context brush to transparent.
-        dc.SetBrush(wxBrush(wxTransparentColour, wxBRUSHSTYLE_TRANSPARENT));
+        dc.SetBrush(wxBrush(wxTransparentColor, wxBRUSHSTYLE_TRANSPARENT));
 
-        // Set device context pen to SOLID, with width equal 1 and colour
-		// equal to m_RulerScaleColour.
-        dc.SetPen(wxPen(cRulerScaleColour, 1, wxPENSTYLE_SOLID));
+        // Set device context pen to SOLID, with width equal 1 and color equal to m_RulerScaleColor.
+        dc.SetPen(wxPen(cRulerScaleColor, 1, wxPENSTYLE_SOLID));
 
         // Set device context font size to 6 and font style to normal, weight
         // to normal and family to default.
         wxFont font(6, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
         dc.SetFont(font);
 
-		// Set device context text foreground colour to m_RulerScaleColour.
-        dc.SetTextForeground(cRulerScaleColour);
+		// Set device context text foreground color to m_RulerScaleColor.
+        dc.SetTextForeground(cRulerScaleColor);
 
         // Depending on ruler's position and ruler's unit of measurement:
         switch (eRulerPosition)
@@ -660,10 +657,10 @@ namespace WinRuler
         case ERulerPosition::rpLeft:    // Ruler's position on left side.
             switch (eRulerUnits)
             {
-            case ERulerUnits::ruCentimetres: // Ruler's unit as centimetres.
+            case ERulerUnits::ruCentimeters: // Ruler's unit as centimeters.
                 sT = SurfaceRect.GetHeight() - 10;
                 ID = 0.0;
-                I = CentimetresToPixelsVertical(0, ID);
+                I = CentimetersToPixelsVertical(0, ID);
                 
                 while (I < sT)
                 {
@@ -693,12 +690,12 @@ namespace WinRuler
                     }
 
                     ID = ID + 0.125;
-                    I = CentimetresToPixelsVertical(0, ID);
+                    I = CentimetersToPixelsVertical(0, ID);
                 }
 
                 dc.DrawLine(wxPoint(0, 4 + sT), wxPoint(12, 4 + sT));
 
-                TmpS = wxString::FromDouble(PixelsToCentimetresVertical(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToCentimetersVertical(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
                 dc.DrawText(TmpS, wxPoint(14, 4 + sT - TextHeight));
 
@@ -841,10 +838,10 @@ namespace WinRuler
         case ERulerPosition::rpTop:
             switch (eRulerUnits)
             {
-            case ERulerUnits::ruCentimetres: // Ruler's unit as centimetres.
+            case ERulerUnits::ruCentimeters: // Ruler's unit as centimeters.
                 sT = SurfaceRect.GetWidth() - 10;
                 ID = 0.0;
-                I = CentimetresToPixelsHorizontal(0, ID);
+                I = CentimetersToPixelsHorizontal(0, ID);
                 while (I < sT)
                 {
                     pT = 4 + I;
@@ -873,12 +870,12 @@ namespace WinRuler
                     }
 
                     ID = ID + 0.125;
-                    I = CentimetresToPixelsHorizontal(0, ID);
+                    I = CentimetersToPixelsHorizontal(0, ID);
                 }
 
                 dc.DrawLine(wxPoint(4 + sT, 0), wxPoint(4 + sT, 12));
 
-                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
                 dc.DrawText(TmpS, wxPoint(4 + sT - TextWidth, 12));
 
@@ -1022,10 +1019,10 @@ namespace WinRuler
         case ERulerPosition::rpRight:
             switch (eRulerUnits)
             {
-            case ERulerUnits::ruCentimetres: // Ruler's unit as centimetres.
+            case ERulerUnits::ruCentimeters: // Ruler's unit as centimeters.
                 sT = SurfaceRect.GetHeight() - 10;
                 ID = 0.0;
-                I = CentimetresToPixelsVertical(0, ID);
+                I = CentimetersToPixelsVertical(0, ID);
                 while (I < sT)
                 {
                     pT = 4 + I;
@@ -1055,12 +1052,12 @@ namespace WinRuler
                     }
 
                     ID = ID + 0.125;
-                    I = CentimetresToPixelsVertical(0, ID);
+                    I = CentimetersToPixelsVertical(0, ID);
                 }
 
                 dc.DrawLine(wxPoint(SurfaceRect.GetRight() - 1 - 12, 4 + sT), wxPoint(SurfaceRect.GetRight(), 4 + sT));
 
-                TmpS = wxString::FromDouble(PixelsToCentimetresVertical(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToCentimetersVertical(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
                 dc.DrawText(TmpS, wxPoint(SurfaceRect.GetRight() - 1 - 14 - TextWidth, 4 + sT - TextHeight));
 
@@ -1206,10 +1203,10 @@ namespace WinRuler
         case ERulerPosition::rpBottom:
             switch (eRulerUnits)
             {
-            case ERulerUnits::ruCentimetres: // Ruler's unit as centimetres.
+            case ERulerUnits::ruCentimeters: // Ruler's unit as centimeters.
                 sT = SurfaceRect.GetWidth() - 10;
                 ID = 0.0;
-                I = CentimetresToPixelsHorizontal(0, ID);
+                I = CentimetersToPixelsHorizontal(0, ID);
                 while (I < sT)
                 {
                     pT = 4 + I;
@@ -1239,12 +1236,12 @@ namespace WinRuler
                     }
 
                     ID = ID + 0.125;
-                    I = CentimetresToPixelsHorizontal(0, ID);
+                    I = CentimetersToPixelsHorizontal(0, ID);
                 }
 
                 dc.DrawLine(wxPoint(4 + sT, SurfaceRect.GetBottom() - 1 - 12), wxPoint(4 + sT, SurfaceRect.GetBottom()));
 
-                TmpS = wxString::FromDouble(PixelsToCentimetresHorizontal(0, sT), 2);
+                TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, sT), 2);
                 dc.GetTextExtent(TmpS, &TextWidth, &TextHeight);
                 dc.DrawText(TmpS, wxPoint(4 + sT - TextWidth, SurfaceRect.GetBottom() - 1 - 12 - TextHeight));
 
@@ -1395,7 +1392,7 @@ namespace WinRuler
         wxDC& dc, wxRect& SurfaceRect,
         ERulerPosition eRulerPosition,
         ERulerBackgroundType eRulerBackgroundType,
-        wxColour& cRulerBackgroundColour, wxColour& cRulerBackgroundStartColour, wxColour& cRulerBackgroundEndColour,
+        wxColor& cRulerBackgroundColor, wxColor& cRulerBackgroundStartColor, wxColor& cRulerBackgroundEndColor,
         wxBitmap RulerBackgroundBitmapLeftH, wxBitmap RulerBackgroundBitmapMiddleH, wxBitmap RulerBackgroundBitmapRightH,
         wxBitmap RulerBackgroundBitmapTopV, wxBitmap RulerBackgroundBitmapMiddleV, wxBitmap RulerBackgroundBitmapBottomV)
     {
@@ -1408,10 +1405,10 @@ namespace WinRuler
             // Ruler's background as solid.
             case ERulerBackgroundType::btSolid:
 				// Prepare display context's brush.
-                dc.SetBrush(wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
+                dc.SetBrush(wxBrush(cRulerBackgroundColor, wxBRUSHSTYLE_SOLID));
 
 				// Prepare display context's pen.
-                dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
+                dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
 
                 // Draw rectangle on whole surface size.
                 dc.DrawRectangle(SurfaceRect);
@@ -1420,10 +1417,10 @@ namespace WinRuler
             // Ruler's background as gradient.
             case ERulerBackgroundType::btGradient:
 				// Prepare display context's pen.
-                dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
+                dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
 
                 // Draw gradient rectangle on whole surface size.
-                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColour, cRulerBackgroundEndColour, wxRIGHT);
+                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColor, cRulerBackgroundEndColor, wxRIGHT);
 
                 break;
                // Ruler's background as image.
@@ -1452,7 +1449,7 @@ namespace WinRuler
             // Ruler's background as solid.
             case ERulerBackgroundType::btSolid:
 				// Prepare display context's brush.
-                dc.SetBrush(wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
+                dc.SetBrush(wxBrush(cRulerBackgroundColor, wxBRUSHSTYLE_SOLID));
 
 				// Prepare display context's pen.
                 dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
@@ -1464,10 +1461,10 @@ namespace WinRuler
             // Ruler's background as gradient.
             case ERulerBackgroundType::btGradient:
 				// Prepare display context's pen.
-                dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
+                dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
 
                 // Draw gradient rectangle on whole surface size.
-                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColour, cRulerBackgroundEndColour, wxDOWN);
+                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColor, cRulerBackgroundEndColor, wxDOWN);
 
                 break;
             // Ruler's background as image.
@@ -1495,7 +1492,7 @@ namespace WinRuler
             // Ruler's background as solid.
             case ERulerBackgroundType::btSolid:
 				// Prepare display context's brush.
-                dc.SetBrush(wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
+                dc.SetBrush(wxBrush(cRulerBackgroundColor, wxBRUSHSTYLE_SOLID));
 
 				// Prepare display context's pen.
                 dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
@@ -1507,10 +1504,10 @@ namespace WinRuler
             // Ruler's background as gradient.
             case ERulerBackgroundType::btGradient:
 				// Prepare display context's pen.
-                dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
+                dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
 
                 // Draw gradient rectangle on whole surface size.
-                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColour, cRulerBackgroundEndColour, wxLEFT);
+                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColor, cRulerBackgroundEndColor, wxLEFT);
 
                 break;
             // Ruler's background as image.
@@ -1539,7 +1536,7 @@ namespace WinRuler
             case ERulerBackgroundType::btSolid:
 				// Prepare display context's brush.
                 dc.SetBrush(
-                    wxBrush(cRulerBackgroundColour, wxBRUSHSTYLE_SOLID));
+                    wxBrush(cRulerBackgroundColor, wxBRUSHSTYLE_SOLID));
 
 				// Prepare display context's pen.
                 dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
@@ -1551,10 +1548,10 @@ namespace WinRuler
             // Ruler's background as gradient.
             case ERulerBackgroundType::btGradient:
 				// Prepare display context's pen
-                dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
+                dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_TRANSPARENT));
 
                 // Draw gradient rectangle on whole surface size.
-                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColour, cRulerBackgroundEndColour, wxUP);
+                dc.GradientFillLinear(SurfaceRect, cRulerBackgroundStartColor, cRulerBackgroundEndColor, wxUP);
 
                 break;
             // Ruler's background as image.
@@ -1584,8 +1581,8 @@ namespace WinRuler
             return;
         }
 
-        dc.SetPen(wxPen(wxColour(0, 0, 0), 1, wxPENSTYLE_SOLID));
-        dc.SetBrush(wxBrush(wxColour(0, 0, 0), wxBRUSHSTYLE_TRANSPARENT));
+        dc.SetPen(wxPen(wxColor(0, 0, 0), 1, wxPENSTYLE_SOLID));
+        dc.SetBrush(wxBrush(wxColor(0, 0, 0), wxBRUSHSTYLE_TRANSPARENT));
         dc.DrawRectangle(wxRect(0, 0, SurfaceRect.GetWidth(), SurfaceRect.GetHeight()));
     }
 

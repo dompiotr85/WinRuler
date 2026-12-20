@@ -33,7 +33,7 @@ namespace WinRuler
 		SetupSizers();
 
 		// Centre license dialog.
-		Centre();
+		Center();
 	}
 
 	CLicenseDialog::~CLicenseDialog()
@@ -71,7 +71,7 @@ namespace WinRuler
 		wxBoxSizer* pSizer = new wxBoxSizer(wxVERTICAL);
 
 		pSizer->Add(m_pTextCtrl, wxSizerFlags().Proportion(1).Expand().Border(wxALL, 5));
-		pSizer->Add(m_pCloseButton, wxSizerFlags().Centre().Border(wxALL, 5));
+		pSizer->Add(m_pCloseButton, wxSizerFlags().Center().Border(wxALL, 5));
 
 		SetSizerAndFit(pSizer);
 	}
