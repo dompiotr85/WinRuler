@@ -216,15 +216,15 @@ namespace WinRuler
             switch (eRulerUnits)
             {
             case ERulerUnits::ruCentimeters:
-                TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
+                TmpS = wxString::FromDouble(PixelsToCentimetersVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
+                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
+                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
 
                 break;
             case ERulerUnits::ruPixels:
@@ -269,15 +269,15 @@ namespace WinRuler
                 switch (eRulerUnits)
                 {
                 case ERulerUnits::ruCentimeters:
-                    TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
+                    TmpS = wxString::FromDouble(PixelsToCentimetersVertical(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
-                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + " " + InchesSymbol;
+                    TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iSecondMarkerPosition), 2) + " " + InchesSymbol;
 
                     break;
                 case ERulerUnits::ruPicas:
-                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + " " + PicasSymbol;
+                    TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iSecondMarkerPosition), 2) + " " + PicasSymbol;
 
                     break;
                 case ERulerUnits::ruPixels:
@@ -321,15 +321,15 @@ namespace WinRuler
             {
             case ERulerUnits::ruCentimeters:
                 TmpS =
-                    wxString::FromDouble(PixelsToCentimetersVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
+                    wxString::FromDouble(PixelsToCentimetersHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
+                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
+                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
 
                 break;
             case ERulerUnits::ruPixels:
@@ -429,15 +429,15 @@ namespace WinRuler
             switch (eRulerUnits)
             {
             case ERulerUnits::ruCentimeters:
-                TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
+                TmpS = wxString::FromDouble(PixelsToCentimetersVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
+                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
+                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
 
                 break;
             case ERulerUnits::ruPixels:
@@ -482,15 +482,15 @@ namespace WinRuler
                 switch (eRulerUnits)
                 {
                 case ERulerUnits::ruCentimeters:
-                    TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
+                    TmpS = wxString::FromDouble(PixelsToCentimetersVertical(0, iSecondMarkerPosition), 2) + " " + CentimetersSymbol;
 
                     break;
                 case ERulerUnits::ruInches:
-                    TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iSecondMarkerPosition), 2) + " " + InchesSymbol;
+                    TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iSecondMarkerPosition), 2) + " " + InchesSymbol;
 
                     break;
                 case ERulerUnits::ruPicas:
-                    TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iSecondMarkerPosition), 2) + " " + PicasSymbol;
+                    TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iSecondMarkerPosition), 2) + " " + PicasSymbol;
 
                     break;
                 case ERulerUnits::ruPixels:
@@ -532,15 +532,15 @@ namespace WinRuler
             switch (eRulerUnits)
             {
             case ERulerUnits::ruCentimeters:
-                TmpS = wxString::FromDouble(PixelsToCentimetersVertical(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
+                TmpS = wxString::FromDouble(PixelsToCentimetersHorizontal(0, iFirstMarkerPosition), 2) + " " + CentimetersSymbol;
 
                 break;
             case ERulerUnits::ruInches:
-                TmpS = wxString::FromDouble(PixelsToInchesVertical(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
+                TmpS = wxString::FromDouble(PixelsToInchesHorizontal(0, iFirstMarkerPosition), 2) + " " + InchesSymbol;
 
                 break;
             case ERulerUnits::ruPicas:
-                TmpS = wxString::FromDouble(PixelsToPicasVertical(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
+                TmpS = wxString::FromDouble(PixelsToPicasHorizontal(0, iFirstMarkerPosition), 2) + " " + PicasSymbol;
 
                 break;
             case ERulerUnits::ruPixels:
