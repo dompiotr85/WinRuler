@@ -1,344 +1,167 @@
-# WINRULER CODING STYLE GUIDE
-## 1. PURPOSE AND SCOPE
+# Coding Style Guide
 
-This document defines the coding conventions for the WinRuler project.
-Its purpose is to keep C++ source code consistent, readable, maintainable, and approachable for contributors.
+| Property | Value |
+|---|---|
+| Document ID | WR-DEV-004 |
+| Document version | 0.1 |
+| Category | DEV — Developer Documentation |
+| Target audiences | DEV, CON, MNT |
+| Status | Approved |
+| Priority | Not assigned |
+| Distribution targets | source-code |
+| Last updated | 2026-12-20 |
+| Last reviewed | 2026-12-20 |
 
-The conventions are based on the existing source code implementation. Existing code may contain legacy constructs; the preferred rules for new code
-are explicitly identified below.
+## 1. Purpose and Scope
 
-## 2. LANGUAGE AND SOURCE FILES
+These conventions govern project-owned C++ code in WinRuler. They support consistent, maintainable contributions without requiring unrelated changes to legacy implementations. Preferences for new or intentionally reformatted code do not imply that every existing file already complies.
 
-- Use C++ for application code and wxWidgets for the graphical user interface.
-- Use .h for declarations and .cpp for implementations.
-- Use English for identifiers, comments, documentation, and commit messages.
-- Use UTF-8 encoding for source files to support copyright and localized text.
-- Keep each principal class in a matching pair of files when practical, for example `CAboutDialog.h` and `CAboutDialog.cpp`.
-- Prefer one primary class per header and implementation pair.
+### Source baseline
 
-## 3. COPYRIGHT AND LICENSE HEADER
+- Repository: [dompiotr85/WinRuler](https://github.com/dompiotr85/WinRuler).
+- Primary source: `Documentation/Development/coding-style.md` on remote `develop`, Git blob `d36e38ce3f9acd8fbd5a333ef102649fabf18fb0`.
+- Historical source: `Documentation/Coding Style.txt` on remote `main`, Git blob `f55010f1ad24e9a20f3b2798bd92e429e748e8ca`.
+- Owner decisions: American English, removal of the fixed 80-character line limit, and Context-Based Naming Convention (2026-12-20).
+- Assessment: document comparison and editorial migration; no new source-wide compliance audit or build. The source blobs identify the inspected documents, not a newly verified branch-head commit.
 
-Begin every project-owned C++ header and implementation file with the following comment, updating the year range when appropriate:
+## 2. Language and Source Files
 
-```c++
+- Implement application logic in C++ and the GUI with wxWidgets.
+- Use `.h` for declarations and `.cpp` for definitions; normally keep one principal class in a matching file pair.
+- Use American English for project-owned identifiers, comments, documentation and commit messages. Preserve external API names and locale-specific translated content.
+- Encode source files in UTF-8.
+
+## 3. Copyright and License Header
+
+Place the project copyright and MIT license notice before guards or includes in each project-owned C++ source and header file. Update the year range when appropriate.
+
+```cpp
 /**
  * Copyright © 2024-2026 Piotr Domanski
  * Licensed under the MIT license.
  **/
 ```
 
-Keep the license header at the top of the file, before include guards or #include directives. The project's LICENSE file contains the full terms.
+The full license is in [LICENSE](../../LICENSE).
 
-## 4. HEADER FILE ORGANIZATION
+## 4. Header File Organization
 
-Organize headers in the following order:
-1. Copyright and license comment.
-2. Include guard.
-3. Required third-party or standard-library includes.
-4. Required project-local includes.
-5. WinRuler namespace.
-6. Class documentation and declaration.
-7. Closing namespace comment.
-8. Closing include-guard comment.
+Order the file as follows: license notice, include guard, required standard or third-party headers, project headers, WinRuler namespace, documented declarations, namespace closing comment, and guard closing comment.
 
-Use an uppercase include guard based on the filename. The existing project uses identifiers such as `_CABOUTDIALOG_H_`; however, names beginning with
-an underscore followed by an uppercase letter are reserved in C++. For new headers, use the safe form `WINRULER_CABOUTDIALOG_H` instead.
+New guards use an uppercase filename-derived identifier with the `WINRULER_` prefix. Legacy guards such as `_CABOUTDIALOG_H_` use reserved C++ identifiers and are not the preferred form.
 
-Example:
-
-```c++
-#ifndef WINRULER_CABOUTDIALOG_H
-#define WINRULER_CABOUTDIALOG_H
-
-#include <wx/wx.h>
-
-#include "CLicenseDialog.h"
+```cpp
+#ifndef WINRULER_EXAMPLE_H
+#define WINRULER_EXAMPLE_H
 
 namespace WinRuler
 {
-    class CAboutDialog : 
-      public wxDialog
-    {
-        // Class declaration.
-    };
+    class CExample;
 } // end namespace WinRuler
 
-#endif // WINRULER_CABOUTDIALOG_H
+#endif // WINRULER_EXAMPLE_H
 ```
 
-Include only the dependencies required by a file. Use forward declarations when appropriate and when complete types are not needed.
+Include only necessary dependencies. Forward-declare types where their complete definitions are unnecessary.
 
-## 5. IMPLEMENTATION FILE ORGANIZATION
+## 5. Implementation File Organization
 
-Organize .cpp files in the following order:
-1. Copyright and license comment.
-2. Corresponding class header.
-3. Additional required includes.
-4. File-local constants and definitions, if necessary.
-5. WinRuler namespace.
-6. wxWidgets event table, if used.
-7. Constructor and destructor definitions.
-8. Initialization and control-creation methods.
-9. Layout methods.
-10. Event handlers and other method implementations.
-11. Closing namespace comment.
+After the license notice, include the matching header first, followed by additional dependencies. Place necessary file-local definitions before the namespace, then any static event table, constructors and destructors, initialization and control creation, layout, and other method definitions and event handlers. Close the namespace with its identifying comment. Prefer scoped constants over unnecessary macros.
 
-Include the matching header first, for example:
+## 6. Namespaces
 
-```c++
-#include "CAboutDialog.h"
-```
+Keep project-owned application classes and functions in `WinRuler`. Use Allman braces and the closing comment illustrated in Section 4. Avoid global using-directives in headers.
 
-Avoid unnecessary preprocessor macros for constants. Prefer appropriately scoped constexpr constants or wxWidgets-supported identifiers where practical.
+## 7. Identifier Naming
 
-## 6. NAMESPACES
-
-Place WinRuler-owned application classes and functions in the WinRuler namespace. Use the following brace and closing-comment style:
-
-```c++
-namespace WinRuler
-{
-    // Declarations or definitions.
-} // end namespace WinRuler
-```
-
-Avoid global using-directives in header files.
-
-## 7. IDENTIFIER NAMING
-
-Use descriptive English names and preserve the naming style of the project.
+Use descriptive names and apply the Context-Based Naming Convention approved by the project owner.
 
 | Element | Convention | Example |
-|---|---|---:|
-| Class | C + PascalCase | CAboutDialog |
-| Method | PascalCase | CreateControls |
-| Event handler | On + descriptive action | OnClose |
-| Method parameter | PascalCase | Parent, Event, Size |
-| Private member variable | m_ + descriptive name | m_pCloseButton |
-| Pointer member variable | m_p + PascalCase | m_pLicenseDialog |
-| Local pointer variable | p + PascalCase | pSizer1 |
-| Compile-time constant | Descriptive uppercase or project-consistent name | ID_LICENSE_BUTTON |
-| Namespace | PascalCase | WinRuler |
-| Header / implementation file | Match primary class | CAboutDialog.h |
+|---|---|---|
+| Class | C + PascalCase | `CAboutDialog` |
+| GUI method | PascalCase | `CreateControls` |
+| Event handler | On + PascalCase | `OnClose` |
+| Application subsystem method | lowerCamelCase | `loadLanguage` |
+| Subsystem accessor | lowerCamelCase | `getLanguageManager` |
+| Method parameter | PascalCase | `Parent` |
+| Private member | m_ + descriptive name | `m_pCloseButton` |
+| Pointer member | m_p + PascalCase | `m_pLicenseDialog` |
+| Local pointer | p + PascalCase | `pMainSizer` |
+| Compile-time constant | Descriptive uppercase or project-consistent name | `ID_LICENSE_BUTTON` |
+| Namespace | PascalCase | `WinRuler` |
+| File pair | Match principal class | `CAboutDialog.h`, `CAboutDialog.cpp` |
 
-The `m_p` and `p` prefixes are part of the current project style for pointer variables. Use them consistently where that convention applies.
+### 7.1. Context-Based Naming Convention
 
-Prefer meaningful names over numbered placeholders. For example, prefer `pMainSizer` and `pButtonSizer` over `pSizer1` and `pSizer2`.
+GUI methods and event handlers retain PascalCase. Methods belonging to application subsystems such as the Dynamic Localization Engine (DLE) and Settings Persistence Engine (SPE) use lowerCamelCase. For example, GUI methods include `CreateControls`, `SetupSizers` and `UpdateLocalization`; subsystem methods include `loadLanguage`, `saveSetting` and `getCurrentLocaleIdentifier`. These names illustrate conventions, not complete signatures.
 
-## 8. INDENTATION, BRACES, AND WHITESPACE
+Overrides retain the spelling required by the base-class contract. Existing deviations do not require a repository-wide rename. The approved decision concerns GUI and subsystem methods; it does not establish a new naming rule for unrelated free functions or types. Prefer meaningful pointer names to numbered placeholders.
 
-- Use four spaces per indentation level in new and reformatted code.
-- Do not mix tabs and spaces within a file.
-- Place opening braces on their own line for namespaces, classes, methods, and control-flow statements (Allman style).
-- Place closing braces on their own lines.
-- Use one space after commas and around binary operators.
-- Leave a blank line between method definitions and logical code sections.
-- Keep long declarations readable by wrapping parameter lists across lines.
-- End statements with semicolons and class declarations with };.
-- Use consistent indentation inside wxWidgets event tables.
+## 8. Indentation, Braces, and Whitespace
 
-Example:
+- Indent new or intentionally reformatted code by four spaces per level. Do not mix tabs and spaces within a file.
+- Use Allman braces for namespaces, classes, methods and control flow, with closing braces on separate lines.
+- Separate binary operators and comma-delimited items with appropriate spaces; use blank lines between methods and logical sections.
+- There is no fixed 80-character line limit. Wrap declarations and parameter lists when readability benefits, not merely to satisfy that former limit.
+- Terminate statements and class declarations correctly; keep event-table indentation consistent.
+- Normalize legacy tab indentation when intentionally reformatting rather than mixing indentation styles.
 
-```c++
-void CAboutDialog::Init()
-{
-    m_pHeaderStaticBitmap = nullptr;
-    m_pLicenseDialog = nullptr;
-}
+## 9. Class Declarations and Access Sections
+
+Document each class before its declaration. Group public constructors and methods before private handlers and members, use explicit access labels, and separate logical groups with blank lines. Include the event-table declaration macro where a static event table is used. Keep inheritance formatting consistent; multiline base lists are acceptable.
+
+## 10. Comments and Doxygen Documentation
+
+Write comments in American English. Describe intent and non-obvious behavior rather than restating operations. Use Doxygen block comments for classes, constructors, methods and significant public declarations; retain backslash commands such as `\param`. Use `//` for implementation notes and `//!` for concise member descriptions. Keep comments synchronized with changes in behavior and parameters.
+
+## 11. Constructors and Initialization
+
+Initialize base classes using initializer lists and initialize all members before use. Prefer member initializer lists or in-class initialization for simple new state. Use `nullptr` instead of `NULL`. Where the established GUI pattern is useful, separate state initialization (`Init`), widget creation (`CreateControls`) and layout (`SetupSizers`). Do not leave member pointers uninitialized.
+
+## 12. wxWidgets Event Handling
+
+Keep handlers in the GUI class responsible for the event. Use the `On` prefix and compatible wxWidgets event types. Static event tables remain acceptable; place their begin/end macros near the beginning of the implementation inside the namespace. Use `WXUNUSED` or an unnamed parameter for intentionally unused arguments when compatible with the declaration. Call `Event.Skip()` only when normal further event processing is intended.
+
+## 13. wxWidgets Ownership and Memory Management
+
+Respect parent-child window ownership. Avoid indiscriminate manual deletion of child controls and double deletion. Use `wxDELETE` only where ownership and lifecycle justify it. Prefer automatic storage for temporary modal dialogs where supported and RAII or standard smart pointers for resources not owned by wxWidgets. Retain pointers to temporary dialogs only when their lifetime requires it.
+
+## 14. GUI Construction and Layout
+
+When using the established GUI pattern, create widgets in `CreateControls` and configure and attach sizers in `SetupSizers`. Prefer sizer-based layouts to fixed positions, use `wxSizerFlags` and layout constants consistently, and avoid unexplained fixed sizes and spacers where flexible layout is practical. Keep application-controlled user-visible strings ready for localization. See [GUI components](../Technical/gui-components-technical-specification.md) and [DLE](../Technical/dle-technical-specification.md) for implemented behavior and localization boundaries.
+
+## 15. Constants, Macros, and Types
+
+Use wxWidgets types when required by its APIs, including `wxString`, `wxPoint`, `wxSize`, `wxWindowID` and event types. Prefer scoped or `constexpr` constants for new application values. Reserve macros for guards, platform configuration and required framework mechanisms. Use `nullptr` for null pointers and name meaningful dimensions and identifiers rather than introducing magic numbers.
+
+## 16. Error Handling and Resource Safety
+
+Check operations that may fail, including image loading, file access, database access and acquisition of external resources. Report failures consistently through the project's logging and user-facing error conventions. Do not silently discard failures affecting functionality. Release temporary resources on all exit paths.
+
+## 17. Consistency and Code Review
+
+Before submitting changes, check:
+
+- [ ] Identifiers follow the applicable naming convention.
+- [ ] License notices and include guards are correct.
+- [ ] Header dependencies are necessary.
+- [ ] Indentation, braces and spacing are consistent.
+- [ ] Public methods and non-obvious behavior are documented in English.
+- [ ] Members are initialized and ownership is clear.
+- [ ] GUI ownership and layout follow wxWidgets conventions.
+- [ ] Unnecessary magic numbers, macros and redundant comments are absent.
+- [ ] Code builds in relevant supported configurations.
+
+Keep legacy modifications focused. Avoid combining unrelated formatting changes with functional fixes unless style cleanup is explicitly within scope. This checklist describes review expectations, not completed verification results.
+
+## 18. Logging and Diagnostic Messages
+
+Guard developer-only diagnostics with `#ifdef _DEBUG` and `#endif`, including applicable `wxLogDebug`, `wxLogInfo`, `wxLogMessage` and `wxLogVerbose` calls. Release builds must not expose routine internal execution, initialization, configuration or database diagnostics. Evaluate warnings individually for user relevance. Keep errors and essential user-facing notifications available in both configurations, localizing them through DLE when applicable. Logging must not contain side effects or operations required for correct execution; functional behavior must remain consistent regardless of diagnostic logging.
+
+```cpp
+#ifdef _DEBUG
+    wxLogDebug("Component initialized successfully.");
+#endif
 ```
 
-Existing files may use tabs; normalize indentation when intentionally
-reformatting a file rather than introducing mixed indentation.
-
-## 9. CLASS DECLARATIONS AND ACCESS SECTIONS
-
-- Document the class immediately before its declaration.
-- Declare public constructors and methods before private event handlers and data members, following the established CAboutDialog layout.
-- Use explicit public: and private: access labels.
-- Separate groups of methods and fields with blank lines.
-- Declare wxWidgets event-table macros in classes that use static event tables.
-- Use inheritance formatting consistently; a multiline base-class list is acceptable for longer declarations.
-
-Example:
-
-```c++
-/**
- * CAboutDialog class implementation.
- **/
-class CAboutDialog : public wxDialog
-{
-    DECLARE_EVENT_TABLE()
-public:
-    CAboutDialog(wxWindow* Parent);
-    ~CAboutDialog();
-
-    void Init();
-    void CreateControls();
-    void SetupSizers();
-private:
-    void OnClose(wxCloseEvent& Event);
-private:
-    wxButton* m_pCloseButton;
-};
-```
-
-## 10. COMMENTS AND DOXYGEN DOCUMENTATION
-
-Use English for all comments. Explain intent, responsibility, and non-obvious behavior instead of merely repeating the code.
-
-Use Doxygen-style block comments for classes, constructors, methods, and important public declarations. The current project uses backslash commands
-such as \param; retain this style consistently.
-
-Example:
-
-```c++
-/**
- * Creates all controls and adds them to the dialog.
- */
-void CreateControls();
-```
-
-```c++
-/**
- * Handles the dialog close event.
- *
- * \param Event		Reference to the wxCloseEvent object.
- */
-void OnClose(wxCloseEvent& Event);
-```
-
-Use `brief // comments to explain meaningful steps within implementations.`
-
-Use `//! for concise member-variable descriptions, as in the existing code`:
-
-```c++
-//! Close button.
-wxButton* m_pCloseButton;
-```
-
-Do not add redundant comments to every obvious assignment or function call. Update documentation when behavior or parameters change.
-
-## 11. CONSTRUCTORS AND INITIALIZATION
-
-- Initialize base classes through constructor initializer lists.
-- Initialize member variables before they are used.
-- Preserve the established separation of responsibilities where helpful:
-  `Init()` initializes state, `CreateControls()` creates widgets, and `SetupSizers()` configures layout.
-- Prefer constructor member-initializer lists or in-class member initializers for straightforward state initialization in new code.
-- Use nullptr rather than NULL for null pointers in new C++ code.
-- Avoid leaving member pointers uninitialized, including m_pBottomPanel.
-
-Example:
-
-```c++
-CAboutDialog::CAboutDialog(wxWindow* Parent) :
-    wxDialog(Parent, wxID_ANY, "About WinRuler"),
-    m_pCloseButton(nullptr)
-{
-    CreateControls();
-    SetupSizers();
-    Centre();
-}
-```
-
-The example illustrates preferred initialization syntax; actual constructors
-must initialize all members and match their declarations.
-
-## 12. WXWIDGETS EVENT HANDLING
-
-- Keep event handlers in the owning GUI class.
-- Prefix event-handler names with On, for example OnClose and OnLicenseButtonClicked.
-- Use wxWidgets event types such as wxCloseEvent and wxCommandEvent.
-- Static wxWidgets event tables are an accepted project convention.
-- Place `BEGIN_EVENT_TABLE` / `END_EVENT_TABLE` near the beginning of the .cpp implementation, inside the namespace.
-- Use `WXUNUSED(Event)` or an unnamed parameter only when the parameter is intentionally unused and the declaration remains compatible.
-- Use `Event.Skip()` when an event should continue through normal wxWidgets processing; do not call it automatically for every handler.
-
-Example:
-
-```c++
-BEGIN_EVENT_TABLE(CAboutDialog, wxDialog)
-EVT_BUTTON(ID_LICENSE_BUTTON, CAboutDialog::OnLicenseButtonClicked)
-EVT_CLOSE(CAboutDialog::OnClose)
-END_EVENT_TABLE()
-```
-
-## 13. WXWIDGETS OWNERSHIP AND MEMORY MANAGEMENT
-
-- Follow wxWidgets parent-child ownership rules for windows and controls.
-- Do not manually delete every child widget in a dialog destructor: wxWidgets normally destroys child windows when their parent is destroyed.
-- Use `wxDELETE()` only when it is appropriate for the object's ownership and lifecycle; avoid double deletion.
-- Prefer stack allocation for temporary modal dialogs when appropriate.
-- Prefer RAII and standard smart pointers for non-wxWidgets owned resources.
-- Do not store a pointer to a temporary dialog unless its lifetime requires it.
-
-Example of a temporary modal dialog:
-
-```c++
-void CAboutDialog::OnLicenseButtonClicked(wxCommandEvent& WXUNUSED(Event))
-{
-    CLicenseDialog LicenseDialog(this);
-    LicenseDialog.ShowModal();
-}
-```
-
-The example assumes CLicenseDialog supports construction and destruction
-with automatic storage duration.
-
-## 14. GUI CONSTRUCTION AND LAYOUT
-
-- Create widgets in CreateControls() when using the established class pattern.
-- Configure sizers and attach them to windows in SetupSizers().
-- Prefer sizers over fixed-position layouts to support resizing and different display environments.
-- Use wxSizerFlags and wxWidgets layout constants consistently.
-- Avoid unexplained hard-coded spacers or fixed dimensions when a responsive sizer arrangement is possible.
-- Keep user-visible text ready for localization when the application supports it; avoid spreading hard-coded interface strings throughout GUI code.
-
-## 15. CONSTANTS, MACROS, AND TYPES
-
-- Use wxWidgets types where required by its API, including `wxString`, `wxPoint`, `wxSize`, `wxWindowID`, and event classes.
-- Prefer constexpr or scoped constants for new application-defined values.
-- Reserve preprocessor macros for include guards, platform configuration, and wxWidgets macros that require them.
-- Use nullptr for null pointers.
-- Avoid magic numbers; name meaningful dimensions and identifiers.
-
-## 16. ERROR HANDLING AND RESOURCE SAFETY
-
-- Validate operations that can fail, such as loading images, opening files, accessing databases, or allocating external resources.
-- Keep error reporting consistent with the application's wxWidgets logging and error-display conventions.
-- Do not silently ignore failures that affect user-visible functionality.
-- Ensure that temporary resources are released on every exit path.
-
-## 17. CONSISTENCY AND CODE REVIEW
-
-Before submitting changes, verify that:
-- New identifiers follow the established naming conventions.
-- The license header and include guards are correct.
-- Headers include only required dependencies.
-- Braces, indentation, and spacing are consistent.
-- Public methods and non-obvious behavior are documented in English.
-- Members are initialized and ownership is clear.
-- GUI controls use appropriate wxWidgets ownership and layout mechanisms.
-- No unnecessary magic numbers, macros, or redundant comments were added.
-- Code builds in the relevant supported WinRuler configurations.
-
-When modifying legacy code, prefer focused changes. Do not combine unrelated formatting rewrites with functional fixes unless the change explicitly calls
-for a style cleanup.
-
-## 18. LOGGING AND DIAGNOSTIC MESSAGES
-
-Diagnostic and informational messages intended exclusively for developers must be enclosed within the #ifdef _DEBUG and #endif preprocessor directives.
-This rule applies to diagnostic calls to `wxLogDebug()`, `wxLogInfo()`, `wxLogMessage()`, and `wxLogVerbose()`.
-
-Release builds must not display diagnostic messages describing normal application execution, internal component initialization, configuration values,
-database operations, or other implementation details.
-
-Warnings must be evaluated individually to determine whether they are relevant to the end user.
-
-Error reporting and essential user-facing notifications must remain available in both Debug and Release builds. User-facing messages should be localized
-using the WinRuler Dynamic Localization Engine (DLE) whenever applicable. Logging must not introduce side effects or contain operations required for
-correct application execution.
-
-The application must maintain consistent functional behavior in both Debug and Release configurations, regardless of whether diagnostic logging is enabled.
-
-END OF DOCUMENT
+Related governance: [Documentation Standards and Governance](../Governance/documentation-standard.md).

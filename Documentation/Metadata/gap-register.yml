@@ -89,9 +89,10 @@
 # DGR-043, DGR-055, DGR-056, DGR-057, DGR-059 and DGR-060: Full
 # based on WR-TEC-009 revision 0.1, approved by the project owner on
 # 2026-12-20 against remote develop commit
-# 1e5e9be3187b01730d30dd4526901f37bb00ed3c. Local documentation commit
-# and remote publication are pending confirmation; no runtime tests
-# were performed for this assessment.
+# 1e5e9be3187b01730d30dd4526901f37bb00ed3c. The project owner confirmed
+# the local documentation commit on 2026-12-20. Local repository inspection
+# and remote publication were not verified; no runtime tests were performed
+# for this assessment.
 # DGR-075 describes a future capability, not implemented automation.
 # Primary document assignments and document metadata are maintained
 # in document-register.yml. Do not duplicate those assignments here.

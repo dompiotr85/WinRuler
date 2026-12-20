@@ -76,7 +76,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 | WR-TEC-006 | [SPE Technical Specification](Technical/spe-technical-specification.md) | Approved; local commit reported |
 | WR-TEC-007 | [Settings Database Specification and Key Registry](Technical/settings-database-specification.md) | Approved; local commit reported |
 | WR-TEC-008 | [Ruler Technical Specification](Technical/ruler-technical-specification.md) | Approved; local commit reported |
-| WR-TEC-009 | [GUI Components Technical Specification](Technical/gui-components-technical-specification.md) | Approved; publication pending |
+| WR-TEC-009 | [GUI Components Technical Specification](Technical/gui-components-technical-specification.md) | Approved; local commit reported |
 | WR-TEC-010 | [Extended File Picker Technical Specification](Technical/extended-file-picker-technical-specification.md) | Approved; local commit reported |
 
 ### Developer Documentation (DEV)
@@ -86,7 +86,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 | WR-DEV-001 | Development Guide | Planned target revision |
 | WR-DEV-002 | Third-Party Dependency and Build Guide | Planned target revision |
 | WR-DEV-003 | Language Package Development Guide | Planned target revision |
-| WR-DEV-004 | Coding Style Guide | Planned target revision |
+| WR-DEV-004 | [Coding Style Guide](Development/coding-style.md) | Approved; publication pending |
 
 ### Quality Assurance Documentation (QAS)
 
