@@ -8,6 +8,9 @@
 #
 # Coverage describes substantive documentation in the repository,
 # not document lifecycle status or implementation maturity.
+# DGR-001 and DGR-004: Full on 2026-12-20, based on approved WR-ARC-001
+# and the project owner's confirmation of its local documentation commit;
+# local repository inspection and remote publication were not verified.
 # DGR-078 retains the assessed Missing coverage until the approved
 # documentation standard is verified in the repository.
 # DGR-075 describes a future capability, not implemented automation.
@@ -23,7 +26,7 @@ gaps:
       - ARC
       - DEV
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -67,7 +70,7 @@ gaps:
       - ARC
       - DEV
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
