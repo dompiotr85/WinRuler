@@ -85,7 +85,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 |---|---|---|
 | WR-DEV-001 | [Development Guide](Development/development-guide.md) | Approved; publication pending |
 | WR-DEV-002 | [Third-Party Dependency and Build Guide](Development/third-party-build-guide.md) | Approved; publication pending |
-| WR-DEV-003 | Language Package Development Guide | Planned target revision |
+| WR-DEV-003 | [Language Package Development Guide](Development/language-package-development-guide.md) | Approved; publication pending |
 | WR-DEV-004 | [Coding Style Guide](Development/coding-style.md) | Approved; local commit reported |
 
 ### Quality Assurance Documentation (QAS)
