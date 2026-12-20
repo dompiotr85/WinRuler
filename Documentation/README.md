@@ -35,6 +35,7 @@ The availability column is a navigation snapshot derived from the document regis
 - **Approved; publication pending:** content has been accepted. The relative link points to its approved target location and becomes usable once the corresponding file has been placed there. Repository publication has not yet been verified.
 - **Planned target revision:** the target document is not ready to be presented as current guidance. The title is listed without an active link. A legacy file or policy may already exist.
 - **This document (approved; publication pending):** the accepted index awaiting verified placement in the repository.
+- **Existing policy; approved:** the retained policy exists in the repository and has been accepted by the project owner.
 - **Existing policy; review pending:** the retained policy exists in the repository and is being reviewed against the current governance baseline.
 
 Do not use a planned item as a source of instructions or assume that a configured feature, build, platform or release has been verified simply because its documentation is listed.
@@ -112,8 +113,8 @@ Do not use a planned item as a source of instructions or assume that a configure
 |---|---|---|
 | WR-GOV-001 | Contribution and Branch Workflow | Planned target revision |
 | WR-GOV-002 | [Documentation Standards and Governance](Governance/documentation-standard.md) | Approved; publication pending |
-| WR-GOV-003 | [Code of Conduct](../CODE_OF_CONDUCT.md) | Existing policy; review pending |
-| WR-GOV-004 | Security Reporting Policy | Planned target revision |
+| WR-GOV-003 | [Code of Conduct](../CODE_OF_CONDUCT.md) | Existing policy; approved |
+| WR-GOV-004 | [Security Reporting Policy](../SECURITY.md) | Existing policy; review pending |
 | WR-GOV-005 | Project License | Planned target revision |
 
 ### Project Metadata (MET)
