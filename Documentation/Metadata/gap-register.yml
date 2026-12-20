@@ -79,7 +79,13 @@
 # WR-TEC-008 revision 0.1, approved by the project owner on 2026-12-20
 # against remote develop commit 1e5e9be3187b01730d30dd4526901f37bb00ed3c.
 # The owner reported successful compilation and measurement tests after
-# both source fixes. Documentation commit and publication remain pending.
+# both source fixes. The owner confirmed the local documentation commit;
+# local repository inspection and remote publication were not verified.
+# DGR-052, DGR-053 and DGR-054: Full based on WR-TEC-010 revision 0.1,
+# approved by the project owner on 2026-12-20 against remote develop
+# commit 1e5e9be3187b01730d30dd4526901f37bb00ed3c. The documentation
+# commit is pending; local repository inspection, remote publication and
+# runtime verification were not performed.
 # DGR-075 describes a future capability, not implemented automation.
 # Primary document assignments and document metadata are maintained
 # in document-register.yml. Do not duplicate those assignments here.
@@ -868,7 +874,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -883,7 +889,7 @@ gaps:
       - DEV
       - QAE
       - CON
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -897,7 +903,7 @@ gaps:
     target_audiences:
       - DEV
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
