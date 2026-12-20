@@ -49,9 +49,14 @@
 # DGR-016, DGR-017, DGR-018, DGR-019, DGR-021, DGR-022, DGR-023,
 # DGR-024 and DGR-026: Full based on WR-TEC-003 revision 0.1, approved
 # by the project owner on 2026-12-20 against the verified source baseline.
-# This coverage update is prepared for the same local documentation commit
-# as the approved specification. Local commit and remote publication have
-# not yet been confirmed; the assessment does not assert runtime test results.
+# The owner confirmed the local documentation commit on 2026-12-20.
+# Local repository inspection and remote publication were not independently
+# verified; the assessment does not assert runtime test results.
+# DGR-029, DGR-030 and DGR-034: Full based on WR-TEC-007 revision 0.1,
+# approved by the project owner on 2026-12-20 against the verified source
+# baseline. This coverage update is prepared for the same local documentation
+# commit as the approved specification. Local commit and remote publication
+# have not yet been confirmed; the assessment does not assert runtime test results.
 # DGR-075 describes a future capability, not implemented automation.
 # Primary document assignments and document metadata are maintained
 # in document-register.yml. Do not duplicate those assignments here.
@@ -490,7 +495,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -505,7 +510,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -564,7 +569,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:

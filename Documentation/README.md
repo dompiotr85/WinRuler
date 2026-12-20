@@ -70,11 +70,11 @@ Do not use a planned item as a source of instructions or assume that a configure
 |---|---|---|
 | WR-TEC-001 | Application Core Technical Specification | Planned target revision |
 | WR-TEC-002 | Application Resources Specification | Planned target revision |
-| WR-TEC-003 | [DLE Technical Specification](Technical/dle-technical-specification.md) | Approved; publication pending |
+| WR-TEC-003 | [DLE Technical Specification](Technical/dle-technical-specification.md) | Approved; local commit reported |
 | WR-TEC-004 | [Language Database Specification](Technical/language-database-specification.md) | Published; verified on develop |
 | WR-TEC-005 | [Translation Key Registry](Technical/translation-key-registry.md) | Approved; local commit reported |
 | WR-TEC-006 | SPE Technical Specification | Planned target revision |
-| WR-TEC-007 | Settings Database Specification and Key Registry | Planned target revision |
+| WR-TEC-007 | [Settings Database Specification and Key Registry](Technical/settings-database-specification.md) | Approved; publication pending |
 | WR-TEC-008 | Ruler Technical Specification | Planned target revision |
 | WR-TEC-009 | GUI Components Technical Specification | Planned target revision |
 | WR-TEC-010 | Extended File Picker Technical Specification | Planned target revision |
