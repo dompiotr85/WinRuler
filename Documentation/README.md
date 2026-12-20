@@ -33,6 +33,7 @@ This index follows the approved Documentation Classification Model. Each registe
 The availability column is a navigation snapshot derived from the document register, not an independent lifecycle record:
 
 - **Approved; publication pending:** content has been accepted. The relative link points to its approved target location and becomes usable once the corresponding file has been placed there. Repository publication has not yet been verified.
+- **Draft; review pending:** a substantive draft is being prepared for owner review and is not yet approved guidance.
 - **Planned target revision:** the target document is not ready to be presented as current guidance. The title is listed without an active link. A legacy file or policy may already exist.
 - **This document (approved; publication pending):** the accepted index awaiting verified placement in the repository.
 - **Existing policy; approved:** the retained policy exists in the repository and has been accepted by the project owner.
@@ -52,7 +53,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-ARC-001 | Software Architecture Overview | Planned target revision |
+| WR-ARC-001 | Software Architecture Overview | Draft; review pending |
 | WR-ARC-002 | Application Core Architecture | Planned target revision |
 | WR-ARC-003 | DLE Architecture | Planned target revision |
 | WR-ARC-004 | SPE Architecture | Planned target revision |
