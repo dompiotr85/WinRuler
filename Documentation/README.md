@@ -84,7 +84,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 | Document ID | Document | Availability |
 |---|---|---|
 | WR-DEV-001 | Development Guide | Planned target revision |
-| WR-DEV-002 | Third-Party Dependency and Build Guide | Planned target revision |
+| WR-DEV-002 | [Third-Party Dependency and Build Guide](Development/third-party-build-guide.md) | Approved; publication pending |
 | WR-DEV-003 | Language Package Development Guide | Planned target revision |
 | WR-DEV-004 | [Coding Style Guide](Development/coding-style.md) | Approved; local commit reported |
 
@@ -115,7 +115,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-GOV-001 | [Contribution and Branch Workflow](../CONTRIBUTING.md) | Approved; publication pending |
+| WR-GOV-001 | [Contribution and Branch Workflow](../CONTRIBUTING.md) | Approved; local commit reported |
 | WR-GOV-002 | [Documentation Standards and Governance](Governance/documentation-standard.md) | Published; verified on develop |
 | WR-GOV-003 | [Code of Conduct](../CODE_OF_CONDUCT.md) | Existing policy; approved |
 | WR-GOV-004 | [Security Reporting Policy](../SECURITY.md) | Existing policy; approved |

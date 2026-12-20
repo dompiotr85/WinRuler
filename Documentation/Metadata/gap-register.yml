@@ -1116,6 +1116,10 @@ gaps:
       - VS18 and Code::Blocks projects
       - eight configured targets
 
+# DGR-068 and DGR-069: Full documentation coverage based on WR-DEV-002
+# revision 0.1, approved by the project owner on 2026-12-20.
+# Build execution and platform verification remain separate QA activities.
+# Local commit and remote publication of this revision are pending.
   - gap_id: DGR-068
     documentation_item: Third-Party Dependency Management
     category: DEV
@@ -1123,7 +1127,7 @@ gaps:
       - DEV
       - CON
       - MNT
-    coverage: Partial
+    coverage: Full
     priority: P1
     recommended_action: Extend
     related_components:
@@ -1138,7 +1142,7 @@ gaps:
       - DEV
       - CON
       - MNT
-    coverage: Partial
+    coverage: Full
     priority: P1
     recommended_action: Extend
     related_components:

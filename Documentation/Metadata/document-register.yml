@@ -602,14 +602,14 @@ documents:
       - DEV
       - CON
       - MNT
-    status: Planned
+    status: Approved
     priority: P1
-    document_version: null
-    owner: null
-    reviewer: null
-    last_updated: null
-    last_reviewed: null
-    source_baseline: null
+    document_version: '0.1'
+    owner: Project owner
+    reviewer: Project owner
+    last_updated: '2026-12-20'
+    last_reviewed: '2026-12-20'
+    source_baseline: develop commit 1e5e9be3187b01730d30dd4526901f37bb00ed3c; pinned dependency gitlinks
     distribution_targets:
       - source-code
     primary_gap_ids:
