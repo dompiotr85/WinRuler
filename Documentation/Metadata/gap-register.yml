@@ -1093,7 +1093,7 @@ gaps:
       - DEV
       - CON
       - MNT
-    coverage: Partial
+    coverage: Full
     priority: P1
     recommended_action: Extend
     related_components:
@@ -1109,7 +1109,7 @@ gaps:
       - DEV
       - QAE
       - CON
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
