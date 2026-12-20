@@ -76,8 +76,8 @@ Do not use a planned item as a source of instructions or assume that a configure
 | WR-TEC-006 | [SPE Technical Specification](Technical/spe-technical-specification.md) | Approved; local commit reported |
 | WR-TEC-007 | [Settings Database Specification and Key Registry](Technical/settings-database-specification.md) | Approved; local commit reported |
 | WR-TEC-008 | [Ruler Technical Specification](Technical/ruler-technical-specification.md) | Approved; local commit reported |
-| WR-TEC-009 | GUI Components Technical Specification | Planned target revision |
-| WR-TEC-010 | [Extended File Picker Technical Specification](Technical/extended-file-picker-technical-specification.md) | Approved; publication pending |
+| WR-TEC-009 | [GUI Components Technical Specification](Technical/gui-components-technical-specification.md) | Approved; publication pending |
+| WR-TEC-010 | [Extended File Picker Technical Specification](Technical/extended-file-picker-technical-specification.md) | Approved; local commit reported |
 
 ### Developer Documentation (DEV)
 
