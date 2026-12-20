@@ -233,14 +233,14 @@ documents:
       - ARC
       - DEV
       - MNT
-    status: Planned
+    status: Draft
     priority: P1
-    document_version: null
-    owner: null
-    reviewer: null
-    last_updated: null
+    document_version: '0.1'
+    owner: Project owner
+    reviewer: Project owner
+    last_updated: '2026-12-20'
     last_reviewed: null
-    source_baseline: null
+    source_baseline: Git commit 8c84a762d91326d30e94154f4c2101009f81ba75 (remote develop); tree 2237b992d61b3acff5420252229cbabe5d0b74c3
     distribution_targets:
       - source-code
     primary_gap_ids:
