@@ -143,13 +143,13 @@ documents:
     category: GOV
     target_audiences:
       - ALL
-    status: In Review
+    status: Approved
     priority: null
     document_version: null
     owner: Project owner
     reviewer: Project owner
     last_updated: null
-    last_reviewed: null
+    last_reviewed: '2026-12-20'
     source_baseline: Git blob cd68156afac930047212e1749d824413448475b9 (develop and main)
     distribution_targets:
       - source-code
