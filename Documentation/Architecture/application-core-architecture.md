@@ -6,10 +6,11 @@
 | Document version | 0.1 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT, QAE |
-| Status | Draft |
+| Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
 | Last updated | 2026-12-20 |
+| Last reviewed | 2026-12-20 |
 
 ## 1. Purpose and scope
 
@@ -285,4 +286,4 @@ Principal source evidence at the pinned revision:
 | DGR-008 | Application Event Processing | 6 |
 | DGR-009 | Application State Management | 7 |
 
-Review this document when the entry point, initialization or shutdown sequence, ownership relationships, event processing, settings coordination or shared-state boundaries change. The gap register records verified documentary coverage separately from this draft's lifecycle.
+Review this document when the entry point, initialization or shutdown sequence, ownership relationships, event processing, settings coordination or shared-state boundaries change. The gap register records verified documentary coverage separately from this document's lifecycle.
