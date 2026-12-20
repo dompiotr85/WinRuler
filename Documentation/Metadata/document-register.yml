@@ -124,13 +124,13 @@ documents:
     category: GOV
     target_audiences:
       - ALL
-    status: In Review
+    status: Approved
     priority: null
     document_version: null
     owner: Project owner
     reviewer: Project owner
     last_updated: null
-    last_reviewed: null
+    last_reviewed: '2026-12-20'
     source_baseline: Git blob e05ae5002e8e96cc9ae93c9e18c6d20199a92bed (develop and main)
     distribution_targets:
       - source-code
@@ -143,14 +143,14 @@ documents:
     category: GOV
     target_audiences:
       - ALL
-    status: Planned
+    status: In Review
     priority: null
     document_version: null
-    owner: null
-    reviewer: null
+    owner: Project owner
+    reviewer: Project owner
     last_updated: null
     last_reviewed: null
-    source_baseline: null
+    source_baseline: Git blob cd68156afac930047212e1749d824413448475b9 (develop and main)
     distribution_targets:
       - source-code
       - release

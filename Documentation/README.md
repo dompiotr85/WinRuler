@@ -114,8 +114,8 @@ Do not use a planned item as a source of instructions or assume that a configure
 | WR-GOV-001 | Contribution and Branch Workflow | Planned target revision |
 | WR-GOV-002 | [Documentation Standards and Governance](Governance/documentation-standard.md) | Approved; publication pending |
 | WR-GOV-003 | [Code of Conduct](../CODE_OF_CONDUCT.md) | Existing policy; approved |
-| WR-GOV-004 | [Security Reporting Policy](../SECURITY.md) | Existing policy; review pending |
-| WR-GOV-005 | Project License | Planned target revision |
+| WR-GOV-004 | [Security Reporting Policy](../SECURITY.md) | Existing policy; approved |
+| WR-GOV-005 | [Project License](../LICENSE) | Existing policy; review pending |
 
 ### Project Metadata (MET)
 
