@@ -46,6 +46,12 @@
 # DGR-061: Full on 2026-12-20, based on the approved translation key
 # registry and the owner-confirmed local commit. The DCR is closed; the
 # coverage baseline and earlier verified publication remain historical evidence.
+# DGR-016, DGR-017, DGR-018, DGR-019, DGR-021, DGR-022, DGR-023,
+# DGR-024 and DGR-026: Full based on WR-TEC-003 revision 0.1, approved
+# by the project owner on 2026-12-20 against the verified source baseline.
+# This coverage update is prepared for the same local documentation commit
+# as the approved specification. Local commit and remote publication have
+# not yet been confirmed; the assessment does not assert runtime test results.
 # DGR-075 describes a future capability, not implemented automation.
 # Primary document assignments and document metadata are maintained
 # in document-register.yml. Do not duplicate those assignments here.
@@ -295,7 +301,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -310,7 +316,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -325,7 +331,7 @@ gaps:
       - DEV
       - QAE
       - CON
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -340,7 +346,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -370,7 +376,7 @@ gaps:
       - DEV
       - QAE
       - CON
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -384,7 +390,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -397,7 +403,7 @@ gaps:
     target_audiences:
       - DEV
       - CON
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -411,7 +417,7 @@ gaps:
       - DEV
       - CON
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -439,7 +445,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
