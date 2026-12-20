@@ -189,7 +189,7 @@ sequenceDiagram
     User->>Panel: Request context menu
     Panel->>Panel: Build localized menu
     User->>Frame: Select unit (menu command)
-    Frame->>Frame: Update ruler unit; request refresh
+    Frame->>Frame: Update ruler unit&#59; request refresh
     Frame->>SPE: Save grouped application settings
     SPE-->>Frame: Operation result
     Note over Frame,Panel: wxWidgets dispatches repaint separately

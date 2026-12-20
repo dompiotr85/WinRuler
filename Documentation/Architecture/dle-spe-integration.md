@@ -155,7 +155,7 @@ sequenceDiagram
     else Different locale selected
         Options->>DLE: Load and activate requested locale
         alt Activation failed
-            DLE-->>Options: Failure; active state preserved
+            DLE-->>Options: Failure&#59; active state preserved
             Options->>Options: Restore choice and show localized activation error
         else Activation succeeded
             DLE-->>Options: Success
@@ -165,7 +165,7 @@ sequenceDiagram
             Options->>SPE: Save current active locale
             alt Preference save failed
                 SPE-->>Options: Failure
-                Options->>Options: Show localized persistence error; retain active locale
+                Options->>Options: Show localized persistence error&#59; retain active locale
             else Preference save succeeded
                 SPE-->>Options: Success
             end

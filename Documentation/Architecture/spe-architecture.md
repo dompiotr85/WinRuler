@@ -205,7 +205,7 @@ sequenceDiagram
     App->>App: Check database existence
     App->>SPE: Construct manager with configured path
     App->>SPE: Request saved locale
-    SPE->>DB: Open/create; initialize; read locale
+    SPE->>DB: Open/create&#59; initialize&#59; read locale
     SPE-->>App: Success, NotFound or Error
     App->>App: Resolve initial DLE language
     App->>Frame: Construct frame with shared managers

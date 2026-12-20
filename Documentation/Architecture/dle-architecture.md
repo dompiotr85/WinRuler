@@ -223,7 +223,7 @@ sequenceDiagram
     User->>Options: Select another language
     Options->>DLE: Request activation
     alt Activation failure
-        DLE-->>Options: Failure; active state preserved
+        DLE-->>Options: Failure&#59; active state preserved
         Options->>Options: Restore choice and report error
     else Activation success
         DLE-->>Options: Success
