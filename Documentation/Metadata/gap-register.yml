@@ -61,6 +61,11 @@
 # Full based on WR-TEC-006 revision 0.1, approved by the owner on
 # 2026-12-20 against the verified source baseline. DGR-033 also references
 # the approved DLE specification WR-TEC-003 for DLE resource management.
+# The project owner confirmed the local documentation commit on 2026-12-20.
+# Local repository inspection and remote publication were not independently
+# verified; the assessment does not assert runtime test results.
+# DGR-010 and DGR-062: Full based on WR-TEC-002 revision 0.1, approved
+# by the project owner on 2026-12-20 against the verified source baseline.
 # This coverage update is prepared for the same local documentation commit
 # as the approved specification. Local commit and remote publication have
 # not yet been confirmed; the assessment does not assert runtime test results.
@@ -217,7 +222,7 @@ gaps:
       - DEV
       - MNT
       - QAE
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -1003,7 +1008,7 @@ gaps:
     target_audiences:
       - DEV
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
