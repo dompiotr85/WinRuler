@@ -39,8 +39,13 @@
 # above remains historical evidence.
 # DGR-078: Full on 2026-12-20; the approved documentation standard
 # was verified at its repository path in the remote commit above.
-# DGR-061 remains Missing until the approved WR-TEC-005 substantive
-# content is committed to the repository; approval alone is not coverage.
+# DCR-09: the project owner confirmed successful local commit of the
+# approved consistency review corrections on 2026-12-20, including
+# WR-TEC-005 revision 0.1. No push was performed; the local repository
+# and remote publication of these revisions were not independently verified.
+# DGR-061: Full on 2026-12-20, based on the approved translation key
+# registry and the owner-confirmed local commit. The DCR is closed; the
+# coverage baseline and earlier verified publication remain historical evidence.
 # DGR-075 describes a future capability, not implemented automation.
 # Primary document assignments and document metadata are maintained
 # in document-register.yml. Do not duplicate those assignments here.
@@ -966,7 +971,7 @@ gaps:
       - DEV
       - CON
       - QAE
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:

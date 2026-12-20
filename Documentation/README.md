@@ -40,7 +40,7 @@ The availability column is a navigation snapshot derived from the document regis
 - **This document (approved; publication pending):** the accepted index awaiting verified placement in the repository.
 - **Existing policy; approved:** the retained policy exists in the repository and has been accepted by the project owner.
 
-The DCR on 2026-12-20 verified approved content at remote develop commit `1b1e8237050988230fdafde4358a3833a2c927fc`. For WR-ARC-001 through WR-ARC-004, revision 0.1 was verified in that commit, while the accepted 0.2 revisions await publication.
+The DCR on 2026-12-20 verified approved content at remote develop commit `1b1e8237050988230fdafde4358a3833a2c927fc`. For WR-ARC-001 through WR-ARC-004, revision 0.1 was verified in that commit, while the accepted 0.2 revisions and WR-TEC-005 revision 0.1 were subsequently committed locally on 2026-12-20, as reported by the project owner at DCR closure. No push was performed for that commit; remote publication of these revisions has not been verified.
 
 Do not use a planned item as a source of instructions or assume that a configured feature, build, platform or release has been verified simply because its documentation is listed.
 
@@ -57,10 +57,10 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-ARC-001 | [Software Architecture Overview](Architecture/software-architecture-overview.md) | Approved; publication pending |
-| WR-ARC-002 | [Application Core Architecture](Architecture/application-core-architecture.md) | Approved; publication pending |
-| WR-ARC-003 | [DLE Architecture](Architecture/dle-architecture.md) | Approved; publication pending |
-| WR-ARC-004 | [SPE Architecture](Architecture/spe-architecture.md) | Approved; publication pending |
+| WR-ARC-001 | [Software Architecture Overview](Architecture/software-architecture-overview.md) | Approved; local commit reported |
+| WR-ARC-002 | [Application Core Architecture](Architecture/application-core-architecture.md) | Approved; local commit reported |
+| WR-ARC-003 | [DLE Architecture](Architecture/dle-architecture.md) | Approved; local commit reported |
+| WR-ARC-004 | [SPE Architecture](Architecture/spe-architecture.md) | Approved; local commit reported |
 | WR-ARC-005 | [DLE and SPE Integration Architecture](Architecture/dle-spe-integration.md) | Published; verified on develop |
 | WR-ARC-006 | [GUI Architecture](Architecture/gui-architecture.md) | Published; verified on develop |
 
@@ -72,7 +72,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 | WR-TEC-002 | Application Resources Specification | Planned target revision |
 | WR-TEC-003 | DLE Technical Specification | Planned target revision |
 | WR-TEC-004 | [Language Database Specification](Technical/language-database-specification.md) | Published; verified on develop |
-| WR-TEC-005 | [Translation Key Registry](Technical/translation-key-registry.md) | Approved; publication pending |
+| WR-TEC-005 | [Translation Key Registry](Technical/translation-key-registry.md) | Approved; local commit reported |
 | WR-TEC-006 | SPE Technical Specification | Planned target revision |
 | WR-TEC-007 | Settings Database Specification and Key Registry | Planned target revision |
 | WR-TEC-008 | Ruler Technical Specification | Planned target revision |
