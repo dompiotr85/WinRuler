@@ -71,10 +71,15 @@
 # verified; the assessment does not assert runtime test results.
 # DGR-006, DGR-007, DGR-011 and DGR-014: Full based on WR-TEC-001
 # revision 0.1, approved by the project owner on 2026-12-20 against the
-# verified source baseline. This coverage update is prepared for the same
-# local documentation commit as the approved specification. Local commit
-# and remote publication have not yet been confirmed; the assessment does
+# verified source baseline. The project owner confirmed the local
+# documentation commit on 2026-12-20. Local repository inspection and
+# remote publication were not independently verified; the assessment does
 # not assert runtime test results.
+# DGR-013, DGR-045 through DGR-050 and DGR-058: Full based on
+# WR-TEC-008 revision 0.1, approved by the project owner on 2026-12-20
+# against remote develop commit 1e5e9be3187b01730d30dd4526901f37bb00ed3c.
+# The owner reported successful compilation and measurement tests after
+# both source fixes. Documentation commit and publication remain pending.
 # DGR-075 describes a future capability, not implemented automation.
 # Primary document assignments and document metadata are maintained
 # in document-register.yml. Do not duplicate those assignments here.
@@ -276,7 +281,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -753,7 +758,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -770,7 +775,7 @@ gaps:
       - DEV
       - QAE
       - MNT
-    coverage: Partial
+    coverage: Full
     priority: P1
     recommended_action: Extend
     related_components:
@@ -786,7 +791,7 @@ gaps:
     target_audiences:
       - DEV
       - QAE
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -801,7 +806,7 @@ gaps:
     target_audiences:
       - DEV
       - QAE
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -816,7 +821,7 @@ gaps:
       - DEV
       - QAE
       - CON
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -831,7 +836,7 @@ gaps:
     target_audiences:
       - DEV
       - QAE
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -955,7 +960,7 @@ gaps:
     target_audiences:
       - DEV
       - QAE
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
