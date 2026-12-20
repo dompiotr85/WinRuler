@@ -1,0 +1,882 @@
+# WinRuler — Document Register
+# WR-MET-001
+#
+# Initial register revision, 2026-12-20.
+# Rows follow the approved authoring sequence, not ID order.
+# Field definitions: ../Governance/documentation-standard.md (WR-GOV-002).
+# Gap requirements: gap-register.yml (WR-MET-002).
+# This register owns primary gap mappings; coverage lives in the gap register.
+# Status describes the target revision in the current documentation project.
+# Planned includes retained or migrated files awaiting review of the target
+# revision; it does not assert that existing repository content is absent.
+# Approved reflects explicit project owner acceptance, not publication.
+# Newly authored target revisions are not yet verified as published.
+# Existing retained policies may already be present in the repository.
+# The already approved WR-MET-002 is assigned initial document revision 0.1.
+# Project owner identifies the approving role, not a separate reviewer.
+# Null means not yet assigned or established; priority null means no
+# DGR-derived priority. Document revisions are independent of app versions.
+# WR-MET-001 was approved on 2026-12-20; lifecycle metadata synchronized.
+# Update actual lifecycle transitions and revision metadata as work progresses.
+
+documents:
+  - document_id: WR-GOV-002
+    title: Documentation Standards and Governance
+    path: Documentation/Governance/documentation-standard.md
+    category: GOV
+    target_audiences:
+      - ARC
+      - DEV
+      - CON
+      - MNT
+    status: Approved
+    priority: P1
+    document_version: '0.3'
+    owner: Project owner
+    reviewer: Project owner
+    last_updated: '2026-12-20'
+    last_reviewed: '2026-12-20'
+    source_baseline: Approved documentation planning and local commit / owner-directed push policy, 2026-12-20
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-078
+
+  - document_id: WR-MET-002
+    title: Documentation Gap Register
+    path: Documentation/Metadata/gap-register.yml
+    category: MET
+    target_audiences:
+      - DEV
+      - ARC
+      - MNT
+    status: Approved
+    priority: null
+    document_version: '0.1'
+    owner: Project owner
+    reviewer: Project owner
+    last_updated: '2026-12-20'
+    last_reviewed: '2026-12-20'
+    source_baseline: Git tree 8c84a762d91326d30e94154f4c2101009f81ba75
+    distribution_targets:
+      - source-code
+    primary_gap_ids: []
+
+  - document_id: WR-MET-001
+    title: Document Register
+    path: Documentation/Metadata/document-register.yml
+    category: MET
+    target_audiences:
+      - DEV
+      - ARC
+      - MNT
+    status: Approved
+    priority: null
+    document_version: '0.1'
+    owner: Project owner
+    reviewer: Project owner
+    last_updated: '2026-12-20'
+    last_reviewed: '2026-12-20'
+    source_baseline: Approved documentation inventory and gap register, 2026-12-20
+    distribution_targets:
+      - source-code
+    primary_gap_ids: []
+
+  - document_id: WR-PRJ-004
+    title: Documentation Index
+    path: Documentation/README.md
+    category: PRJ
+    target_audiences:
+      - ALL
+    status: Approved
+    priority: null
+    document_version: '0.1'
+    owner: Project owner
+    reviewer: Project owner
+    last_updated: '2026-12-20'
+    last_reviewed: '2026-12-20'
+    source_baseline: Approved document register, 2026-12-20
+    distribution_targets:
+      - source-code
+    primary_gap_ids: []
+
+  - document_id: WR-GOV-003
+    title: Code of Conduct
+    path: CODE_OF_CONDUCT.md
+    category: GOV
+    target_audiences:
+      - ALL
+    status: In Review
+    priority: null
+    document_version: null
+    owner: Project owner
+    reviewer: Project owner
+    last_updated: null
+    last_reviewed: null
+    source_baseline: Git blob 068953e18ab9c9001c9eadef1e360f8c11fb70d1 (develop and main)
+    distribution_targets:
+      - source-code
+    primary_gap_ids: []
+
+  - document_id: WR-GOV-004
+    title: Security Reporting Policy
+    path: SECURITY.md
+    category: GOV
+    target_audiences:
+      - ALL
+    status: Planned
+    priority: null
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+      - release
+    primary_gap_ids: []
+
+  - document_id: WR-GOV-005
+    title: Project License
+    path: LICENSE
+    category: GOV
+    target_audiences:
+      - ALL
+    status: Planned
+    priority: null
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+      - release
+    primary_gap_ids: []
+
+  - document_id: WR-ARC-001
+    title: Software Architecture Overview
+    path: Documentation/Architecture/software-architecture-overview.md
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-001
+      - DGR-004
+
+  - document_id: WR-ARC-002
+    title: Application Core Architecture
+    path: Documentation/Architecture/application-core-architecture.md
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+      - QAE
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-002
+      - DGR-003
+      - DGR-005
+      - DGR-008
+      - DGR-009
+
+  - document_id: WR-ARC-003
+    title: DLE Architecture
+    path: Documentation/Architecture/dle-architecture.md
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-015
+
+  - document_id: WR-ARC-004
+    title: SPE Architecture
+    path: Documentation/Architecture/spe-architecture.md
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-027
+
+  - document_id: WR-ARC-005
+    title: DLE and SPE Integration Architecture
+    path: Documentation/Architecture/dle-spe-integration.md
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-037
+
+  - document_id: WR-ARC-006
+    title: GUI Architecture
+    path: Documentation/Architecture/gui-architecture.md
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+      - QAE
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-039
+      - DGR-040
+      - DGR-041
+      - DGR-042
+      - DGR-044
+      - DGR-051
+
+  - document_id: WR-TEC-004
+    title: Language Database Specification
+    path: Documentation/Technical/language-database-specification.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - CON
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-020
+
+  - document_id: WR-TEC-005
+    title: Translation Key Registry
+    path: Documentation/Technical/translation-key-registry.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - CON
+      - QAE
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-061
+
+  - document_id: WR-TEC-003
+    title: DLE Technical Specification
+    path: Documentation/Technical/dle-technical-specification.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+      - CON
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-016
+      - DGR-017
+      - DGR-018
+      - DGR-019
+      - DGR-021
+      - DGR-022
+      - DGR-023
+      - DGR-024
+      - DGR-026
+
+  - document_id: WR-TEC-007
+    title: Settings Database Specification and Key Registry
+    path: Documentation/Technical/settings-database-specification.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-029
+      - DGR-030
+      - DGR-034
+
+  - document_id: WR-TEC-006
+    title: SPE Technical Specification
+    path: Documentation/Technical/spe-technical-specification.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+      - CON
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-028
+      - DGR-031
+      - DGR-032
+      - DGR-033
+      - DGR-035
+      - DGR-036
+      - DGR-038
+
+  - document_id: WR-TEC-002
+    title: Application Resources Specification
+    path: Documentation/Technical/application-resources.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - MNT
+      - QAE
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-010
+      - DGR-062
+
+  - document_id: WR-TEC-001
+    title: Application Core Technical Specification
+    path: Documentation/Technical/application-core-technical-specification.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-006
+      - DGR-007
+      - DGR-011
+      - DGR-014
+
+  - document_id: WR-TEC-008
+    title: Ruler Technical Specification
+    path: Documentation/Technical/ruler-technical-specification.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+      - CON
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-013
+      - DGR-045
+      - DGR-046
+      - DGR-047
+      - DGR-048
+      - DGR-049
+      - DGR-050
+      - DGR-058
+
+  - document_id: WR-TEC-010
+    title: Extended File Picker Technical Specification
+    path: Documentation/Technical/extended-file-picker-technical-specification.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+      - CON
+    status: Planned
+    priority: P2
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-052
+      - DGR-053
+      - DGR-054
+
+  - document_id: WR-TEC-009
+    title: GUI Components Technical Specification
+    path: Documentation/Technical/gui-components-technical-specification.md
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+      - CON
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-043
+      - DGR-055
+      - DGR-056
+      - DGR-057
+      - DGR-059
+      - DGR-060
+
+  - document_id: WR-DEV-004
+    title: Coding Style Guide
+    path: Documentation/Development/coding-style.md
+    category: DEV
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+    status: Planned
+    priority: null
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids: []
+
+  - document_id: WR-GOV-001
+    title: Contribution and Branch Workflow
+    path: CONTRIBUTING.md
+    category: GOV
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-074
+
+  - document_id: WR-DEV-002
+    title: Third-Party Dependency and Build Guide
+    path: Documentation/Development/third-party-build-guide.md
+    category: DEV
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-068
+      - DGR-069
+
+  - document_id: WR-DEV-001
+    title: Development Guide
+    path: Documentation/Development/development-guide.md
+    category: DEV
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+      - QAE
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-066
+      - DGR-067
+
+  - document_id: WR-DEV-003
+    title: Language Package Development Guide
+    path: Documentation/Development/language-package-development-guide.md
+    category: DEV
+    target_audiences:
+      - DEV
+      - CON
+      - QAE
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-025
+
+  - document_id: WR-QAS-001
+    title: Test Strategy and Regression Testing
+    path: Documentation/QualityAssurance/test-strategy.md
+    category: QAS
+    target_audiences:
+      - QAE
+      - DEV
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-077
+
+  - document_id: WR-QAS-003
+    title: Language Package Consistency Verification
+    path: Documentation/QualityAssurance/language-package-verification.md
+    category: QAS
+    target_audiences:
+      - QAE
+      - DEV
+      - CON
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-063
+
+  - document_id: WR-QAS-002
+    title: Build Verification Matrix
+    path: Documentation/QualityAssurance/build-verification-matrix.md
+    category: QAS
+    target_audiences:
+      - QAE
+      - DEV
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-071
+
+  - document_id: WR-PRJ-002
+    title: Platform Support Matrix
+    path: Documentation/Project/platform-support-matrix.md
+    category: PRJ
+    target_audiences:
+      - ALL
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+      - release
+    primary_gap_ids:
+      - DGR-070
+
+  - document_id: WR-OPS-001
+    title: Release Packaging and Distribution Guide
+    path: Documentation/Operations/release-guide.md
+    category: OPS
+    target_audiences:
+      - END
+      - DEV
+      - MNT
+      - QAE
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-012
+      - DGR-064
+      - DGR-072
+
+  - document_id: WR-OPS-002
+    title: Settings Data Lifecycle and Recovery
+    path: Documentation/Operations/settings-data-recovery.md
+    category: OPS
+    target_audiences:
+      - END
+      - DEV
+      - MNT
+    status: Planned
+    priority: P2
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-065
+
+  - document_id: WR-USR-001
+    title: Application Installation Guide
+    path: Documentation/User/installation-guide.md
+    category: USR
+    target_audiences:
+      - END
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+      - release
+    primary_gap_ids:
+      - DGR-073
+
+  - document_id: WR-USR-002
+    title: User Guide and Troubleshooting
+    path: Documentation/User/user-guide.md
+    category: USR
+    target_audiences:
+      - END
+      - MNT
+    status: Planned
+    priority: P1
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+      - release
+    primary_gap_ids:
+      - DGR-076
+
+  - document_id: WR-PRJ-003
+    title: Release Notes and Changelog
+    path: CHANGELOG.md
+    category: PRJ
+    target_audiences:
+      - ALL
+    status: Planned
+    priority: P2
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+      - release
+    primary_gap_ids:
+      - DGR-079
+
+  - document_id: WR-PRJ-001
+    title: Project Overview
+    path: README.md
+    category: PRJ
+    target_audiences:
+      - ALL
+    status: Planned
+    priority: null
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+      - release
+    primary_gap_ids: []
+
+  - document_id: WR-OPS-003
+    title: Build Automation Plan
+    path: Documentation/Operations/build-automation-plan.md
+    category: OPS
+    target_audiences:
+      - DEV
+      - MNT
+      - QAE
+    status: Planned
+    priority: P2
+    document_version: null
+    owner: null
+    reviewer: null
+    last_updated: null
+    last_reviewed: null
+    source_baseline: null
+    distribution_targets:
+      - source-code
+    primary_gap_ids:
+      - DGR-075

@@ -1,0 +1,1212 @@
+# WinRuler — Documentation Gap Register (DGR)
+# Document ID: WR-MET-002
+#
+# Initial coverage baseline: develop, application version 0.2.1
+# Git tree: 8c84a762d91326d30e94154f4c2101009f81ba75
+# Assessment date: 2026-12-20
+#
+# Coverage describes substantive documentation in the repository,
+# not document lifecycle status or implementation maturity.
+# DGR-078 retains the assessed Missing coverage until the approved
+# documentation standard is verified in the repository.
+# DGR-075 describes a future capability, not implemented automation.
+# Primary document assignments and document metadata are maintained
+# in document-register.yml. Do not duplicate those assignments here.
+# Update coverage against evidence; retain stable gap identifiers.
+
+gaps:
+  - gap_id: DGR-001
+    documentation_item: Software Architecture Overview
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Entire application
+      - major subsystems and external dependencies
+
+  - gap_id: DGR-002
+    documentation_item: Application Core Architecture
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - CMainFrame
+      - CDrawPanel
+      - shared managers
+
+  - gap_id: DGR-003
+    documentation_item: Application Lifecycle
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - QAE
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - application initialization and termination
+
+  - gap_id: DGR-004
+    documentation_item: Component Dependency Model
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - GUI components
+      - DLE
+      - SPE
+      - wxWidgets
+      - SQLite
+
+  - gap_id: DGR-005
+    documentation_item: Component Ownership and Lifetime
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - CMainFrame
+      - dialogs
+      - wxWidgets ownership
+
+  - gap_id: DGR-006
+    documentation_item: Application Startup Sequence
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication::OnInit
+      - settings and language initialization
+      - icon loading
+
+  - gap_id: DGR-007
+    documentation_item: Application Shutdown Sequence
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - CMainFrame
+      - settings persistence
+      - destruction
+
+  - gap_id: DGR-008
+    documentation_item: Application Event Processing
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - QAE
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - wxWidgets event loop
+      - event tables
+      - application-level event delegation
+
+  - gap_id: DGR-009
+    documentation_item: Application State Management
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CMainFrame
+      - DLE
+      - SPE
+      - shared and transient state
+
+  - gap_id: DGR-010
+    documentation_item: Application Resource Resolution
+    category: TEC
+    target_audiences:
+      - DEV
+      - MNT
+      - QAE
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - CAboutDialog
+      - Languages/
+      - Resources/
+      - working directory
+
+  - gap_id: DGR-011
+    documentation_item: Application Error Handling
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - CMainFrame
+      - wxWidgets logging
+      - manager failures
+
+  - gap_id: DGR-012
+    documentation_item: Application Runtime Requirements
+    category: OPS
+    target_audiences:
+      - END
+      - DEV
+      - MNT
+    coverage: Partial
+    priority: P1
+    recommended_action: Extend
+    related_components:
+      - README.md
+      - dependency build guide
+      - runtime libraries and resource layout
+
+  - gap_id: DGR-013
+    documentation_item: Display PPI Management
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - WRUtilities
+      - global PPI values
+      - COptionsDialog
+
+  - gap_id: DGR-014
+    documentation_item: First Execution Behaviour
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - WinRuler.db detection
+      - defaults
+      - initial window position
+
+  - gap_id: DGR-015
+    documentation_item: DLE Architecture
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Dynamic Localization Engine
+      - CLanguageManager
+      - CLanguageWrapper
+      - consumers
+
+  - gap_id: DGR-016
+    documentation_item: DLE Technical Specification
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CLanguageManager
+      - CLanguageWrapper
+      - language package handling
+
+  - gap_id: DGR-017
+    documentation_item: Language Package Discovery
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CLanguageManager
+      - Languages/
+      - SQLite packages
+
+  - gap_id: DGR-018
+    documentation_item: Locale Identifier Specification
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - CON
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CLanguageManager
+      - locale_identifier
+      - file naming and validation
+
+  - gap_id: DGR-019
+    documentation_item: Language Package Validation
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CLanguageManager
+      - metadata and translation validation
+
+  - gap_id: DGR-020
+    documentation_item: Language Database Specification
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - CON
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Languages/*.db
+      - language_info
+      - translations
+
+  - gap_id: DGR-021
+    documentation_item: Translation Resolution Mechanism
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - CON
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CLanguageManager::translate
+      - active/default/key fallback
+
+  - gap_id: DGR-022
+    documentation_item: Language Loading and State Preservation
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CLanguageManager
+      - validation, activation and failed loads
+
+  - gap_id: DGR-023
+    documentation_item: Localization Access Wrapper
+    category: TEC
+    target_audiences:
+      - DEV
+      - CON
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CLanguageWrapper
+      - localized GUI consumers
+
+  - gap_id: DGR-024
+    documentation_item: DLE API Reference
+    category: TEC
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CLanguageManager and CLanguageWrapper public interfaces
+
+  - gap_id: DGR-025
+    documentation_item: Language Package Development Guide
+    category: DEV
+    target_audiences:
+      - DEV
+      - CON
+      - QAE
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Language package creation and maintenance
+      - schemas
+      - registry and validation
+
+  - gap_id: DGR-026
+    documentation_item: DLE Error Handling
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CLanguageManager
+      - CApplication
+      - COptionsDialog
+      - diagnostics
+
+  - gap_id: DGR-027
+    documentation_item: SPE Architecture
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Settings Persistence Engine
+      - CSettingsManager
+      - consumers
+
+  - gap_id: DGR-028
+    documentation_item: SPE Technical Specification
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CSettingsManager
+      - settings persistence operations
+
+  - gap_id: DGR-029
+    documentation_item: Settings Database Specification
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - WinRuler.db
+      - Settings table
+      - SQLite
+
+  - gap_id: DGR-030
+    documentation_item: Settings Key Registry
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CMainFrame
+      - COptionsDialog
+      - CApplication
+      - 23 known persisted keys
+
+  - gap_id: DGR-031
+    documentation_item: Database Connection Lifecycle
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CSettingsManager
+      - opening, closing and busy timeout
+
+  - gap_id: DGR-032
+    documentation_item: Transaction Management
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CSettingsManager
+      - write transactions
+      - rollback
+
+  - gap_id: DGR-033
+    documentation_item: SQLite Resource Management
+    category: TEC
+    target_audiences:
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CSettingsManager
+      - CLanguageManager
+      - SQLite handles and statements
+
+  - gap_id: DGR-034
+    documentation_item: Settings Serialization and Deserialization
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CMainFrame
+      - WRUtilities
+      - text representations and parsing
+
+  - gap_id: DGR-035
+    documentation_item: SPE API Reference
+    category: TEC
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CSettingsManager public interface and result semantics
+
+  - gap_id: DGR-036
+    documentation_item: SPE Error Handling
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CSettingsManager
+      - callers
+      - write failures and diagnostics
+
+  - gap_id: DGR-037
+    documentation_item: DLE and SPE Integration Architecture
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CApplication
+      - COptionsDialog
+      - shared DLE and SPE managers
+
+  - gap_id: DGR-038
+    documentation_item: Language Preference Persistence
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - locale_identifier
+      - CApplication
+      - COptionsDialog
+      - SPE
+
+  - gap_id: DGR-039
+    documentation_item: GUI Architecture Overview
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CMainFrame
+      - CDrawPanel
+      - GUI dialogs and custom controls
+
+  - gap_id: DGR-040
+    documentation_item: GUI Component Hierarchy
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - wxWidgets parent-child structure
+      - frames
+      - panels
+      - dialogs
+
+  - gap_id: DGR-041
+    documentation_item: GUI Event Handling Model
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - QAE
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CMainFrame
+      - CDrawPanel
+      - dialog event tables and interaction
+
+  - gap_id: DGR-042
+    documentation_item: GUI Localization Architecture
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - DLE
+      - CLanguageWrapper
+      - localization consumers and responsibilities
+
+  - gap_id: DGR-043
+    documentation_item: GUI State Synchronization
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CMainFrame
+      - CDrawPanel
+      - COptionsDialog
+      - synchronization
+
+  - gap_id: DGR-044
+    documentation_item: Ruler Rendering Architecture
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CMainFrame
+      - CDrawPanel
+      - rendering and state responsibilities
+
+  - gap_id: DGR-045
+    documentation_item: Ruler Rendering Pipeline
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - CDrawPanel
+      - drawing
+      - background
+      - scale
+      - markers
+
+  - gap_id: DGR-046
+    documentation_item: Measurement Units Specification
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Partial
+    priority: P1
+    recommended_action: Extend
+    related_components:
+      - README.md
+      - ERulerUnits
+      - WRUtilities
+      - CDrawPanel
+      - conversion and display
+
+  - gap_id: DGR-047
+    documentation_item: Ruler Scale Position Model
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - ERulerPosition
+      - CMainFrame
+      - CDrawPanel
+      - orientation
+
+  - gap_id: DGR-048
+    documentation_item: Measurement Marker Model
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CMainFrame
+      - CDrawPanel
+      - marker positions and colours
+
+  - gap_id: DGR-049
+    documentation_item: Ruler Background Rendering
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - CON
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - ERulerBackgroundType
+      - CMainFrame
+      - CDrawPanel
+      - Skin.png format
+
+  - gap_id: DGR-050
+    documentation_item: Ruler Mouse Interaction
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CMainFrame
+      - CDrawPanel
+      - dragging
+      - snapping
+      - marker interaction
+
+  - gap_id: DGR-051
+    documentation_item: Extended File Picker Architecture
+    category: ARC
+    target_audiences:
+      - ARC
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CFilePickerButton
+      - CFilePickerCtrl
+      - COptionsDialog
+
+  - gap_id: DGR-052
+    documentation_item: Extended File Picker Technical Specification
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CFilePickerButton
+      - CFilePickerCtrl
+      - configuration and behaviour
+
+  - gap_id: DGR-053
+    documentation_item: File Picker Localization Mechanism
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - CON
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CFilePickerButton
+      - CFilePickerCtrl
+      - CLanguageWrapper
+
+  - gap_id: DGR-054
+    documentation_item: File Picker Resource Ownership
+    category: TEC
+    target_audiences:
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CFilePickerButton
+      - CFilePickerCtrl
+      - wxWidgets parent-child ownership
+
+  - gap_id: DGR-055
+    documentation_item: Options Dialog Technical Specification
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - COptionsDialog
+      - tabs
+      - controls
+      - settings and calibration
+
+  - gap_id: DGR-056
+    documentation_item: Runtime Language Switching
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - COptionsDialog
+      - DLE
+      - CMainFrame
+      - CDrawPanel
+      - live localization
+
+  - gap_id: DGR-057
+    documentation_item: Application Configuration Synchronization
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - COptionsDialog
+      - CMainFrame
+      - CDrawPanel
+      - SPE and PPI
+
+  - gap_id: DGR-058
+    documentation_item: Ruler Length Configuration
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - CNewRulerLengthDialog
+      - CMainFrame
+      - minimum length
+
+  - gap_id: DGR-059
+    documentation_item: Application Information Dialogs
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+    coverage: Missing
+    priority: P3
+    recommended_action: Create
+    related_components:
+      - CAboutDialog
+      - CLicenseDialog
+      - WRVersion.h
+
+  - gap_id: DGR-060
+    documentation_item: Native Dialog Localization Scope
+    category: TEC
+    target_audiences:
+      - DEV
+      - QAE
+      - CON
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - COptionsDialog
+      - native colour picker
+      - operating-system language
+      - DLE boundary
+
+  - gap_id: DGR-061
+    documentation_item: Translation Key Registry
+    category: TEC
+    target_audiences:
+      - DEV
+      - CON
+      - QAE
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Languages/*.db
+      - translation key catalog
+      - 82 unique keys
+
+  - gap_id: DGR-062
+    documentation_item: Application Resource Inventory
+    category: TEC
+    target_audiences:
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - Resources/
+      - Languages/
+      - application resource purpose and formats
+
+  - gap_id: DGR-063
+    documentation_item: Language Package Consistency Verification
+    category: QAS
+    target_audiences:
+      - QAE
+      - DEV
+      - CON
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - SQLite integrity
+      - language_info
+      - key-set coverage
+      - code references
+
+  - gap_id: DGR-064
+    documentation_item: Version Metadata Synchronization
+    category: OPS
+    target_audiences:
+      - DEV
+      - MNT
+      - QAE
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Version.txt
+      - WRVersion.h
+      - VS18/WinRuler.rc
+      - release preparation
+
+  - gap_id: DGR-065
+    documentation_item: Settings Data Lifecycle and Recovery
+    category: OPS
+    target_audiences:
+      - END
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - WinRuler.db
+      - creation, storage, backup and recovery guidance
+
+  - gap_id: DGR-066
+    documentation_item: Development Environment Setup
+    category: DEV
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+    coverage: Partial
+    priority: P1
+    recommended_action: Extend
+    related_components:
+      - Workplaces/VS18
+      - Workplaces/CodeBlocks
+      - toolchains
+      - dependency guide
+
+  - gap_id: DGR-067
+    documentation_item: Build Configuration Reference
+    category: DEV
+    target_audiences:
+      - DEV
+      - QAE
+      - CON
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - VS18 and Code::Blocks projects
+      - eight configured targets
+
+  - gap_id: DGR-068
+    documentation_item: Third-Party Dependency Management
+    category: DEV
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+    coverage: Partial
+    priority: P1
+    recommended_action: Extend
+    related_components:
+      - ThirdParty/
+      - .gitmodules
+      - pinned and nested submodules
+
+  - gap_id: DGR-069
+    documentation_item: Third-Party Build Guide
+    category: DEV
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+    coverage: Partial
+    priority: P1
+    recommended_action: Extend
+    related_components:
+      - How to build ThirdParty libraries.txt
+      - wxWidgets
+      - SQLite amalgamation
+
+  - gap_id: DGR-070
+    documentation_item: Platform Support Matrix
+    category: PRJ
+    target_audiences:
+      - ALL
+    coverage: Partial
+    priority: P1
+    recommended_action: Update
+    related_components:
+      - README.md
+      - Windows/Linux build configurations
+      - macOS scope
+      - verified platform differences
+
+  - gap_id: DGR-071
+    documentation_item: Build Verification Matrix
+    category: QAS
+    target_audiences:
+      - QAE
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Configured build targets
+      - compilation and runtime validation
+
+  - gap_id: DGR-072
+    documentation_item: Release Packaging and Distribution
+    category: OPS
+    target_audiences:
+      - DEV
+      - MNT
+      - QAE
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - main
+      - Binaries/
+      - runtime dependencies
+      - language and resource directories
+      - GitHub Releases
+
+  - gap_id: DGR-073
+    documentation_item: Application Installation Guide
+    category: USR
+    target_audiences:
+      - END
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Complete
+    related_components:
+      - Documentation/Installation.txt
+      - release package and installation workflow
+
+  - gap_id: DGR-074
+    documentation_item: Contribution and Branch Workflow
+    category: GOV
+    target_audiences:
+      - DEV
+      - CON
+      - MNT
+    coverage: Partial
+    priority: P1
+    recommended_action: Update
+    related_components:
+      - README.md
+      - CONTRIBUTING.md
+      - main and develop branch policy
+
+  - gap_id: DGR-075
+    documentation_item: Build Automation
+    category: OPS
+    target_audiences:
+      - DEV
+      - MNT
+      - QAE
+    coverage: Future
+    priority: P2
+    recommended_action: Plan
+    related_components:
+      - Future CI/build automation
+      - proposed, not implemented
+
+  - gap_id: DGR-076
+    documentation_item: User Guide and Troubleshooting
+    category: USR
+    target_audiences:
+      - END
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Ruler measurements
+      - markers
+      - calibration
+      - appearance
+      - language
+      - common troubleshooting
+
+  - gap_id: DGR-077
+    documentation_item: Test Strategy and Regression Testing
+    category: QAS
+    target_audiences:
+      - QAE
+      - DEV
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Application-wide test approach
+      - DLE
+      - SPE
+      - GUI
+      - regression scenarios
+
+  - gap_id: DGR-078
+    documentation_item: Documentation Standards and Governance
+    category: GOV
+    target_audiences:
+      - ARC
+      - DEV
+      - CON
+      - MNT
+    coverage: Missing
+    priority: P1
+    recommended_action: Create
+    related_components:
+      - Approved DCM, audiences, DLM, priorities, metadata model
+      - review and maintenance
+
+  - gap_id: DGR-079
+    documentation_item: Release Notes and Changelog
+    category: PRJ
+    target_audiences:
+      - ALL
+    coverage: Missing
+    priority: P2
+    recommended_action: Create
+    related_components:
+      - Version history
+      - user-visible changes
+      - release notes and changelog
