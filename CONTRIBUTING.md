@@ -1,10 +1,6 @@
 <!-- omit in toc -->
 
-
-
 # Contributing to WinRuler
-
-
 
 First off, thanks for taking the time to contribute! ❤️
 
@@ -25,11 +21,7 @@ which we would also be very happy about:
 
 <!-- omit in toc -->
 
-
-
 ## Table of Contents
-
-
 
 * [Code of Conduct](#code-of-conduct)
 * [I Have a Question](#i-have-a-question)
@@ -42,20 +34,12 @@ which we would also be very happy about:
 * [Commit Messages](#commit-messages)
 * [Join The Project Team](#join-the-project-team)
 
-
-
 ## Code of Conduct
-
-
 
 This project and everyone participating in it is governed by the [WinRuler Code of Conduct](https://github.com/dompiotr85/WinRuler/blob/main/CODE_OF_CONDUCT.md).
 By participating, you are expected to uphold this code. Please report unacceptable behawior to [piotr.domanski@podlode.pl](mailto:piotr.domanski@podlode.pl).
 
-
-
 ## I Have a Question
-
-
 
 If you want to ask a question, we assume that you have read the available [Documentation](https://github.com/dompiotr85/WinRuler/tree/main/Documentation).
 
@@ -70,29 +54,18 @@ If you then still feel the need to ask a question and need clarification, we rec
 
 We will then take care of the issue as soon as possible.
 
-
-
 ## I Want To Contribute
-
-
 
 ### Legal Notice <!-- omit in toc -->
 
-
 When contributing to this project, you must agree that you have authored 100% of the content, that you have the necessary rights to the content and that the
 content you contribute may be provided under the project license.
-
-
 
 ### Reporting Bugs
 
 <!-- omit in toc -->
 
-
-
 #### Before Submitting a Bug Report
-
-
 
 A good bug report shouldn't leave others needing to chase you up for more information. Therefore, we ask you to investigate carefully, collect information
 and describe the issue in detail in your report. Please complete the following steps in advance to help us fix any potential bug as fast as possible.
@@ -113,11 +86,7 @@ for your bug or error in the [bug tracker](https://github.com/dompiotr85/WinRule
 
 <!-- omit in toc -->
 
-
-
 #### How Do I Submit a Good Bug Report?
-
-
 
 You must never report security related issues, vulnerabilities or bugs including sensitive information to the issue tracker, or elsewhere in public.
 Instead sensitive bugs must be sent by email to [piotr.domanski@podlode.pl](mailto:piotr.domanski@podlode.pl).
@@ -139,22 +108,14 @@ the team will ask you for those steps and mark the issue as `needs-repro`. Bugs 
 * If the team is able to reproduce the issue, it will be marked `needs-fix`, as well as possibly other tags (such as `critical`), and the issue will be
 left to be [implemented by someone](#your-first-code-contribution).
 
-
-
 ### Suggesting Enhancements
-
-
 
 This section guides you through submitting an enhancement suggestion for WinRuler, **including completely new features and minor improvements to
 existing functionality**. Following these guidelines will help maintainers and the community to understand your suggestion and find related suggestions.
 
 <!-- omit in toc -->
 
-
-
 #### Before Submitting an Enhancement
-
-
 
 * Make sure that you are using the latest version.
 * Read the [documentation](https://github.com/dompiotr85/WinRuler/tree/main/Documentation) carefully and find out if the functionality is already covered,
@@ -167,11 +128,7 @@ a small subset. If you're just targeting a minority of users, consider writing a
 
 <!-- omit in toc -->
 
-
-
 #### How Do I Submit a Good Enhancement Suggestion?
-
-
 
 Enhancement suggestions are tracked as [GitHub issues](https://github.com/dompiotr85/WinRuler/issues).
 
@@ -190,28 +147,20 @@ could serve as inspiration.
 <!-- TODO
 include Setup of env, IDE and typical getting started instructions?
 
-
 ### Improving The Documentation
 
 <!-- TODO
 Updating, improving and correcting the documentation
 
-
 ## Styleguides
 
 ### Commit Messages
-
 
 <!-- TODO
 
 
 ## Join The Project Team
 
-
-
 ## Attribution
 
-
-
 This guide is based on the **contributing-gen**. [Make your own](https://github.com/bttger/contributing-gen)!
-
