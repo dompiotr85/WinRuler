@@ -53,7 +53,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-ARC-001 | Software Architecture Overview | Draft; review pending |
+| WR-ARC-001 | [Software Architecture Overview](Architecture/software-architecture-overview.md) | Approved; publication pending |
 | WR-ARC-002 | Application Core Architecture | Planned target revision |
 | WR-ARC-003 | DLE Architecture | Planned target revision |
 | WR-ARC-004 | SPE Architecture | Planned target revision |

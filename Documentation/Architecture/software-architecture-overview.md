@@ -6,10 +6,11 @@
 | Document version | 0.1 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
-| Status | Draft |
+| Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
 | Last updated | 2026-12-20 |
+| Last reviewed | 2026-12-20 |
 
 ## 1. Purpose and scope
 
@@ -212,7 +213,7 @@ The following planned documents elaborate the architecture without duplicating t
 
 ## 11. Source evidence and maintenance
 
-The source baseline is the authoritative reference for this draft. Principal evidence is provided by:
+The source baseline is the authoritative reference for this approved document. Principal evidence is provided by:
 
 - [Application sources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Source): `main.cpp`, component headers and implementations listed in Section 4.
 - [Language packages](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Languages) and [resources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Resources).
@@ -220,6 +221,6 @@ The source baseline is the authoritative reference for this draft. Principal evi
 - [Build projects](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Workplaces): Visual Studio 18 and Code::Blocks.
 - [Application version](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Version.txt).
 
-This document addresses DGR-001 (Software Architecture Overview) and DGR-004 (Component Dependency Model). Documentary coverage is maintained separately in WR-MET-002 and is not changed by preparing a draft.
+This document addresses DGR-001 (Software Architecture Overview) and DGR-004 (Component Dependency Model). Documentary coverage is maintained separately in WR-MET-002 and is updated when repository coverage is verified.
 
 Review this overview when architectural responsibilities, component relationships, platform dependencies or runtime data boundaries change. Maintain implementation-level changes in the relevant detailed specifications, and keep the overview aligned with the actual source.
