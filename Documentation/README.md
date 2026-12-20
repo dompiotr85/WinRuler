@@ -68,8 +68,8 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-TEC-001 | Application Core Technical Specification | Planned target revision |
-| WR-TEC-002 | [Application Resources Specification](Technical/application-resources.md) | Approved; publication pending |
+| WR-TEC-001 | [Application Core Technical Specification](Technical/application-core-technical-specification.md) | Approved; publication pending |
+| WR-TEC-002 | [Application Resources Specification](Technical/application-resources.md) | Approved; local commit reported |
 | WR-TEC-003 | [DLE Technical Specification](Technical/dle-technical-specification.md) | Approved; local commit reported |
 | WR-TEC-004 | [Language Database Specification](Technical/language-database-specification.md) | Published; verified on develop |
 | WR-TEC-005 | [Translation Key Registry](Technical/translation-key-registry.md) | Approved; local commit reported |
