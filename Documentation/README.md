@@ -49,9 +49,9 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-PRJ-001 | Project Overview | Planned target revision |
-| WR-PRJ-002 | Platform Support Matrix | Planned target revision |
-| WR-PRJ-003 | Release Notes and Changelog | Planned target revision |
+| WR-PRJ-001 | [Project Overview](../README.md) | Approved; publication pending |
+| WR-PRJ-002 | [Platform Support Matrix](Project/platform-support-matrix.md) | Approved; publication pending |
+| WR-PRJ-003 | [Release Notes and Changelog](../CHANGELOG.md) | Approved; publication pending |
 | WR-PRJ-004 | Documentation Index | This document (approved; publication pending) |
 
 ### Architecture Documentation (ARC)
@@ -94,23 +94,23 @@ Do not use a planned item as a source of instructions or assume that a configure
 | Document ID | Document | Availability |
 |---|---|---|
 | WR-QAS-001 | [Test Strategy and Regression Testing](QualityAssurance/test-strategy.md) | Approved; local commit reported |
-| WR-QAS-002 | Build Verification Matrix | Planned target revision |
-| WR-QAS-003 | [Language Package Consistency Verification](QualityAssurance/language-package-verification.md) | Approved; publication pending |
+| WR-QAS-002 | [Build Verification Matrix](QualityAssurance/build-verification-matrix.md) | Approved; publication pending |
+| WR-QAS-003 | [Language Package Consistency Verification](QualityAssurance/language-package-verification.md) | Approved; local commit reported |
 
 ### User Documentation (USR)
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-USR-001 | Application Installation Guide | Planned target revision |
-| WR-USR-002 | User Guide and Troubleshooting | Planned target revision |
+| WR-USR-001 | [Application Installation Guide](User/installation-guide.md) | Approved; publication pending |
+| WR-USR-002 | [User Guide and Troubleshooting](User/user-guide.md) | Approved; publication pending |
 
 ### Project Operations Documentation (OPS)
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-OPS-001 | Release Packaging and Distribution Guide | Planned target revision |
-| WR-OPS-002 | Settings Data Lifecycle and Recovery | Planned target revision |
-| WR-OPS-003 | Build Automation Plan | Planned target revision |
+| WR-OPS-001 | [Release Packaging and Distribution Guide](Operations/release-guide.md) | Approved; publication pending |
+| WR-OPS-002 | [Settings Data Lifecycle and Recovery](Operations/settings-data-recovery.md) | Approved; publication pending |
+| WR-OPS-003 | [Build Automation Plan](Operations/build-automation-plan.md) | Approved; publication pending |
 
 ### Project Governance Documentation (GOV)
 
