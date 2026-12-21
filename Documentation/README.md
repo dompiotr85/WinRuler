@@ -8,7 +8,7 @@
 | Target audience | ALL — All Audiences |
 | Status | Approved |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
+| Last updated | 2026-12-21 |
 
 Welcome to the WinRuler documentation index. This page is the navigation entry point for the complete project documentation in the source repository. Use it to find the appropriate guide, specification, policy or metadata record.
 
@@ -35,6 +35,7 @@ The availability column is a navigation snapshot derived from the document regis
 - **Approved; publication pending:** content has been accepted. The relative link points to its approved target location and becomes usable once the corresponding file has been placed there. Repository publication has not yet been verified.
 - **Published; verified on develop:** the approved document revision was verified at its repository path on the remote development branch. This does not imply publication in a binary release.
 - **Approved; local commit reported:** the project owner confirms a local commit; remote publication has not been verified.
+- **In Review; owner acceptance pending:** the reviewable revision is submitted for owner acceptance; its link resolves once placed in the repository.
 - **Draft; review pending:** a substantive draft is being prepared for owner review and is not yet approved guidance.
 - **Planned target revision:** the target document is not ready to be presented as current guidance. The title is listed without an active link. A legacy file or policy may already exist.
 - **This document (approved; publication pending):** the accepted index awaiting verified placement in the repository.
@@ -92,7 +93,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-QAS-001 | Test Strategy and Regression Testing | Planned target revision |
+| WR-QAS-001 | [Test Strategy and Regression Testing](QualityAssurance/test-strategy.md) | Approved; publication pending |
 | WR-QAS-002 | Build Verification Matrix | Planned target revision |
 | WR-QAS-003 | Language Package Consistency Verification | Planned target revision |
 

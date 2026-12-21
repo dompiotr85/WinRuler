@@ -1263,7 +1263,7 @@ gaps:
       - QAE
       - DEV
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
