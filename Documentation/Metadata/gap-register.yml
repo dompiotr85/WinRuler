@@ -8,8 +8,15 @@
 #
 # DGR-063: WR-QAS-003 revision 0.1 approved on 2026-12-21;
 # coverage Full based on owner-confirmed local commit on 2026-12-21.
-# New completion-package gaps retain existing coverage until repository placement
-# is confirmed; DGR-075 remains Future (automation implementation not verified).
+# Current assessment: develop af62fc5fa7ae849b00b6fb189ee92642a833deaf, 2026-12-21, all 39 registered paths verified.
+# Reassessment of DGR-064/065/072/073/076: substantive coverage exists, with
+# correction and clarification in the accompanying reviewed documentation.
+# DGR-012 Partial: exact runtime/OS prerequisites of distributed artifacts unverified.
+# DGR-070 Partial: no target-specific OS/runtime support evidence.
+# DGR-071 Partial: eight targets and procedure verified statically; no per-target build execution evidence.
+# DGR-079 Partial: main milestone documented; earlier version/tag/publication history unresolved.
+# DGR-075 Future: plan exists; no implemented pipeline verified.
+# Coverage describes documentary content and limitations, not a release readiness claim.
 # Coverage describes substantive documentation in the repository,
 # not document lifecycle status or implementation maturity.
 # DGR-001 and DGR-004: Full on 2026-12-20, based on approved WR-ARC-001
@@ -1067,7 +1074,7 @@ gaps:
       - DEV
       - MNT
       - QAE
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -1083,7 +1090,7 @@ gaps:
       - END
       - DEV
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P2
     recommended_action: Create
     related_components:
@@ -1175,7 +1182,7 @@ gaps:
       - QAE
       - DEV
       - MNT
-    coverage: Missing
+    coverage: Partial
     priority: P1
     recommended_action: Create
     related_components:
@@ -1189,7 +1196,7 @@ gaps:
       - DEV
       - MNT
       - QAE
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -1205,7 +1212,7 @@ gaps:
     target_audiences:
       - END
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Complete
     related_components:
@@ -1249,7 +1256,7 @@ gaps:
     target_audiences:
       - END
       - MNT
-    coverage: Missing
+    coverage: Full
     priority: P1
     recommended_action: Create
     related_components:
@@ -1297,7 +1304,7 @@ gaps:
     category: PRJ
     target_audiences:
       - ALL
-    coverage: Missing
+    coverage: Partial
     priority: P2
     recommended_action: Create
     related_components:

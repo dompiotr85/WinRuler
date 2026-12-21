@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-TEC-005 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | TEC — Technical Documentation |
 | Target audiences | DEV, CON, QAE |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
@@ -236,6 +236,10 @@ The three key sets are identical; no active source key is missing from any of th
 
 Static analysis establishes literal source references, observed forwarding paths, database key parity, non-empty values and the three observed formatting signatures. The read-only integrity check returned `ok` for all three database files. It does not demonstrate translation correctness, successful UI layout, collision-free mnemonics, runtime activation or platform behavior. A generic indirect translation API can accept other callers in future revisions; the analysis must be repeated after source changes.
 
+### 6.3. Current reconciliation
+
+At develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`, all 82 registry entries are present in each language package; all 81 identifiers observed in the first-party source are still present. The retained `common.button.cancel` is the only package-only identifier. All line references in section 4 that name a source file and explicit line number were checked against this revision and remain valid. Counts of three compatible format signatures, no empty values, and identical key sets were confirmed by read-only SQLite inspection. These observations do not establish linguistic completeness or runtime correctness.
+
 ## 7. Reproducible verification
 
 For each package, open the SQLite database read-only and use:
@@ -269,7 +273,11 @@ Record the source revision used for each substantive registry review, reconcile 
 | [WR-ARC-003 — DLE Architecture](../Architecture/dle-architecture.md) | DLE structure and responsibilities |
 | [WR-ARC-006 — GUI Architecture](../Architecture/gui-architecture.md) | GUI ownership and localization boundaries |
 | [WR-TEC-004 — Language Database Specification](language-database-specification.md) | SQLite schema and validation |
-| WR-TEC-003 — DLE Technical Specification | Translation resolution and loader details (planned) |
-| WR-TEC-010 — Extended File Picker Technical Specification | Picker implementation details (planned) |
-| WR-DEV-003 — Language Package Development Guide | Package authoring workflow (planned) |
-| WR-QAS-003 — Language Package Consistency Verification | Verification strategy and evidence (planned) |
+| WR-TEC-003 — DLE Technical Specification | Translation resolution and loader details |
+| WR-TEC-010 — Extended File Picker Technical Specification | Picker implementation details |
+| WR-DEV-003 — Language Package Development Guide | Package authoring workflow |
+| WR-QAS-003 — Language Package Consistency Verification | Verification strategy and evidence |
+
+## Documentation review record
+
+Revision 0.2 (2026-12-21): Documentation consistency review against the pinned develop revision; Removed four obsolete planned references and verified 82 registry rows, source locations and single retained unused key. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.

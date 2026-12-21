@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-005 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
-| Status | Published |
+| Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
@@ -290,7 +290,7 @@ This document reflects the current synchronous caller coordination. It does not 
 | WR-TEC-007 — Settings Database Specification and Key Registry | Persistent locale key and settings data contract. |
 | WR-TEC-009 — GUI Components Technical Specification | Detailed language-selection and GUI synchronization mechanisms. |
 
-Pending references are identified by stable IDs and recorded in the [Document Register](../Metadata/document-register.yml).
+Related documents are identified by stable IDs; their current paths and lifecycle states are recorded in the [Document Register](../Metadata/document-register.yml).
 
 Principal source evidence at the pinned revision:
 
@@ -301,3 +301,7 @@ Principal source evidence at the pinned revision:
 - [GUI sources](https://github.com/dompiotr85/WinRuler/tree/8c84a762d91326d30e94154f4c2101009f81ba75/Source): `CMainFrame.cpp`, `CDrawPanel.cpp`, `CFilePickerCtrl.cpp`, `CFilePickerButton.cpp`; shared interface declarations in `CApplication.h`, `CLanguageWrapper.h`, `CSettingsManager.h`.
 
 This document addresses DGR-037 (DLE and SPE Integration Architecture). The exact locale preference persistence specification, assigned to DGR-038, remains in its mapped technical document. Documentary coverage is maintained separately from this draft's lifecycle. Review this document when the locale data contract, activation and save order, startup fallback or failure compensation boundaries change.
+
+## Documentation review record
+
+Revision 0.2 (2026-12-21): Documentation consistency review against the pinned develop revision; Removed stale pending-document wording; preserved implementation history. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.

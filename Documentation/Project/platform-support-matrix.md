@@ -3,7 +3,7 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-PRJ-002 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | PRJ |
 | Target audiences | ALL |
 | Status | Approved |
@@ -12,24 +12,32 @@
 | Last updated | 2026-12-21 |
 | Last reviewed | 2026-12-21 |
 
-## Platform support policy
-WinRuler is a desktop ruler application developed primarily for Windows. Support is an explicit release decision backed by build and runtime evidence, not merely a project configuration. The following matrix describes the last known development scope; it is not a certification of a specific OS version.
+## 1. Purpose and source baseline
 
-| Platform | Architecture | Development configuration | Support position |
+This matrix separates declared build configurations, development scope, and evidence-backed release support. Source reviewed at develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`, application version 0.2.1. No OS version, architecture-specific binary or platform has been independently runtime-certified in this review.
+
+| Platform | Architecture | Declared targets | Support position |
 |---|---|---|---|
-| Windows | x86 | Visual Studio 18 Debug/Release | Windows development scope; release availability depends on the package |
-| Windows | x64 | Visual Studio 18 and Code::Blocks/GCC Debug/Release | Windows development scope; release availability depends on the package |
-| Linux | x64 | Code::Blocks/GCC Debug/Release | Declared, experimental/unverified; no release support claim |
-| macOS | — | No active workspace established | Outside current scope |
+| Windows | x86 | VS18 Win32 Debug / Release (BVT-01/02) | Primary development platform; distribution requires release-specific evidence |
+| Windows | x64 | VS18 Debug / Release (BVT-03/04); Code::Blocks Windows Debug / Release (BVT-05/06) | Primary development platform; distribution requires release-specific evidence |
+| Linux | x64 | Code::Blocks Linux Debug / Release (BVT-07/08) | Declared, unverified; no supported Linux binary promised |
+| macOS | — | No active workspace | Outside current build and release scope |
 
-## Compatibility and release requirements
-The release announcement must identify distributed architectures, tested OS versions, runtime requirements and known limitations. No minimum Windows version or specific Linux distribution is certified here. Choose a package matching the operating system and architecture. Required runtime libraries and resource layout depend on the actual build; see the installation guide. High-DPI and multi-monitor behavior must be assessed in the relevant environment; physical ruler accuracy depends on display characteristics and calibration.
+The Windows platform-specific snapping feature is compiled under WR_WINDOWS. Native dialogs and transparency are toolkit/OS-dependent. Windows ICO loading and the working-directory-dependent resource contract apply to the inspected common startup implementation; configured Linux targets do not prove successful execution. An ICNS file and platform macros do not establish macOS support.
 
-## Maintenance
-For each new platform or architecture, record build target, toolchain, dependencies, runtime tests, measurement accuracy checks, localization behavior, known limitations and acceptance evidence. Update this matrix and release notes only after the applicable gates are met. Refer to WR-QAS-002 for the build matrix and WR-QAS-001 for evidence. A failed or untested target must not be advertised as verified.
+## 2. Selecting an actual release
+
+The release entry must state the exact Windows OS versions tested, architecture, toolchain, package filename, needed runtime libraries and known limitations. No minimum Windows version or currently published binary is established by this matrix. The GitHub Releases listing was empty during this review; the presence of the main branch is not a downloadable release.
+
+Use the [Installation Guide](../User/installation-guide.md) for runtime layout and launch instructions and [User Guide](../User/user-guide.md) for measurement limitations. Physical accuracy depends on display density; the current implementation uses calibration entry zero for drawing rather than automatically adapting to every monitor.
+
+## 3. Support acceptance and maintenance
+
+Maintainers record OS/build evidence under WR-QAS-002 and WR-QAS-001 before adding or claiming a supported release target. Document startup, GUI, measurement, localization, persistence and packaging limitations. Maintain this matrix when project files, support decisions or test evidence change. Source-only QA documentation is available in the corresponding source repository; it is not required in binary packages.
 
 ## Revision history
 
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-21 | Initial revision under delegated documentation approval; current repository and runtime behavior not independently reverified. |
+| 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Made platform/architecture status evidence-specific; preserved Windows primary scope, excluded unverified Linux and macOS support. |

@@ -3,20 +3,20 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-TEC-006 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | TEC — Technical Documentation |
 | Target audiences | DEV, QAE, MNT, CON |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
 This specification defines the implemented WinRuler Settings Persistence Engine (SPE) contracts, with particular emphasis on the CSettingsManager interface, SQLite connection and statement lifetimes, UTF-8 data transfer, single and bulk operations, transaction management, error handling and interaction with the application and Dynamic Localization Engine (DLE).
 
-The component responsibilities and boundaries are described in [WR-ARC-004](../Architecture/spe-architecture.md). The settings database schema, complete 23-key registry, application-level types, default sources, serialization and compatibility constraints are maintained in [WR-TEC-007](settings-database-specification.md). This document specifies the persistence engine rather than duplicating that registry or defining new application settings. Backup, migration and recovery procedures belong to WR-OPS-002 — Settings Data Lifecycle and Recovery (planned).
+The component responsibilities and boundaries are described in [WR-ARC-004](../Architecture/spe-architecture.md). The settings database schema, complete 23-key registry, application-level types, default sources, serialization and compatibility constraints are maintained in [WR-TEC-007](settings-database-specification.md). This document specifies the persistence engine rather than duplicating that registry or defining new application settings. Backup, migration and recovery procedures belong to [WR-OPS-002 — Settings Data Lifecycle and Recovery](../Operations/settings-data-recovery.md).
 
 ### Source baseline
 
@@ -450,3 +450,4 @@ All references point to the fixed baseline:
 | Revision | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-20 | Initial technical specification of SPE based on the verified remote develop source baseline. |
+| 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Replaced pending recovery-policy reference with the actual guide. |

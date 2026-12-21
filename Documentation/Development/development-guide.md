@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-DEV-001 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | DEV — Developer Documentation |
 | Target audiences | DEV, CON, MNT, QAE |
 | Status | Approved |
 | Priority | P1 — High |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
@@ -131,7 +131,7 @@ Avoid modifying production settings or language databases during diagnostics. Re
 
 Identify the intended change, work on develop or an appropriate optional topic branch, inspect relevant architecture and technical specifications, implement according to the coding style guide, build and test affected configurations, and update related documentation. Follow the contribution workflow for commits, review and release integration. Keep documentation metadata synchronized when required. A local commit is distinct from a push and release merge.
 
-For language work consult the DLE specification and translation key registry. The dedicated language package development guide and QA documents are planned at this stage; use them after approval rather than treating their current placeholder content as guidance.
+For language work consult WR-TEC-003, WR-TEC-005, the [Language Package Development Guide](language-package-development-guide.md) and [Language Package Consistency Verification](../QualityAssurance/language-package-verification.md). For build selection, verification and evidence consult [Test Strategy and Regression Testing](../QualityAssurance/test-strategy.md) and [Build Verification Matrix](../QualityAssurance/build-verification-matrix.md).
 
 ## 12. Candidate onboarding checklist
 
@@ -147,3 +147,7 @@ For language work consult the DLE specification and translation key registry. Th
 Repository baseline: [develop commit 1e5e9be3187b01730d30dd4526901f37bb00ed3c](https://github.com/dompiotr85/WinRuler/tree/1e5e9be3187b01730d30dd4526901f37bb00ed3c), tree `dcd0eefe666544fc514a61fd9d3644cd2e1267a9`, verified 2026-12-20. The target development-guide.md is empty at this revision. Inspected sources include Version.txt, repository tree, Workplaces/VS18/WinRuler.vcxproj, Workplaces/CodeBlocks/WinRuler.cbp and Source/CApplication.cpp. Approved companion revisions WR-DEV-004, WR-GOV-001 and WR-DEV-002 (0.1) are used as policy and procedural references; owner-confirmed local commits are not independently inspected or verified as published.
 
 No local environment setup, build or runtime test was executed for this document. Update the guide when workspace paths, toolchains, target configurations, startup resource resolution or onboarding requirements change. Follow the [documentation standard](../Governance/documentation-standard.md).
+
+## Documentation review record
+
+Revision 0.2 (2026-12-21): Documentation consistency review against the pinned develop revision; Replaced obsolete placeholder guidance with active document links; project config and pins unchanged. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.

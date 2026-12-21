@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-004 |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
@@ -293,7 +293,7 @@ This document describes the inspected implementation; it does not claim that eve
 | WR-TEC-009 — GUI Components Technical Specification | Configuration consumer behavior. |
 | WR-OPS-002 — Settings Data Lifecycle and Recovery | Operational lifecycle, backup and recovery. |
 
-Pending references are identified by stable IDs; their paths and lifecycle states are recorded in the [Document Register](../Metadata/document-register.yml).
+Related documents are identified by stable IDs; their current paths and lifecycle states are recorded in the [Document Register](../Metadata/document-register.yml).
 
 Principal source evidence at the pinned revision:
 
@@ -301,3 +301,7 @@ Principal source evidence at the pinned revision:
 - [Application and GUI sources](https://github.com/dompiotr85/WinRuler/tree/1b1e8237050988230fdafde4358a3833a2c927fc/Source): `CApplication.cpp`, `CMainFrame.cpp/.h`, `COptionsDialog.cpp`, `CDrawPanel.cpp`, `CNewRulerLengthDialog.cpp`, `WRUtilities.cpp`.
 
 This document addresses DGR-027 (SPE Architecture). Coverage is maintained in WR-MET-002 independently of this document's lifecycle. Review this document when the settings manager's responsibilities, storage or transaction boundaries, resource ownership, operation contracts or application persistence coordination changes.
+
+## Documentation review record
+
+Revision 0.3 (2026-12-21): Documentation consistency review against the pinned develop revision; Removed stale pending-document wording; preserved implementation history. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.

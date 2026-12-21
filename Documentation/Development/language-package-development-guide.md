@@ -6,11 +6,11 @@
 | Document version | 0.1 |
 | Category | DEV — Developer Documentation |
 | Target audiences | DEV, CON, QAE |
-| Status | Approved |
+| Status | Published |
 | Priority | P1 — High |
 | Distribution targets | source-code |
 | Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 

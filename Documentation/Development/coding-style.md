@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-DEV-004 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | DEV — Developer Documentation |
 | Target audiences | DEV, CON, MNT |
 | Status | Approved |
 | Priority | Not assigned |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and Scope
 
@@ -30,6 +30,10 @@ These conventions govern project-owned C++ code in WinRuler. They support consis
 - Use `.h` for declarations and `.cpp` for definitions; normally keep one principal class in a matching file pair.
 - Use American English for project-owned identifiers, comments, documentation and commit messages. Preserve external API names and locale-specific translated content.
 - Encode source files in UTF-8.
+
+### Existing encoding deviations
+
+The UTF-8 rule is normative for new and intentionally modified source. At the review baseline, 17 of 29 first-party C++ source/header files contain non-UTF-8 bytes (notably the copyright character). Existing files are not normalized by this documentation change. Convert them deliberately in a separate source change, verify the decoded content and build with the intended compiler settings. Resource scripts may have a separate tool-required encoding; the VS18 resource script is UTF-16LE with a BOM. Do not apply a blanket transcoding operation to binary resources or language databases.
 
 ## 3. Copyright and License Header
 
@@ -165,3 +169,7 @@ Guard developer-only diagnostics with `#ifdef _DEBUG` and `#endif`, including ap
 ```
 
 Related governance: [Documentation Standards and Governance](../Governance/documentation-standard.md).
+
+## Documentation review record
+
+Revision 0.2 (2026-12-21): Documentation consistency review against the pinned develop revision; Distinguished approved UTF-8 rule from 17 actual non-UTF-8 source/header files and UTF-16 Windows RC. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.

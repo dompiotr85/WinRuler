@@ -1,9 +1,12 @@
-# Project Overview
+# WinRuler
+
+**Project Overview**
 
 | Property | Value |
 |---|---|
 | Document ID | WR-PRJ-001 |
-| Document version | 0.1 |
+| Document title | Project Overview |
+| Document version | 0.2 |
 | Category | PRJ |
 | Target audiences | ALL |
 | Status | Approved |
@@ -13,30 +16,39 @@
 | Last reviewed | 2026-12-21 |
 
 ## Overview
-WinRuler is a Windows desktop ruler application written in C++ using wxWidgets and SQLite. It provides on-screen measurement, ruler markers, configurable appearance and multilingual interface support. It is developed as an independent software project.
 
-## Features
-- On-screen ruler and measurement units, with marker and ruler configuration controls.
-- Dynamic Localization Engine (DLE) for supported interface translations.
-- Settings Persistence Engine (SPE) for persistent preferences.
-- Extended file picker controls and native operating system color selection.
+WinRuler is an independently developed desktop ruler for Windows written in C++ with wxWidgets and SQLite. It is intended for developers, designers and other users who need to measure distances on screen.
 
-Physical measurement accuracy depends on display characteristics; verify against a known reference where accuracy matters.
+- Horizontal and vertical on-screen ruler with centimeters, inches, picas and pixel units.
+- Adjustable length, measurement markers, calibration, appearance and Windows snapping.
+- Dynamic Localization Engine (DLE) with American English, British English and Polish packages.
+- Settings Persistence Engine (SPE) for application preferences.
 
-## Getting started
-Consult the [Platform Support Matrix](Documentation/Project/platform-support-matrix.md), [Installation Guide](Documentation/User/installation-guide.md) and [User Guide](Documentation/User/user-guide.md). Use the official release channel and select a package appropriate for your architecture. See [Release Notes](CHANGELOG.md) for changes and compatibility notes. No current release download or minimum OS version is asserted here without release evidence.
+Physical accuracy depends on display density and calibration; verify against a known reference. The current drawing logic uses the first display's PPI entry and is not an automatic per-monitor calibration system.
 
-## Development
-The project uses C++, wxWidgets and SQLite. The last known build configurations include Visual Studio 18 on Windows and Code::Blocks/GCC configurations for Windows and Linux; Linux is unverified. Use `develop` for active development and `main` for the release state. Follow the [Development Guide](Documentation/Development/development-guide.md) and [Third-Party Dependency and Build Guide](Documentation/Development/third-party-build-guide.md) for the actual dependency pins and build steps.
+## Use WinRuler
 
-## Documentation and contribution
-The [Documentation Index](Documentation/README.md) provides the complete source documentation inventory. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md) before contributing or reporting security issues. The [LICENSE](LICENSE) file defines the applicable license terms; this overview does not replace them.
+- [Platform Support Matrix](Documentation/Project/platform-support-matrix.md)
+- [Application Installation Guide](Documentation/User/installation-guide.md)
+- [User Guide and Troubleshooting](Documentation/User/user-guide.md)
+- [Release Notes and Changelog](CHANGELOG.md)
+- [Official GitHub Releases](https://github.com/dompiotr85/WinRuler/releases)
 
-## Project status
-The last recorded application version is 0.2.1; consult the actual release metadata for current availability. Documentation and configured targets are not proof of release readiness. The project uses risk-based verification and progressive automation; see the QA documentation for acceptance requirements.
+The source baseline reviewed declares version 0.2.1. The GitHub Releases collection was empty on 2026-12-21, so this README does not claim that a downloadable binary exists. Windows is the primary development platform; Linux targets are declared but unverified, macOS has no active workspace. Use a release's documented working directory; copying only the executable is insufficient for the current resource layout.
+
+## Development and source documentation
+
+`develop` is the active development branch and `main` is the release branch. Source checkout and dependency preparation are described in the [Development Guide](https://github.com/dompiotr85/WinRuler/blob/af62fc5fa7ae849b00b6fb189ee92642a833deaf/Documentation/Development/development-guide.md) and [Third-Party Dependency and Build Guide](https://github.com/dompiotr85/WinRuler/blob/af62fc5fa7ae849b00b6fb189ee92642a833deaf/Documentation/Development/third-party-build-guide.md). The full [Documentation Index](https://github.com/dompiotr85/WinRuler/blob/af62fc5fa7ae849b00b6fb189ee92642a833deaf/Documentation/README.md) is in the source repository. These online references identify the reviewed source snapshot; maintainers should update them to the associated release revision when distributing a new binary. The internal documentation is not required to be present in a compiled release.
+
+Use the [project repository](https://github.com/dompiotr85/WinRuler) and [issues](https://github.com/dompiotr85/WinRuler/issues) for contributions and ordinary reports. See [Contribution and Branch Workflow](https://github.com/dompiotr85/WinRuler/blob/af62fc5fa7ae849b00b6fb189ee92642a833deaf/CONTRIBUTING.md) and [Code of Conduct](https://github.com/dompiotr85/WinRuler/blob/af62fc5fa7ae849b00b6fb189ee92642a833deaf/CODE_OF_CONDUCT.md) in the source. Report vulnerabilities according to [SECURITY.md](SECURITY.md).
+
+## License
+
+WinRuler is distributed under the [MIT License](LICENSE). Preserve applicable third-party notices when distributing builds.
 
 ## Revision history
 
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-21 | Initial revision under delegated documentation approval; current repository and runtime behavior not independently reverified. |
+| 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Restored project branding and actual features, corrected binary-release broken local links, stated absence of published releases. |

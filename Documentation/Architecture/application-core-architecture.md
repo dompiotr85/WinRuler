@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-002 |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT, QAE |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
@@ -271,7 +271,7 @@ Current dependencies on the working directory, shared PPI state, public main-fra
 | WR-TEC-006 and WR-TEC-007 | Settings persistence behavior and database/key contracts. |
 | WR-TEC-008 and WR-TEC-009 | Ruler and GUI implementation details. |
 
-Pending documents are identified by their stable IDs; their target locations and lifecycle states are recorded in the [Document Register](../Metadata/document-register.yml).
+Related documents are identified by stable IDs; their current paths and lifecycle states are recorded in the [Document Register](../Metadata/document-register.yml).
 
 Principal source evidence at the pinned revision:
 
@@ -288,3 +288,7 @@ Principal source evidence at the pinned revision:
 | DGR-009 | Application State Management | 7 |
 
 Review this document when the entry point, initialization or shutdown sequence, ownership relationships, event processing, settings coordination or shared-state boundaries change. The gap register records verified documentary coverage separately from this document's lifecycle.
+
+## Documentation review record
+
+Revision 0.3 (2026-12-21): Documentation consistency review against the pinned develop revision; Removed stale pending-document wording; preserved implementation history. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.

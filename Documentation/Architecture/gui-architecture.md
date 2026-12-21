@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-006 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT, QAE |
-| Status | Published |
+| Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
@@ -233,7 +233,7 @@ File selection state and the base picker behavior are preserved by updating text
 - Error reporting includes localized user-facing messages and development diagnostics; not every diagnostic is localized. A failed save or image preparation does not imply automatic rollback.
 - Modal cancellation semantics differ by setting as described in Section 6. The current behavior should be recorded in regression tests before altering it.
 
-Recommended regression scope for future QA documents: initial orientations and geometry restoration; ruler rendering with each supported unit/background; marker and drag/resize interactions; context menu command IDs and selected states; ordinary Options OK versus close; calibration and Windows snapping live changes; language switch with existing controls; native file picker label/title on repeated opens; native color picker boundary; modal lifecycle; localized exit confirmation; and unavailable resources or failed persistence. These are verification requirements, not newly executed tests.
+Recommended regression scope under WR-QAS-001, WR-QAS-002 and WR-QAS-003: initial orientations and geometry restoration; ruler rendering with each supported unit/background; marker and drag/resize interactions; context menu command IDs and selected states; ordinary Options OK versus close; calibration and Windows snapping live changes; language switch with existing controls; native file picker label/title on repeated opens; native color picker boundary; modal lifecycle; localized exit confirmation; and unavailable resources or failed persistence. These are verification requirements, not newly executed tests.
 
 ## 10. Related documentation and source traceability
 
@@ -263,3 +263,7 @@ Principal source evidence at the pinned revision:
 - [CFilePickerButton.cpp](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CFilePickerButton.cpp) and [CFilePickerButton.h](https://github.com/dompiotr85/WinRuler/blob/8c84a762d91326d30e94154f4c2101009f81ba75/Source/CFilePickerButton.h).
 
 Primary gap assignments: DGR-039 (GUI Architecture Overview), DGR-040 (GUI Component Hierarchy), DGR-041 (GUI Event Handling Model), DGR-042 (GUI Localization Architecture), DGR-044 (Ruler Rendering Architecture) and DGR-051 (Extended File Picker Architecture). Coverage and lifecycle are tracked independently in the [Gap Register](../Metadata/gap-register.yml) and [Document Register](../Metadata/document-register.yml).
+
+## Documentation review record
+
+Revision 0.2 (2026-12-21): Documentation consistency review against the pinned develop revision; Linked regression scope to the now-existing QA models. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.

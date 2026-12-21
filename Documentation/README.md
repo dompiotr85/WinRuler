@@ -3,12 +3,13 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-PRJ-004 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | PRJ — Project Documentation |
-| Target audience | ALL — All Audiences |
+| Target audiences | ALL — All Audiences |
 | Status | Approved |
 | Distribution targets | source-code |
 | Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 Welcome to the WinRuler documentation index. This page is the navigation entry point for the complete project documentation in the source repository. Use it to find the appropriate guide, specification, policy or metadata record.
 
@@ -41,7 +42,7 @@ The availability column is a navigation snapshot derived from the document regis
 - **This document (approved; publication pending):** the accepted index awaiting verified placement in the repository.
 - **Existing policy; approved:** the retained policy exists in the repository and has been accepted by the project owner.
 
-The DCR on 2026-12-20 verified approved content at remote develop commit `1b1e8237050988230fdafde4358a3833a2c927fc`. For WR-ARC-001 through WR-ARC-004, revision 0.1 was verified in that commit, while the accepted 0.2 revisions and WR-TEC-005 revision 0.1 were subsequently committed locally on 2026-12-20, as reported by the project owner at DCR closure. No push was performed for that commit; remote publication of these revisions has not been verified.
+All 39 registered paths were verified at remote develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf` on 2026-12-21. Unchanged approved substantive revisions are recorded as Published; corrected substantive revisions in this review package are Approved under delegated review and await repository integration and remote publication. This does not imply runtime verification or a published binary.
 
 Do not use a planned item as a source of instructions or assume that a configured feature, build, platform or release has been verified simply because its documentation is listed.
 
@@ -58,44 +59,44 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-ARC-001 | [Software Architecture Overview](Architecture/software-architecture-overview.md) | Approved; local commit reported |
-| WR-ARC-002 | [Application Core Architecture](Architecture/application-core-architecture.md) | Approved; local commit reported |
-| WR-ARC-003 | [DLE Architecture](Architecture/dle-architecture.md) | Approved; local commit reported |
-| WR-ARC-004 | [SPE Architecture](Architecture/spe-architecture.md) | Approved; local commit reported |
-| WR-ARC-005 | [DLE and SPE Integration Architecture](Architecture/dle-spe-integration.md) | Published; verified on develop |
-| WR-ARC-006 | [GUI Architecture](Architecture/gui-architecture.md) | Published; verified on develop |
+| WR-ARC-001 | [Software Architecture Overview](Architecture/software-architecture-overview.md) | Approved; publication pending |
+| WR-ARC-002 | [Application Core Architecture](Architecture/application-core-architecture.md) | Approved; publication pending |
+| WR-ARC-003 | [DLE Architecture](Architecture/dle-architecture.md) | Approved; publication pending |
+| WR-ARC-004 | [SPE Architecture](Architecture/spe-architecture.md) | Approved; publication pending |
+| WR-ARC-005 | [DLE and SPE Integration Architecture](Architecture/dle-spe-integration.md) | Approved; publication pending |
+| WR-ARC-006 | [GUI Architecture](Architecture/gui-architecture.md) | Approved; publication pending |
 
 ### Technical Documentation (TEC)
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-TEC-001 | [Application Core Technical Specification](Technical/application-core-technical-specification.md) | Approved; local commit reported |
-| WR-TEC-002 | [Application Resources Specification](Technical/application-resources.md) | Approved; local commit reported |
-| WR-TEC-003 | [DLE Technical Specification](Technical/dle-technical-specification.md) | Approved; local commit reported |
+| WR-TEC-001 | [Application Core Technical Specification](Technical/application-core-technical-specification.md) | Published; verified on develop |
+| WR-TEC-002 | [Application Resources Specification](Technical/application-resources.md) | Published; verified on develop |
+| WR-TEC-003 | [DLE Technical Specification](Technical/dle-technical-specification.md) | Approved; publication pending |
 | WR-TEC-004 | [Language Database Specification](Technical/language-database-specification.md) | Published; verified on develop |
-| WR-TEC-005 | [Translation Key Registry](Technical/translation-key-registry.md) | Approved; local commit reported |
-| WR-TEC-006 | [SPE Technical Specification](Technical/spe-technical-specification.md) | Approved; local commit reported |
-| WR-TEC-007 | [Settings Database Specification and Key Registry](Technical/settings-database-specification.md) | Approved; local commit reported |
-| WR-TEC-008 | [Ruler Technical Specification](Technical/ruler-technical-specification.md) | Approved; local commit reported |
-| WR-TEC-009 | [GUI Components Technical Specification](Technical/gui-components-technical-specification.md) | Approved; local commit reported |
-| WR-TEC-010 | [Extended File Picker Technical Specification](Technical/extended-file-picker-technical-specification.md) | Approved; local commit reported |
+| WR-TEC-005 | [Translation Key Registry](Technical/translation-key-registry.md) | Approved; publication pending |
+| WR-TEC-006 | [SPE Technical Specification](Technical/spe-technical-specification.md) | Approved; publication pending |
+| WR-TEC-007 | [Settings Database Specification and Key Registry](Technical/settings-database-specification.md) | Approved; publication pending |
+| WR-TEC-008 | [Ruler Technical Specification](Technical/ruler-technical-specification.md) | Published; verified on develop |
+| WR-TEC-009 | [GUI Components Technical Specification](Technical/gui-components-technical-specification.md) | Published; verified on develop |
+| WR-TEC-010 | [Extended File Picker Technical Specification](Technical/extended-file-picker-technical-specification.md) | Published; verified on develop |
 
 ### Developer Documentation (DEV)
 
 | Document ID | Document | Availability |
 |---|---|---|
 | WR-DEV-001 | [Development Guide](Development/development-guide.md) | Approved; publication pending |
-| WR-DEV-002 | [Third-Party Dependency and Build Guide](Development/third-party-build-guide.md) | Approved; publication pending |
-| WR-DEV-003 | [Language Package Development Guide](Development/language-package-development-guide.md) | Approved; publication pending |
-| WR-DEV-004 | [Coding Style Guide](Development/coding-style.md) | Approved; local commit reported |
+| WR-DEV-002 | [Third-Party Dependency and Build Guide](Development/third-party-build-guide.md) | Published; verified on develop |
+| WR-DEV-003 | [Language Package Development Guide](Development/language-package-development-guide.md) | Published; verified on develop |
+| WR-DEV-004 | [Coding Style Guide](Development/coding-style.md) | Approved; publication pending |
 
 ### Quality Assurance Documentation (QAS)
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-QAS-001 | [Test Strategy and Regression Testing](QualityAssurance/test-strategy.md) | Approved; local commit reported |
+| WR-QAS-001 | [Test Strategy and Regression Testing](QualityAssurance/test-strategy.md) | Published; verified on develop |
 | WR-QAS-002 | [Build Verification Matrix](QualityAssurance/build-verification-matrix.md) | Approved; publication pending |
-| WR-QAS-003 | [Language Package Consistency Verification](QualityAssurance/language-package-verification.md) | Approved; local commit reported |
+| WR-QAS-003 | [Language Package Consistency Verification](QualityAssurance/language-package-verification.md) | Approved; publication pending |
 
 ### User Documentation (USR)
 
@@ -116,11 +117,11 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-GOV-001 | [Contribution and Branch Workflow](../CONTRIBUTING.md) | Approved; local commit reported |
+| WR-GOV-001 | [Contribution and Branch Workflow](../CONTRIBUTING.md) | Published; verified on develop |
 | WR-GOV-002 | [Documentation Standards and Governance](Governance/documentation-standard.md) | Published; verified on develop |
-| WR-GOV-003 | [Code of Conduct](../CODE_OF_CONDUCT.md) | Existing policy; approved |
-| WR-GOV-004 | [Security Reporting Policy](../SECURITY.md) | Existing policy; approved |
-| WR-GOV-005 | [Project License](../LICENSE) | Existing policy; approved |
+| WR-GOV-003 | [Code of Conduct](../CODE_OF_CONDUCT.md) | Published; verified on develop |
+| WR-GOV-004 | [Security Reporting Policy](../SECURITY.md) | Published; verified on develop |
+| WR-GOV-005 | [Project License](../LICENSE) | Published; verified on develop |
 
 ### Project Metadata (MET)
 

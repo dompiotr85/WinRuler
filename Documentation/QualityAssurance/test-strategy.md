@@ -6,7 +6,7 @@
 | Document version | 0.1 |
 | Category | QAS — Quality Assurance Documentation |
 | Target audiences | QAE, DEV, MNT |
-| Status | Approved |
+| Status | Published |
 | Priority | P1 — High |
 | Distribution targets | source-code |
 | Last updated | 2026-12-21 |

@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-001 |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
@@ -198,7 +198,7 @@ These characteristics describe the current implementation rather than requiremen
 
 ## 10. Related documentation
 
-The following planned documents elaborate the architecture without duplicating this overview. Use their IDs to locate the target records in the [Document Register](../Metadata/document-register.yml).
+The following documents elaborate the architecture without duplicating this overview. Use their IDs to locate the target records in the [Document Register](../Metadata/document-register.yml).
 
 | Document | Scope |
 |---|---|
@@ -209,8 +209,8 @@ The following planned documents elaborate the architecture without duplicating t
 | WR-ARC-006 — GUI Architecture | Window and control hierarchy, ruler presentation, interactions and localization coordination. |
 | WR-TEC-001 through WR-TEC-010 | Technical specifications, resource and database contracts, implementation mechanisms and registries. |
 | WR-DEV-002 — Third-Party Dependency and Build Guide | Dependency preparation and build requirements. |
-| WR-PRJ-002 — Platform Support Matrix; WR-QAS-002 — Build Verification Matrix | Evidence of actual platform and build support. |
-| WR-OPS-001 — Release Packaging and Distribution Guide | Verified release runtime layout and packaging. |
+| WR-PRJ-002 — Platform Support Matrix; WR-QAS-002 — Build Verification Matrix | Declared platform scope, build verification criteria and available evidence. |
+| WR-OPS-001 — Release Packaging and Distribution Guide | Release runtime layout requirements and packaging verification procedure. |
 
 ## 11. Source evidence and maintenance
 
@@ -225,3 +225,7 @@ The source baseline is the authoritative reference for this approved document. P
 This document addresses DGR-001 (Software Architecture Overview) and DGR-004 (Component Dependency Model). Documentary coverage is maintained separately in WR-MET-002 and is updated when repository coverage is verified.
 
 Review this overview when architectural responsibilities, component relationships, platform dependencies or runtime data boundaries change. Maintain implementation-level changes in the relevant detailed specifications, and keep the overview aligned with the actual source.
+
+## Documentation review record
+
+Revision 0.3 (2026-12-21): Documentation consistency review against the pinned develop revision; Corrected references that implied planned documents or verified platform/package outcomes. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.

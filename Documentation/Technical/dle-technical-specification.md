@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-TEC-003 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | TEC — Technical Documentation |
 | Target audiences | DEV, QAE, MNT, CON |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
@@ -25,7 +25,7 @@ The architectural responsibilities are defined in [WR-ARC-003](../Architecture/d
 - Application version: 0.2.1.
 - Assessment date: 2026-12-20.
 - Method: static inspection of source and previously retrieved source/package bytes; all 29 first-party C++ source/header blobs and three language database blobs were checked against this remote tree. No local repository inspection, build, application execution or runtime test was performed.
-- Revision boundary: the remote branch does not yet include the subsequently reported local documentation commits. The specification covers the identified remote source revision.
+- Revision boundary: the original technical assessment is historical. The relevant DLE source and language databases remain unchanged at the documentation review baseline af62fc5fa7ae849b00b6fb189ee92642a833deaf. The later documentation commits are now present on remote develop.
 
 ## 2. Implementation components and state
 
@@ -359,3 +359,4 @@ All references below point to the source baseline, rather than a moving branch.
 | Revision | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-20 | Initial technical specification based on the verified remote develop source baseline after the Documentation Consistency Review. |
+| 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Reconciled outdated remote publication statement with the verified branch and unchanged DLE inputs. |

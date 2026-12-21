@@ -6,11 +6,11 @@
 | Document version | 0.1 |
 | Category | TEC — Technical Documentation |
 | Target audiences | DEV, QAE, MNT |
-| Status | Approved |
+| Status | Published |
 | Priority | P1 |
 | Distribution targets | source-code |
 | Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 

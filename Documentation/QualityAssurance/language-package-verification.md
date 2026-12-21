@@ -3,7 +3,7 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-QAS-003 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | QAS — Quality Assurance Documentation |
 | Target audiences | QAE, DEV, CON |
 | Status | Approved |
@@ -18,7 +18,7 @@ This document defines the verification of WinRuler language packages used by the
 
 The document consolidates decisions 7.1–7.11 made on 2026-12-21. Decisions 7.1 and 7.2 were explicitly approved by the project owner; decisions 7.3–7.11 were approved under the owner's delegation. The project owner approved the document on 2026-12-21. It does not redefine the database schema, translation key registry, language package development policies or application-wide QA model.
 
-The last independently verified remote documentation baseline available for drafting is `develop` commit `2867d6ce0410c2e7c1c70a9f543bcdd04339d7ae`. The owner subsequently confirmed the local WR-QAS-001 commit; its hash and current remote state have not been independently verified for this revision. This document is a verification specification, not a report of completed package tests. Confirm the current baseline and normative documents before operational acceptance.
+This review uses remote develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`, application version 0.2.1. The source and packages are byte-identical to the earlier implementation baseline `2867d6ce0410c2e7c1c70a9f543bcdd04339d7ae`. This is a verification specification with a static database evidence snapshot (section 14), not a claim of runtime or linguistic acceptance.
 
 ## 2. Verification model
 
@@ -165,8 +165,8 @@ Decision 7.4 adopts the **Specification-Driven Context-Aware Metadata Verificati
 | locale_identifier | Valid identifier under the specification; consistent with package filename and intended locale. |
 | language_name | Correct language designation according to the specification. |
 | native_language_name | Correct native-language designation. |
-| author | Valid package authorship metadata; preserve legitimate differences. |
-| version | Valid package version under the specified representation and rules. |
+| author | Optional TEXT authorship metadata; NULL or empty is allowed by WR-TEC-004. Preserve legitimate differences. |
+| version | INTEGER, positive, within signed 32-bit range; default 1. This is not the application version or schema migration version. |
 
 Check for conflicting locale identifiers across maintained packages and verify discovery/display behavior where relevant. Do not require package-specific names, authors or versions to equal en_US unless an existing requirement explicitly mandates it. Do not invent a version increment rule or locale grammar. Record metadata defects separately from translation defects.
 
@@ -174,7 +174,7 @@ Check for conflicting locale identifiers across maintained packages and verify d
 
 Decision 7.5 adopts the **Coordinated Reference-Based Translation Key Verification Model**. Apply TKS-01–TKS-15 without alteration. Derive the expected key inventory from the coordinated source, WR-TEC-005 and validated reference package. Account for indirect or dynamically constructed keys if present; a simple text search is not proof of completeness.
 
-For expected set E and package set P, identify missing keys E minus P and unexpected keys P minus E. Independently check duplicates using the actual key column and applicable comparison semantics. A set comparison alone hides duplicates. Respect exact key identity and the application's lookup semantics; do not normalize case or whitespace unless required by the specification.
+For expected set E and package set P, identify missing keys E minus P and unexpected keys P minus E. E is the coordinated registered set, including explicitly retained identifiers not currently consumed by code: at this baseline, common.button.cancel is recorded as retained/unreferenced in WR-TEC-005. It is not an unexpected package discrepancy, and its presence is not a reason to delete it. Separately report unreferenced registry entries for review. Independently check duplicates using the actual key column and applicable comparison semantics. A set comparison alone hides duplicates. Respect exact key identity and the application's lookup semantics; do not normalize case or whitespace unless required by the specification.
 
 Report each discrepancy with package, key, expected and actual state, baseline and relevant source or registry reference. For additions, removals and renames, verify coordinated changes across source, registry and maintained packages. Preserve valid translations and metadata. Do not automatically delete, rename or populate keys as part of verification. Temporary working-state divergence does not qualify as accepted develop or release state.
 
@@ -264,6 +264,18 @@ Use execution states Not Run, In Progress, Completed, Blocked, Aborted and Skipp
 
 A verification summary should identify baseline, package inventory, scope, individual results or references, unresolved defects and pending linguistic items, limitations, and the applicable gate decision. Use WR-QAS-001 metrics only as supporting information; a high pass rate cannot override a mandatory failure. Retain evidence supporting active acceptance and do not claim a test was executed without evidence.
 
+### Baseline inspection (2026-12-21)
+
+The following read-only checks were performed on the tracked SQLite blobs at `af62fc5fa7ae849b00b6fb189ee92642a833deaf` in an isolated review environment, not within the running Windows application.
+
+| Package | Integrity | UTF-8 | Metadata records | Keys / distinct | Empty or wrong-type values | Unmatched registry keys |
+|---|---|---|---:|---:|---:|---:|
+| en_US.db | ok | Yes | 1 | 82 / 82 | 0 | 0 |
+| en_GB.db | ok | Yes | 1 | 82 / 82 | 0 | 0 |
+| pl_PL.db | ok | Yes | 1 | 82 / 82 | 0 | 0 |
+
+All package schemas match, locale metadata matches the filename, versions are integer 1, and no foreign key violations or embedded NULs were observed. The three format contracts are `dialog.about.version` (%s), `dialog.options.calibration.horizontal_ppi` (%d) and `dialog.options.calibration.vertical_ppi` (%d). Their signatures match across packages. All 81 source-consumed identifiers occur in the registered 82-key set; the intentionally retained unreferenced key is `common.button.cancel`. This snapshot does not constitute a QG decision, complete linguistic review, GUI verification or evidence of current release artifacts.
+
 ## 15. Verification tools and automation
 
 Decision 7.11 adopts the **Tool-Independent Progressive Hybrid Verification Automation Model**. Use existing tools where suitable; no additional framework, CI/CD system or dependency is mandatory.
@@ -295,3 +307,4 @@ Progressively automate deterministic checks first: file inventory, integrity, sc
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-21 | Initial revision consolidating decisions 7.1–7.11; approved by the project owner on 2026-12-21. |
+| 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Replaced outdated baseline, fixed optional author and version details, clarified retained key and added read-only evidence. |

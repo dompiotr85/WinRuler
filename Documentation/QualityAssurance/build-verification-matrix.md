@@ -3,7 +3,7 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-QAS-002 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | QAS |
 | Target audiences | QAE, DEV, MNT |
 | Status | Approved |
@@ -51,22 +51,37 @@ Track declaration, support and verification independently. A target can be decla
 ## 4. Build configuration matrix
 | Target | Environment | Platform | Architecture | Configuration | Current evidence |
 |---|---|---|---|---|---|
-| BVT-01 | Visual Studio 18 | Windows | x86 | Debug | Not evaluated |
-| BVT-02 | Visual Studio 18 | Windows | x86 | Release | Not evaluated |
-| BVT-03 | Visual Studio 18 | Windows | x64 | Debug | Not evaluated |
-| BVT-04 | Visual Studio 18 | Windows | x64 | Release | Not evaluated |
-| BVT-05 | Code::Blocks / GCC | Windows | x64 | Debug | Not evaluated |
-| BVT-06 | Code::Blocks / GCC | Windows | x64 | Release | Not evaluated |
-| BVT-07 | Code::Blocks / GCC | Linux | x64 | Debug | Not evaluated |
-| BVT-08 | Code::Blocks / GCC | Linux | x64 | Release | Not evaluated |
+| BVT-01 | Visual Studio 18 | Windows | x86 | Debug | Not Evaluated |
+| BVT-02 | Visual Studio 18 | Windows | x86 | Release | Not Evaluated |
+| BVT-03 | Visual Studio 18 | Windows | x64 | Debug | Not Evaluated |
+| BVT-04 | Visual Studio 18 | Windows | x64 | Release | Not Evaluated |
+| BVT-05 | Code::Blocks / GCC | Windows | x64 | Debug | Not Evaluated |
+| BVT-06 | Code::Blocks / GCC | Windows | x64 | Release | Not Evaluated |
+| BVT-07 | Code::Blocks / GCC | Linux | x64 | Debug | Not Evaluated |
+| BVT-08 | Code::Blocks / GCC | Linux | x64 | Release | Not Evaluated |
 
-These are the last known declared targets, not a fresh inspection. No macOS target is established. Maintain stable identifiers; retire rather than reuse identifiers. Compare actual project files to this matrix before selecting targets. Record additions and removals with their source revision.
+These eight declared targets were verified statically in Workplaces/VS18/WinRuler.slnx, Workplaces/VS18/WinRuler.vcxproj and Workplaces/CodeBlocks/WinRuler.cbp at develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf` (application 0.2.1). No target build was executed during this review. No macOS target is established. Maintain stable identifiers; retire rather than reuse identifiers. Compare actual project files to this matrix before selecting targets. Record additions and removals with their source revision.
+
+The matrix's verdict is Not Evaluated for each target; no QA execution record is implied by declaration. An execution is recorded as Not Run only when a specific test is planned under WR-QAS-001. The owner previously reported successful Windows compilation and measurement tests, but no complete per-target build logs are available for this review.
+
+| Target | Repository-relative output / candidate working directory |
+|---|---|
+| BVT-01 | Binaries/Windows/x86/Debug |
+| BVT-02 | Binaries/Windows/x86/Release |
+| BVT-03 | Binaries/Windows/x64/Debug |
+| BVT-04 | Binaries/Windows/x64/Release |
+| BVT-05 | Binaries/Windows/x64/GCC-Debug |
+| BVT-06 | Binaries/Windows/x64/GCC-Release |
+| BVT-07 | Binaries/Linux/x64/GCC-Debug |
+| BVT-08 | Binaries/Linux/x64/GCC-Release |
+
+The Code::Blocks resource script provides the icon but no explicit application VERSIONINFO block. For release evidence inspect the binary; do not assume the MSVC version-resource declaration applies to every toolchain. Code::Blocks Windows post-build deletes every DLL in the target output folder before copying its five named wxWidgets DLLs. Keep unrelated DLLs outside that folder. VS pre-build removal targets the five named DLLs. Verify the actual runtime working directory separately from executable location.
 
 ## 5. Environment and toolchain
-Record OS/version, architecture, IDE/compiler/linker versions, SDK, working directory, build configuration, dependency revisions and relevant environment settings. Last known VS18 settings: v145, Windows SDK 10, latest C/C++ language modes; Code::Blocks uses GCC with C++17/C17. Verify effective settings rather than assuming defaults. Isolate output directories across configurations. Use a clean build for release evidence and when stale objects could invalidate results.
+Record OS/version, architecture, IDE/compiler/linker versions, SDK, working directory, build configuration, dependency revisions and relevant environment settings. Inspected VS18 settings: v145, Windows SDK 10, latest C/C++ language modes; Code::Blocks uses GCC with C++17/C17. Verify effective settings rather than assuming defaults. Isolate output directories across configurations. Use a clean build for release evidence and when stale objects could invalidate results.
 
 ## 6. Third-party dependencies
-Check wxWidgets 3.3.5 and the pinned SQLite submodule against WR-DEV-002 and the selected source revision. The last inspected SQLite source declared 3.55.0; the actual pin controls. Check headers, libraries, architecture, compiler/runtime compatibility and Debug/Release linkage. Initialize missing submodules using the documented development workflow. Do not silently upgrade dependencies to make a build pass.
+Check wxWidgets 3.3.5 and the pinned SQLite submodule against WR-DEV-002 and the selected source revision. The pinned SQLite VERSION file declares 3.55.0 (7dbc51b920798d4e44195e57c42a26c9c0bd2598); the pinned wxWidgets version header declares 3.3.5 (83fbc5abedb8b651a19fa7a3537aafe158df1aed). The actual gitlinks control, not a previously compiled binary version. Check headers, libraries, architecture, compiler/runtime compatibility and Debug/Release linkage. Initialize missing submodules using the documented development workflow. Do not silently upgrade dependencies to make a build pass.
 
 ## 7. Compilation and linking
 Capture the actual build command or IDE configuration and exit status. Check compiler and linker diagnostics, missing symbols, duplicate symbols and incompatible libraries. Errors fail the relevant check; assess warnings by risk and change impact, recording disposition. A successful incremental build does not prove a clean build succeeds. Do not suppress diagnostics merely to pass a gate.
@@ -102,3 +117,4 @@ WR-DEV-001, WR-DEV-002, WR-GOV-001, WR-QAS-001, WR-QAS-003, WR-PRJ-002, WR-OPS-0
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-21 | Initial revision under delegated documentation approval; current repository and runtime behavior not independently reverified. |
+| 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Confirmed all eight targets, pins, output paths and post-build behavior; distinguished declared configuration from actual results. |

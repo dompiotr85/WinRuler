@@ -3,20 +3,20 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-TEC-007 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | TEC — Technical Documentation |
 | Target audiences | DEV, QAE, MNT |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-20 |
+| Last updated | 2026-12-21 |
+| Last reviewed | 2026-12-21 |
 
 ## 1. Purpose and scope
 
 This specification defines the physical SQLite settings database used by the WinRuler Settings Persistence Engine (SPE), the complete set of setting keys consumed and produced by the current application, their logical types, default sources, serialization and deserialization contracts, and compatibility boundaries.
 
-SPE architecture and responsibilities are described in [WR-ARC-004](../Architecture/spe-architecture.md). The detailed manager API and transaction implementation will be described in WR-TEC-006 — SPE Technical Specification (planned). Operational backup, recovery and migration procedures belong to WR-OPS-002 — Settings Data Lifecycle and Recovery (planned). The DLE's separate, read-only language package format is defined in [WR-TEC-004](language-database-specification.md).
+SPE architecture and responsibilities are described in [WR-ARC-004](../Architecture/spe-architecture.md). The detailed manager API and transaction implementation are described in [WR-TEC-006 — SPE Technical Specification](spe-technical-specification.md). Operational backup, recovery and compatibility procedures are described in [WR-OPS-002 — Settings Data Lifecycle and Recovery](../Operations/settings-data-recovery.md). The DLE's separate, read-only language package format is defined in [WR-TEC-004](language-database-specification.md).
 
 ### Source baseline
 
@@ -384,3 +384,4 @@ All current source references point to the fixed baseline:
 | Revision | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-20 | Initial specification and registry of 23 current settings keys after the terminology refactoring. |
+| 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Reconciled references to SPE specification and recovery guide; confirmed the 22 frame keys plus locale. |
