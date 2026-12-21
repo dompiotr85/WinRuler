@@ -93,9 +93,9 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-QAS-001 | [Test Strategy and Regression Testing](QualityAssurance/test-strategy.md) | Approved; publication pending |
+| WR-QAS-001 | [Test Strategy and Regression Testing](QualityAssurance/test-strategy.md) | Approved; local commit reported |
 | WR-QAS-002 | Build Verification Matrix | Planned target revision |
-| WR-QAS-003 | Language Package Consistency Verification | Planned target revision |
+| WR-QAS-003 | [Language Package Consistency Verification](QualityAssurance/language-package-verification.md) | Approved; publication pending |
 
 ### User Documentation (USR)
 
