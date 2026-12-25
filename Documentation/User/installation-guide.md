@@ -3,18 +3,18 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-USR-001 |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | USR |
 | Target audiences | END, MNT |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code, release |
-| Last updated | 2026-12-21 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## 1. Before installing
 
-WinRuler is a Windows desktop ruler. Consult the [Platform Support Matrix](../Project/platform-support-matrix.md) and [Release Notes](../../CHANGELOG.md). Select only an actual published package matching your Windows architecture and release-specific OS requirements. Linux configurations are not a supported binary release claim. No installer, minimum Windows version or current published binary has been verified at the review baseline (develop `af62fc5fa7ae849b00b6fb189ee92642a833deaf`); the GitHub Releases listing was empty on 2026-12-21. Use the official [project releases page](https://github.com/dompiotr85/WinRuler/releases) when a release is available.
+WinRuler is a desktop ruler currently developed primarily for Windows, with a cross-platform-oriented architecture intended to facilitate adaptation to Linux and macOS. This guide describes the current Windows installation scope; Linux and macOS installation support is not yet verified. Consult the [Platform Support Matrix](../Project/platform-support-matrix.md) and [Release Notes](../../CHANGELOG.md). Select only an actual published package matching your Windows architecture and release-specific OS requirements. Linux configurations are not a supported binary release claim. No installer, minimum Windows version or current published binary has been verified at the review baseline (develop `af62fc5fa7ae849b00b6fb189ee92642a833deaf`); the GitHub Releases listing was empty on 2026-12-21. Use the official [project releases page](https://github.com/dompiotr85/WinRuler/releases) when a release is available.
 
 ## 2. Extract and launch a compatible archive
 
@@ -58,3 +58,4 @@ Do not disable security software to run untrusted binaries. The example layout i
 |---|---|---|
 | 0.1 | 2026-12-21 | Initial revision under delegated documentation approval; current repository and runtime behavior not independently reverified. |
 | 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Made installation runnable with source-derived directory example, exact CWD, PowerShell launch and standalone settings reset. |
+| 0.3 | 2026-12-25 | Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed. |

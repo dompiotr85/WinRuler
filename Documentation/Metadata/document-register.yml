@@ -33,6 +33,8 @@
 # revisions; corrected substantive revisions are Approved and await publication.
 # The owner delegated documentary correction; runtime verification is not implied.
 
+# DCR-02 (2026-12-25): owner-approved portability direction; changed revisions
+# await integration. Existing implementation evidence and DGR coverage unchanged.
 documents:
   - document_id: WR-GOV-002
     title: Documentation Standards and Governance
@@ -86,11 +88,11 @@ documents:
       - MNT
     status: Approved
     priority: null
-    document_version: '0.2'
+    document_version: '0.3'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop); documentation audit of all registered
       files; corrected package pending repository integration
     distribution_targets:
@@ -104,11 +106,11 @@ documents:
       - ALL
     status: Approved
     priority: null
-    document_version: '0.2'
+    document_version: '0.3'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop); documentation audit of all registered
       files; corrected package pending repository integration
     distribution_targets:
@@ -180,11 +182,11 @@ documents:
       - MNT
     status: Approved
     priority: P1
-    document_version: '0.3'
+    document_version: '0.4'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: 'Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop; application 0.2.1); source review
       and correction; preceding baseline: Git commit 1b1e8237050988230fdafde4358a3833a2c927fc (remote develop); tree 08e729711d41898e7087aa314f2f95382aea5056'
     distribution_targets:
@@ -203,11 +205,11 @@ documents:
       - QAE
     status: Approved
     priority: P1
-    document_version: '0.3'
+    document_version: '0.4'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: 'Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop; application 0.2.1); source review
       and correction; preceding baseline: Git commit 1b1e8237050988230fdafde4358a3833a2c927fc (remote develop); tree 08e729711d41898e7087aa314f2f95382aea5056'
     distribution_targets:
@@ -462,13 +464,13 @@ documents:
       - DEV
       - QAE
       - MNT
-    status: Published
+    status: Approved
     priority: P1
-    document_version: '0.1'
+    document_version: '0.2'
     owner: Project owner
-    reviewer: Project owner
-    last_updated: '2026-12-20'
-    last_reviewed: '2026-12-21'
+    reviewer: Delegated documentation review
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: Git commit 1b1e8237050988230fdafde4358a3833a2c927fc (remote develop); tree 08e729711d41898e7087aa314f2f95382aea5056;
       documentary presence and relevant source baseline rechecked at af62fc5fa7ae849b00b6fb189ee92642a833deaf
     distribution_targets:
@@ -608,13 +610,13 @@ documents:
       - DEV
       - CON
       - MNT
-    status: Published
+    status: Approved
     priority: P1
-    document_version: '0.1'
+    document_version: '0.2'
     owner: Project owner
-    reviewer: Project owner
-    last_updated: '2026-12-20'
-    last_reviewed: '2026-12-21'
+    reviewer: Delegated documentation review
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: develop commit 1e5e9be3187b01730d30dd4526901f37bb00ed3c; pinned dependency gitlinks; documentary presence
       and relevant source baseline rechecked at af62fc5fa7ae849b00b6fb189ee92642a833deaf
     distribution_targets:
@@ -633,11 +635,11 @@ documents:
       - QAE
     status: Approved
     priority: P1
-    document_version: '0.2'
+    document_version: '0.3'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: 'Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop; application 0.2.1); source review
       and correction; preceding baseline: 1e5e9be3187b01730d30dd4526901f37bb00ed3c'
     distribution_targets:
@@ -719,11 +721,11 @@ documents:
       - MNT
     status: Approved
     priority: P1
-    document_version: '0.2'
+    document_version: '0.3'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: 'Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop; application 0.2.1); source review
       and correction; preceding baseline: Last verified remote develop 2867d6ce0410c2e7c1c70a9f543bcdd04339d7ae; owner-confirmed
       subsequent local documentation commits; current source not independently verified'
@@ -739,11 +741,11 @@ documents:
       - ALL
     status: Approved
     priority: P1
-    document_version: '0.2'
+    document_version: '0.3'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: 'Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop; application 0.2.1); source review
       and correction; preceding baseline: Last verified remote develop 2867d6ce0410c2e7c1c70a9f543bcdd04339d7ae; owner-confirmed
       subsequent local documentation commits; current source not independently verified'
@@ -763,11 +765,11 @@ documents:
       - QAE
     status: Approved
     priority: P1
-    document_version: '0.2'
+    document_version: '0.3'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: 'Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop; application 0.2.1); source review
       and correction; preceding baseline: Last verified remote develop 2867d6ce0410c2e7c1c70a9f543bcdd04339d7ae; owner-confirmed
       subsequent local documentation commits; current source not independently verified'
@@ -808,11 +810,11 @@ documents:
       - MNT
     status: Approved
     priority: P1
-    document_version: '0.2'
+    document_version: '0.3'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: 'Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop; application 0.2.1); source review
       and correction; preceding baseline: Last verified remote develop 2867d6ce0410c2e7c1c70a9f543bcdd04339d7ae; owner-confirmed
       subsequent local documentation commits; current source not independently verified'
@@ -830,11 +832,11 @@ documents:
       - MNT
     status: Approved
     priority: P1
-    document_version: '0.2'
+    document_version: '0.3'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: 'Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop; application 0.2.1); source review
       and correction; preceding baseline: Last verified remote develop 2867d6ce0410c2e7c1c70a9f543bcdd04339d7ae; owner-confirmed
       subsequent local documentation commits; current source not independently verified'
@@ -872,11 +874,11 @@ documents:
       - ALL
     status: Approved
     priority: null
-    document_version: '0.2'
+    document_version: '0.3'
     owner: Project owner
     reviewer: Delegated documentation review
-    last_updated: '2026-12-21'
-    last_reviewed: '2026-12-21'
+    last_updated: '2026-12-25'
+    last_reviewed: '2026-12-25'
     source_baseline: 'Git commit af62fc5fa7ae849b00b6fb189ee92642a833deaf (remote develop; application 0.2.1); source review
       and correction; preceding baseline: Last verified remote develop 2867d6ce0410c2e7c1c70a9f543bcdd04339d7ae; owner-confirmed
       subsequent local documentation commits; current source not independently verified'

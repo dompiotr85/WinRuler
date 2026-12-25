@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-TEC-001 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | TEC — Technical Documentation |
 | Target audiences | DEV, QAE, MNT |
-| Status | Published |
+| Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## 1. Purpose and scope
 
@@ -271,6 +271,8 @@ The enum declaration order provides numeric values used by persistence; WR-TEC-0
 
 ### 7.3. Compile-time platform and version information
 
+Platform detection supports the architectural portability direction toward Linux and macOS; Windows remains the primary development platform. The following describes existing implementation conditions, not a completed port.
+
 WRPlatform.h defines WR_WINDOWS for the listed Windows/Cygwin macros, WR_LINUX for __unix__, WR_MACOS for Apple/Mach macros, in that order, otherwise emits an unsupported-platform compile error. Those preprocessor branches are implementation conditions, not evidence that each platform is currently supported or tested.
 
 Windows-specific utility enumeration is conditionally compiled. The other-window snapping routine contains a Windows implementation and an empty __unix__ branch. Platform build support is governed separately by WR-PRJ-002.
@@ -377,3 +379,7 @@ Primary implementation references at the pinned revision:
 Primary gap requirements: DGR-006 (Application Startup Sequence), DGR-007 (Application Shutdown Sequence), DGR-011 (Application Error Handling) and DGR-014 (First Execution Behaviour). The document register owns the primary assignments; the gap register records coverage after acceptance.
 
 Review this specification whenever application lifecycle order, shared ownership, startup or shutdown error handling, first-execution detection, frame restoration, persistent state coordination, event filtering or global display-state contracts change. Do not treat source-derived candidate tests as completed tests or change the described implementation behavior without corresponding source evidence.
+
+## Cross-platform documentation review
+
+Revision 0.2 (2026-12-25): Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed.

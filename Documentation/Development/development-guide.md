@@ -3,18 +3,20 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-DEV-001 |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | DEV — Developer Documentation |
 | Target audiences | DEV, CON, MNT, QAE |
 | Status | Approved |
 | Priority | P1 — High |
 | Distribution targets | source-code |
-| Last updated | 2026-12-21 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## 1. Purpose and scope
 
 This guide provides an onboarding path for developers working on WinRuler 0.2.1. It covers environment setup, workspace selection, application builds, development execution and diagnostics. Dependency preparation is owned by the [Third-Party Dependency and Build Guide](third-party-build-guide.md), coding conventions by the [Coding Style Guide](coding-style.md), and repository policy by [Contribution and Branch Workflow](../../CONTRIBUTING.md). The configuration reference below describes declared targets, not verified platform support or successful builds.
+
+WinRuler is currently developed primarily for Windows. Its C++, wxWidgets and SQLite architecture is oriented toward cross-platform portability, with Linux and macOS as portability targets. Adaptation is expected to require relatively limited platform-specific modifications; the actual effort and compatibility must be established through implementation and verification.
 
 ## 2. Development environment
 
@@ -151,3 +153,7 @@ No local environment setup, build or runtime test was executed for this document
 ## Documentation review record
 
 Revision 0.2 (2026-12-21): Documentation consistency review against the pinned develop revision; Replaced obsolete placeholder guidance with active document links; project config and pins unchanged. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.
+
+## Cross-platform documentation review
+
+Revision 0.3 (2026-12-25): Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed.

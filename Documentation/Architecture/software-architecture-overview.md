@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-001 |
-| Document version | 0.3 |
+| Document version | 0.4 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-21 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## 1. Purpose and scope
 
@@ -178,6 +178,8 @@ At the inspected revision, the settings database is resolved from the working di
 
 wxWidgets and SQLite are maintained as Git submodules under `ThirdParty/`. The Git revision of each submodule, not the upstream branch name alone, identifies the reviewed dependency baseline. Dependency preparation and build/link configuration belong to WR-DEV-002.
 
+WinRuler is currently developed primarily for Windows. Its C++, wxWidgets and SQLite architecture is oriented toward cross-platform portability, with Linux and macOS as portability targets. Adaptation is expected to require relatively limited platform-specific modifications; the actual effort and compatibility must be established through implementation and verification.
+
 The source contains platform detection for Windows, Unix-like systems and macOS, with Visual Studio 18 and Code::Blocks projects present. Code::Blocks defines Windows and Linux targets. Windows-specific window enumeration is conditionally compiled. Configured targets and conditional compilation are not evidence of full platform support. Supported configurations must be established by WR-PRJ-002 and WR-QAS-002.
 
 DLE localization applies to application-controlled text. Native operating-system dialogs, including the native color selection dialog used by wxWidgets, remain subject to framework and operating-system behavior. The Extended File Picker localizes its application-controlled label and dialog message; it does not replace all native dialog text with DLE translations.
@@ -229,3 +231,7 @@ Review this overview when architectural responsibilities, component relationship
 ## Documentation review record
 
 Revision 0.3 (2026-12-21): Documentation consistency review against the pinned develop revision; Corrected references that implied planned documents or verified platform/package outcomes. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.
+
+## Cross-platform documentation review
+
+Revision 0.4 (2026-12-25): Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed.

@@ -3,18 +3,20 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-DEV-002 |
-| Document version | 0.1 |
+| Document version | 0.2 |
 | Category | DEV — Developer Documentation |
 | Target audiences | DEV, CON, MNT |
-| Status | Published |
+| Status | Approved |
 | Priority | P1 — High |
 | Distribution targets | source-code |
-| Last updated | 2026-12-20 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## 1. Purpose and scope
 
 This guide describes dependency acquisition, preparation, integration and troubleshooting for WinRuler 0.2.1 at develop commit `1e5e9be3187b01730d30dd4526901f37bb00ed3c`. It distinguishes repository configuration from executed build verification. No build was executed for this revision of the guide. Platform support and test results belong in the platform support and build verification documents; a declared target is not evidence of support.
+
+wxWidgets and SQLite facilitate the intended portability to Linux and macOS. Windows remains the primary development platform; platform-specific build settings, native integration and deployment must be adapted and verified independently.
 
 ## 2. Dependency inventory
 
@@ -189,3 +191,7 @@ Baseline: [WinRuler develop commit](https://github.com/dompiotr85/WinRuler/tree/
 Upstream references: [wxWidgets pinned source](https://github.com/wxWidgets/wxWidgets/tree/83fbc5abedb8b651a19fa7a3537aafe158df1aed), [SQLite pinned source](https://github.com/sqlite/sqlite/tree/7dbc51b920798d4e44195e57c42a26c9c0bd2598). Consult the upstream license notices at those revisions before distribution. wxWidgets uses the wxWindows Library Licence and SQLite core is generally public domain; this guide does not certify the licensing of every bundled third-party component. Preserve applicable notices and review release packaging separately.
 
 Update this guide when dependency gitlinks, workspace configurations, generated-file requirements or runtime deployment change. Follow the [documentation standard](../Governance/documentation-standard.md).
+
+## Cross-platform documentation review
+
+Revision 0.2 (2026-12-25): Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed.

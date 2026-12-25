@@ -3,17 +3,19 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-QAS-002 |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | QAS |
 | Target audiences | QAE, DEV, MNT |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-21 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## 1. Purpose and scope
 Define build verification, not build instructions. Apply WR-DEV-001, WR-DEV-002 and WR-QAS-001 to each identified source baseline. A configured target is not evidence of support or a successful build.
+
+Windows is the primary development platform; Linux and macOS are portability targets. Architectural portability does not change any target verdict or release acceptance criterion.
 
 ## 2. Build verification model
 Decisions 8.1–8.11 are delegated approvals dated 2026-12-21. The selected models are risk-based, branch-aligned, multilayer verification; evidence-based target classification; repository-centered matrix management; specification-driven environment verification; version-aligned dependency verification; diagnostic-aware compilation and linking; specification-driven artifact verification; risk-based smoke verification; branch-aligned acceptance; repository-centered evidence; and tool-independent progressive automation.
@@ -118,3 +120,4 @@ WR-DEV-001, WR-DEV-002, WR-GOV-001, WR-QAS-001, WR-QAS-003, WR-PRJ-002, WR-OPS-0
 |---|---|---|
 | 0.1 | 2026-12-21 | Initial revision under delegated documentation approval; current repository and runtime behavior not independently reverified. |
 | 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Confirmed all eight targets, pins, output paths and post-build behavior; distinguished declared configuration from actual results. |
+| 0.3 | 2026-12-25 | Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed. |

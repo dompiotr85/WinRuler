@@ -3,14 +3,14 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-ARC-002 |
-| Document version | 0.3 |
+| Document version | 0.4 |
 | Category | ARC — Architecture Documentation |
 | Target audiences | ARC, DEV, MNT, QAE |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-21 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## 1. Purpose and scope
 
@@ -253,6 +253,8 @@ The Application Core coordinates failure outcomes from dependent components inst
 | Options construction runtime error | Catch the runtime error, log it and return from the options handler. |
 | Background image preparation failure | Log the failure; caller does not abort application initialization or ordinary options handling. |
 
+The Application Core contributes to the cross-platform-oriented architecture; Windows is the primary development platform and Linux and macOS are portability targets. Platform-specific behavior must be adapted and verified before claiming support.
+
 Application Core relies on wxWidgets for desktop/windowing, event dispatch, image handlers and display facilities. Window enumeration for snapping to other windows is conditionally implemented for Windows. The core incorporates platform-dependent behavior via the existing platform and utility headers, without claiming verified support for every configured target.
 
 Current dependencies on the working directory, shared PPI state, public main-frame fields and explicit event-handler persistence are architectural constraints of the inspected revision. They must be considered when modifying startup, state, window ownership or deployment. This document neither mandates a redesign nor certifies lifecycle behavior for untested exceptional paths.
@@ -292,3 +294,7 @@ Review this document when the entry point, initialization or shutdown sequence, 
 ## Documentation review record
 
 Revision 0.3 (2026-12-21): Documentation consistency review against the pinned develop revision; Removed stale pending-document wording; preserved implementation history. Review evidence: develop commit `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; this correction has not yet been published or runtime-tested.
+
+## Cross-platform documentation review
+
+Revision 0.4 (2026-12-25): Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed.

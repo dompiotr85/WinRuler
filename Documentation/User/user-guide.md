@@ -3,18 +3,18 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-USR-002 |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | USR |
 | Target audiences | END, MNT |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code, release |
-| Last updated | 2026-12-21 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## 1. Getting started
 
-WinRuler displays an adjustable on-screen ruler. This guide describes the inspected WinRuler 0.2.1 source at develop `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; a published release may differ. Use the [Installation Guide](installation-guide.md) and [Platform Support Matrix](../Project/platform-support-matrix.md). Right-click the ruler to open the context menu. Menu labels below are the American English labels; other maintained locales are British English and Polish.
+WinRuler is currently developed primarily for Windows, with an architecture intended to facilitate adaptation to Linux and macOS. This guide describes current behavior, not verified support on those additional platforms. WinRuler displays an adjustable on-screen ruler. This guide describes the inspected WinRuler 0.2.1 source at develop `af62fc5fa7ae849b00b6fb189ee92642a833deaf`; a published release may differ. Use the [Installation Guide](installation-guide.md) and [Platform Support Matrix](../Project/platform-support-matrix.md). Right-click the ruler to open the context menu. Menu labels below are the American English labels; other maintained locales are British English and Polish.
 
 | Context menu item | Action |
 |---|---|
@@ -71,3 +71,4 @@ Provide version, OS/architecture, selected language, display configuration, repr
 |---|---|---|
 | 0.1 | 2026-12-21 | Initial revision under delegated documentation approval; current repository and runtime behavior not independently reverified. |
 | 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Added actual menu names and interactions, calibration limitations, image geometry, transparency, snapping, language/persistence behavior. |
+| 0.3 | 2026-12-25 | Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed. |

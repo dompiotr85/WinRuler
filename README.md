@@ -6,18 +6,18 @@
 |---|---|
 | Document ID | WR-PRJ-001 |
 | Document title | Project Overview |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | PRJ |
 | Target audiences | ALL |
 | Status | Approved |
 | Priority | Not assigned |
 | Distribution targets | source-code, release |
-| Last updated | 2026-12-21 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## Overview
 
-WinRuler is an independently developed desktop ruler for Windows written in C++ with wxWidgets and SQLite. It is intended for developers, designers and other users who need to measure distances on screen.
+WinRuler is an independently developed desktop ruler. WinRuler is currently developed primarily for Windows. Its C++, wxWidgets and SQLite architecture is oriented toward cross-platform portability, with Linux and macOS as portability targets. Adaptation is expected to require relatively limited platform-specific modifications; the actual effort and compatibility must be established through implementation and verification. It is intended for developers, designers and other users who need to measure distances on screen.
 
 - Horizontal and vertical on-screen ruler with centimeters, inches, picas and pixel units.
 - Adjustable length, measurement markers, calibration, appearance and Windows snapping.
@@ -52,3 +52,4 @@ WinRuler is distributed under the [MIT License](LICENSE). Preserve applicable th
 |---|---|---|
 | 0.1 | 2026-12-21 | Initial revision under delegated documentation approval; current repository and runtime behavior not independently reverified. |
 | 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Restored project branding and actual features, corrected binary-release broken local links, stated absence of published releases. |
+| 0.3 | 2026-12-25 | Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed. |

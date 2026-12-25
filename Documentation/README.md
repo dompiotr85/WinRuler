@@ -3,15 +3,17 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-PRJ-004 |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | PRJ — Project Documentation |
 | Target audiences | ALL — All Audiences |
 | Status | Approved |
 | Distribution targets | source-code |
-| Last updated | 2026-12-21 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 Welcome to the WinRuler documentation index. This page is the navigation entry point for the complete project documentation in the source repository. Use it to find the appropriate guide, specification, policy or metadata record.
+
+Windows is the primary development platform. Linux and macOS are portability targets; see the [Platform Support Matrix](Project/platform-support-matrix.md) for the distinction between architectural portability and verified support.
 
 ## Start here
 
@@ -70,7 +72,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 
 | Document ID | Document | Availability |
 |---|---|---|
-| WR-TEC-001 | [Application Core Technical Specification](Technical/application-core-technical-specification.md) | Published; verified on develop |
+| WR-TEC-001 | [Application Core Technical Specification](Technical/application-core-technical-specification.md) | Approved; publication pending |
 | WR-TEC-002 | [Application Resources Specification](Technical/application-resources.md) | Published; verified on develop |
 | WR-TEC-003 | [DLE Technical Specification](Technical/dle-technical-specification.md) | Approved; publication pending |
 | WR-TEC-004 | [Language Database Specification](Technical/language-database-specification.md) | Published; verified on develop |
@@ -86,7 +88,7 @@ Do not use a planned item as a source of instructions or assume that a configure
 | Document ID | Document | Availability |
 |---|---|---|
 | WR-DEV-001 | [Development Guide](Development/development-guide.md) | Approved; publication pending |
-| WR-DEV-002 | [Third-Party Dependency and Build Guide](Development/third-party-build-guide.md) | Published; verified on develop |
+| WR-DEV-002 | [Third-Party Dependency and Build Guide](Development/third-party-build-guide.md) | Approved; publication pending |
 | WR-DEV-003 | [Language Package Development Guide](Development/language-package-development-guide.md) | Published; verified on develop |
 | WR-DEV-004 | [Coding Style Guide](Development/coding-style.md) | Approved; publication pending |
 

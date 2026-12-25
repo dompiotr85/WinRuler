@@ -3,18 +3,20 @@
 | Property | Value |
 |---|---|
 | Document ID | WR-OPS-001 |
-| Document version | 0.2 |
+| Document version | 0.3 |
 | Category | OPS |
 | Target audiences | END, DEV, MNT, QAE |
 | Status | Approved |
 | Priority | P1 |
 | Distribution targets | source-code |
-| Last updated | 2026-12-21 |
-| Last reviewed | 2026-12-21 |
+| Last updated | 2026-12-25 |
+| Last reviewed | 2026-12-25 |
 
 ## 1. Purpose and baseline
 
 Prepare reproducible, version-compatible artifacts from the accepted release state on main (WR-GOV-001, WR-QAS-001). Static source baseline: develop `af62fc5fa7ae849b00b6fb189ee92642a833deaf`, version 0.2.1. No binary package was built or published during this review. The GitHub Releases listing contained no releases.
+
+Current packaging guidance focuses on Windows. Linux and macOS are portability targets; future packages require platform-specific dependency, resource-layout and runtime verification before distribution.
 
 ## 2. Version synchronization
 
@@ -93,3 +95,4 @@ No installer, signing workflow, automatic updater or CI pipeline is asserted. Se
 |---|---|---|
 | 0.1 | 2026-12-21 | Initial revision under delegated documentation approval; current repository and runtime behavior not independently reverified. |
 | 0.2 | 2026-12-21 | Documentation consistency review against the pinned develop revision; Added concrete four-level deployment tree, required external assets/DLLs, version map, Code::Blocks limitation, release whitelist and packaging verification. |
+| 0.3 | 2026-12-25 | Clarified primary Windows development and Linux/macOS portability targets; no new platform support or build evidence claimed. |
